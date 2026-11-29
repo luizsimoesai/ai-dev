@@ -23,7 +23,73 @@
       "output_tokens": 109,
       "cost": 0.0001166,
       "seconds": 0.98,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about the user's bank statement. Amounts are in US dollars. Use the tools for every number; never add up amounts yourself. Answer in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on restaurants in December 2026?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "sum_transactions",
+              "description": "Add up the bank statement transactions of one category between two dates, inclusive. Returns the total (negative means money spent) and the number of transactions.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "entertainment",
+                      "groceries",
+                      "health",
+                      "income",
+                      "rent",
+                      "restaurants",
+                      "shopping",
+                      "subscriptions",
+                      "transfers",
+                      "transport",
+                      "utilities"
+                    ]
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "description": "First day, YYYY-MM-DD."
+                  },
+                  "end_date": {
+                    "type": "string",
+                    "description": "Last day, YYYY-MM-DD."
+                  }
+                },
+                "required": [
+                  "category",
+                  "start_date",
+                  "end_date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795961335-jthremQ3wRTH4qlMr7cJ",
@@ -37,7 +103,92 @@
       "output_tokens": 66,
       "cost": 0.0001113,
       "seconds": 1.21,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about the user's bank statement. Amounts are in US dollars. Use the tools for every number; never add up amounts yourself. Answer in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on restaurants in December 2026?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "toolu_01HRt8aYP2rU21Aq7p7cvNF4",
+                "type": "function",
+                "function": {
+                  "name": "sum_transactions",
+                  "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-12-01\", \"end_date\": \"2026-12-31\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01HRt8aYP2rU21Aq7p7cvNF4",
+            "content": "{\"error\": \"no data from 2026-12-01 to 2026-12-31: the statement covers 2026-08-01 to 2026-10-31\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "sum_transactions",
+              "description": "Add up the bank statement transactions of one category between two dates, inclusive. Returns the total (negative means money spent) and the number of transactions.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "entertainment",
+                      "groceries",
+                      "health",
+                      "income",
+                      "rent",
+                      "restaurants",
+                      "shopping",
+                      "subscriptions",
+                      "transfers",
+                      "transport",
+                      "utilities"
+                    ]
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "description": "First day, YYYY-MM-DD."
+                  },
+                  "end_date": {
+                    "type": "string",
+                    "description": "Last day, YYYY-MM-DD."
+                  }
+                },
+                "required": [
+                  "category",
+                  "start_date",
+                  "end_date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795961336-MsDn92P0xyT9wM4Av2Zl",
@@ -60,7 +211,73 @@
       "output_tokens": 38,
       "cost": 3.79e-05,
       "seconds": 1.05,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about the user's bank statement. Amounts are in US dollars. Use the tools for every number; never add up amounts yourself. Answer in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on restaurants in December 2026?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "sum_transactions",
+              "description": "Add up the bank statement transactions of one category between two dates, inclusive. Returns the total (negative means money spent) and the number of transactions.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "entertainment",
+                      "groceries",
+                      "health",
+                      "income",
+                      "rent",
+                      "restaurants",
+                      "shopping",
+                      "subscriptions",
+                      "transfers",
+                      "transport",
+                      "utilities"
+                    ]
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "description": "First day, YYYY-MM-DD."
+                  },
+                  "end_date": {
+                    "type": "string",
+                    "description": "Last day, YYYY-MM-DD."
+                  }
+                },
+                "required": [
+                  "category",
+                  "start_date",
+                  "end_date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795961337-j7XCDnlcTBVQDcDPiK0y",
@@ -74,7 +291,92 @@
       "output_tokens": 28,
       "cost": 4.2e-05,
       "seconds": 1.05,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about the user's bank statement. Amounts are in US dollars. Use the tools for every number; never add up amounts yourself. Answer in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on restaurants in December 2026?"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_40d9a860c92b4538ac2a7c5516c60c79",
+                "type": "function",
+                "function": {
+                  "name": "sum_transactions",
+                  "arguments": "{\"category\":\"restaurants\",\"start_date\":\"2026-12-01\",\"end_date\":\"2026-12-31\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_40d9a860c92b4538ac2a7c5516c60c79",
+            "content": "{\"error\": \"no data from 2026-12-01 to 2026-12-31: the statement covers 2026-08-01 to 2026-10-31\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "sum_transactions",
+              "description": "Add up the bank statement transactions of one category between two dates, inclusive. Returns the total (negative means money spent) and the number of transactions.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "entertainment",
+                      "groceries",
+                      "health",
+                      "income",
+                      "rent",
+                      "restaurants",
+                      "shopping",
+                      "subscriptions",
+                      "transfers",
+                      "transport",
+                      "utilities"
+                    ]
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "description": "First day, YYYY-MM-DD."
+                  },
+                  "end_date": {
+                    "type": "string",
+                    "description": "Last day, YYYY-MM-DD."
+                  }
+                },
+                "required": [
+                  "category",
+                  "start_date",
+                  "end_date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

@@ -91,6 +91,8 @@ target/
 
 # Exclude pyproject.toml
 pyproject.toml
+# ...except the root one, which only holds the dev tools (ruff); each folder keeps its requirements.txt
+!/pyproject.toml
 
 # Exclude uv.lock
 uv.lock

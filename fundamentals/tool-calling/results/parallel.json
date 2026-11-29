@@ -31,7 +31,73 @@
       "output_tokens": 231,
       "cost": 0.0001777,
       "seconds": 1.36,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about the user's bank statement. Amounts are in US dollars. Use the tools for every number; never add up amounts yourself. Answer in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Compare my restaurant spending in August and September 2026."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "sum_transactions",
+              "description": "Add up the bank statement transactions of one category between two dates, inclusive. Returns the total (negative means money spent) and the number of transactions.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "entertainment",
+                      "groceries",
+                      "health",
+                      "income",
+                      "rent",
+                      "restaurants",
+                      "shopping",
+                      "subscriptions",
+                      "transfers",
+                      "transport",
+                      "utilities"
+                    ]
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "description": "First day, YYYY-MM-DD."
+                  },
+                  "end_date": {
+                    "type": "string",
+                    "description": "Last day, YYYY-MM-DD."
+                  }
+                },
+                "required": [
+                  "category",
+                  "start_date",
+                  "end_date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795961330-tc3TWRzyelT0mkqnPsUE",
@@ -45,7 +111,105 @@
       "output_tokens": 70,
       "cost": 0.0001295,
       "seconds": 0.86,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about the user's bank statement. Amounts are in US dollars. Use the tools for every number; never add up amounts yourself. Answer in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Compare my restaurant spending in August and September 2026."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll pull both months' restaurant totals.",
+            "tool_calls": [
+              {
+                "id": "toolu_018kwAKV4RtmD7M42ttsJw53",
+                "type": "function",
+                "function": {
+                  "name": "sum_transactions",
+                  "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-08-01\", \"end_date\": \"2026-08-31\"}"
+                }
+              },
+              {
+                "id": "toolu_011Q74urbYWMeCPXHwDEXoL4",
+                "type": "function",
+                "function": {
+                  "name": "sum_transactions",
+                  "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-09-01\", \"end_date\": \"2026-09-30\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_018kwAKV4RtmD7M42ttsJw53",
+            "content": "{\"total\": -330.57, \"count\": 14}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_011Q74urbYWMeCPXHwDEXoL4",
+            "content": "{\"total\": -307.35, \"count\": 17}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "sum_transactions",
+              "description": "Add up the bank statement transactions of one category between two dates, inclusive. Returns the total (negative means money spent) and the number of transactions.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "entertainment",
+                      "groceries",
+                      "health",
+                      "income",
+                      "rent",
+                      "restaurants",
+                      "shopping",
+                      "subscriptions",
+                      "transfers",
+                      "transport",
+                      "utilities"
+                    ]
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "description": "First day, YYYY-MM-DD."
+                  },
+                  "end_date": {
+                    "type": "string",
+                    "description": "Last day, YYYY-MM-DD."
+                  }
+                },
+                "required": [
+                  "category",
+                  "start_date",
+                  "end_date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795961331-YjkpOguOBZJTQugBwxIs",
@@ -76,7 +240,73 @@
       "output_tokens": 88,
       "cost": 6.28e-05,
       "seconds": 1.06,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about the user's bank statement. Amounts are in US dollars. Use the tools for every number; never add up amounts yourself. Answer in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Compare my restaurant spending in August and September 2026."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "sum_transactions",
+              "description": "Add up the bank statement transactions of one category between two dates, inclusive. Returns the total (negative means money spent) and the number of transactions.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "entertainment",
+                      "groceries",
+                      "health",
+                      "income",
+                      "rent",
+                      "restaurants",
+                      "shopping",
+                      "subscriptions",
+                      "transfers",
+                      "transport",
+                      "utilities"
+                    ]
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "description": "First day, YYYY-MM-DD."
+                  },
+                  "end_date": {
+                    "type": "string",
+                    "description": "Last day, YYYY-MM-DD."
+                  }
+                },
+                "required": [
+                  "category",
+                  "start_date",
+                  "end_date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795961332-GQre8z0aY8dxINE4YsIM",
@@ -90,7 +320,105 @@
       "output_tokens": 44,
       "cost": 5.44e-05,
       "seconds": 1.01,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about the user's bank statement. Amounts are in US dollars. Use the tools for every number; never add up amounts yourself. Answer in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Compare my restaurant spending in August and September 2026."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_be7d407c92ec4c4385e22cda33ac9009",
+                "type": "function",
+                "function": {
+                  "name": "sum_transactions",
+                  "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-08-01\", \"end_date\": \"2026-08-31\"}"
+                }
+              },
+              {
+                "id": "call_508e4c8df1844c028b889303f60cebab",
+                "type": "function",
+                "function": {
+                  "name": "sum_transactions",
+                  "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-09-01\", \"end_date\": \"2026-09-30\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_be7d407c92ec4c4385e22cda33ac9009",
+            "content": "{\"total\": -330.57, \"count\": 14}"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_508e4c8df1844c028b889303f60cebab",
+            "content": "{\"total\": -307.35, \"count\": 17}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "sum_transactions",
+              "description": "Add up the bank statement transactions of one category between two dates, inclusive. Returns the total (negative means money spent) and the number of transactions.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "entertainment",
+                      "groceries",
+                      "health",
+                      "income",
+                      "rent",
+                      "restaurants",
+                      "shopping",
+                      "subscriptions",
+                      "transfers",
+                      "transport",
+                      "utilities"
+                    ]
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "description": "First day, YYYY-MM-DD."
+                  },
+                  "end_date": {
+                    "type": "string",
+                    "description": "Last day, YYYY-MM-DD."
+                  }
+                },
+                "required": [
+                  "category",
+                  "start_date",
+                  "end_date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

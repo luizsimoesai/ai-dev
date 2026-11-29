@@ -12,7 +12,64 @@
       "output_tokens": 516,
       "cost": 0.0003749,
       "seconds": 2.68,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 900,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You work for the board of a library network and you read its quarterly report. Use only facts stated in the report."
+          },
+          {
+            "role": "user",
+            "content": "# Riverbend Public Library Network: Quarterly Report, Q3 2026\n\nPeriod: 2026-07-01 to 2026-09-30. Riverbend is a fictional network of three branches: Central, Northside and Harbor. All names and figures in this report are made up.\n\n## 1. Overview\n\nThe network recorded 48,200 visits in the third quarter, up from 44,900 in the second quarter. Central accounted for a little over half of all visits. Physical and digital loans together reached 61,750 items.\n\nMembership grew more slowly than visits. The network issued 1,320 new library cards, compared with 1,410 in the second quarter.\n\n## 2. Digital services\n\nE-book and audiobook loans reached 12,480 in the quarter. Digital loans grew 18% over the second quarter (preliminary figure). Most of the growth came from audiobooks, which patrons borrow mainly through the mobile app.\n\nThe public computers at the three branches were booked for 9,870 sessions. Wi-Fi outages at Northside on 2026-08-12 and 2026-08-13 cut that branch's sessions for the month.\n\n## 3. Programs and events\n\nThe branches hosted 212 events with 5,930 attendees in total. The summer reading program enrolled 1,140 children, and 870 of them finished the reading challenge.\n\nThe adult coding workshop was canceled twice because of staff shortages. It is planned to return in the next quarter, once the vacant positions are filled.\n\n## 4. Facilities\n\nThe Harbor branch was closed for 9 days in August for roof repairs; its visits fell accordingly. Northside extended its opening hours on Thursdays until 21:00, starting on 2026-09-04.\n\nThe network spent 94% of its quarterly operating budget. The roof repair at Harbor was paid from a separate maintenance fund.\n\n## 5. Staffing and volunteers\n\nTwo librarian positions were vacant for the whole quarter. Volunteers contributed 1,860 hours, mostly at the summer reading program.\n\n## 6. Next quarter\n\nSelf-checkout kiosks will be installed at Central by 2026-11-15. The network has set a target of 50,000 visits for the fourth quarter, and it will start a survey of patrons about weekend opening hours.\n\n## Appendix A: Corrections\n\nThe 18% growth in digital loans reported in section 2 was a preliminary figure. After duplicate records were removed, the final growth in digital loans over the second quarter is 14%.\n\n\nList the 6 to 8 main points of the report. For each point, copy the sentence or phrase from the report that supports it, word for word, as the quote."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "points",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "points"
+              ],
+              "properties": {
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "point",
+                      "quote"
+                    ],
+                    "properties": {
+                      "point": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795972192-30Nk35Yj2PYyPEdH8yEm",
@@ -24,7 +81,29 @@
       "output_tokens": 223,
       "cost": 0.0001404,
       "seconds": 1.47,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 900,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You work for the board of a library network and you read its quarterly report. Use only facts stated in the report."
+          },
+          {
+            "role": "user",
+            "content": "Write a summary of the report for the board in 4 to 6 sentences, using only these points:\n- Visits rose in Q3 compared with Q2.\n- Central accounted for a little over half of all visits.\n- Physical and digital loans together reached 61,750 items.\n- Membership grew more slowly than visits, with fewer new library cards issued than in Q2.\n- Digital loans grew, mainly driven by audiobooks; the final growth figure was corrected from 18% to 14%.\n- Programs were strong, but the adult coding workshop was canceled twice due to staff shortages.\n- Harbor was closed for 9 days in August for roof repairs, reducing its visits.\n- Two librarian positions were vacant all quarter, and the network spent 94% of its operating budget."
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795972193-l1VqR90kgAwB1KFPNZ1S",
@@ -36,7 +115,64 @@
       "output_tokens": 523,
       "cost": 0.0003257,
       "seconds": 3.06,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 900,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You work for the board of a library network and you read its quarterly report. Use only facts stated in the report."
+          },
+          {
+            "role": "user",
+            "content": "# Riverbend Public Library Network: Quarterly Report, Q3 2026\n\nPeriod: 2026-07-01 to 2026-09-30. Riverbend is a fictional network of three branches: Central, Northside and Harbor. All names and figures in this report are made up.\n\n## 1. Overview\n\nThe network recorded 48,200 visits in the third quarter, up from 44,900 in the second quarter. Central accounted for a little over half of all visits. Physical and digital loans together reached 61,750 items.\n\nMembership grew more slowly than visits. The network issued 1,320 new library cards, compared with 1,410 in the second quarter.\n\n## 2. Digital services\n\nE-book and audiobook loans reached 12,480 in the quarter. Digital loans grew 18% over the second quarter (preliminary figure). Most of the growth came from audiobooks, which patrons borrow mainly through the mobile app.\n\nThe public computers at the three branches were booked for 9,870 sessions. Wi-Fi outages at Northside on 2026-08-12 and 2026-08-13 cut that branch's sessions for the month.\n\n## 3. Programs and events\n\nThe branches hosted 212 events with 5,930 attendees in total. The summer reading program enrolled 1,140 children, and 870 of them finished the reading challenge.\n\nThe adult coding workshop was canceled twice because of staff shortages. It is planned to return in the next quarter, once the vacant positions are filled.\n\n## 4. Facilities\n\nThe Harbor branch was closed for 9 days in August for roof repairs; its visits fell accordingly. Northside extended its opening hours on Thursdays until 21:00, starting on 2026-09-04.\n\nThe network spent 94% of its quarterly operating budget. The roof repair at Harbor was paid from a separate maintenance fund.\n\n## 5. Staffing and volunteers\n\nTwo librarian positions were vacant for the whole quarter. Volunteers contributed 1,860 hours, mostly at the summer reading program.\n\n## 6. Next quarter\n\nSelf-checkout kiosks will be installed at Central by 2026-11-15. The network has set a target of 50,000 visits for the fourth quarter, and it will start a survey of patrons about weekend opening hours.\n\n## Appendix A: Corrections\n\nThe 18% growth in digital loans reported in section 2 was a preliminary figure. After duplicate records were removed, the final growth in digital loans over the second quarter is 14%.\n\n\nList the 6 to 8 main points of the report. For each point, copy the sentence or phrase from the report that supports it, word for word, as the quote."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "points",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "points"
+              ],
+              "properties": {
+                "points": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "point",
+                      "quote"
+                    ],
+                    "properties": {
+                      "point": {
+                        "type": "string"
+                      },
+                      "quote": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795972197-uKbgv9lHwCMrVJbxEprK",
@@ -48,7 +184,29 @@
       "output_tokens": 144,
       "cost": 9.44e-05,
       "seconds": 1.55,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 900,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You work for the board of a library network and you read its quarterly report. Use only facts stated in the report."
+          },
+          {
+            "role": "user",
+            "content": "Write a summary of the report for the board in 4 to 6 sentences, using only these points:\n- Visits increased from the second quarter, while physical and digital loans totaled 61,750 items.\n- The network issued fewer new library cards than in the second quarter.\n- Digital loans reached 12,480, with final quarter-over-quarter growth of 14%; most growth came from audiobooks.\n- The branches hosted 212 events, and the summer reading program enrolled 1,140 children, 870 of whom completed the challenge.\n- Harbor closed for roof repairs, and Northside extended its Thursday opening hours.\n- Two librarian positions were vacant throughout the quarter, and volunteers contributed 1,860 hours.\n- Self-checkout kiosks are planned for Central, and the network set a fourth-quarter visits target of 50,000.\n- The final corrected digital-loan growth figure was 14%, not the preliminary 18%."
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

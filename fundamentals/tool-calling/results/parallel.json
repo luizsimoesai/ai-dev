@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-29",
+  "reasoning": false,
+  "calls": [
+    {
+      "id": "gen-1795961329-QtiSjMT98Pv7D1VWcLkf",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "step": "parallel-1",
+      "finish_reason": "tool_calls",
+      "content": "I'll pull both months' restaurant totals.",
+      "tool_calls": [
+        {
+          "id": "toolu_018kwAKV4RtmD7M42ttsJw53",
+          "type": "function",
+          "function": {
+            "name": "sum_transactions",
+            "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-08-01\", \"end_date\": \"2026-08-31\"}"
+          }
+        },
+        {
+          "id": "toolu_011Q74urbYWMeCPXHwDEXoL4",
+          "type": "function",
+          "function": {
+            "name": "sum_transactions",
+            "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-09-01\", \"end_date\": \"2026-09-30\"}"
+          }
+        }
+      ],
+      "input_tokens": 622,
+      "output_tokens": 231,
+      "cost": 0.0001777,
+      "seconds": 1.36,
+      "date": "2026-11-29"
+    },
+    {
+      "id": "gen-1795961330-tc3TWRzyelT0mkqnPsUE",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "step": "parallel-2",
+      "finish_reason": "stop",
+      "content": "You spent $330.57 on restaurants in August 2026 across 14 transactions, and $307.35 in September 2026 across 17 transactions. September was $23.22 less than August, though you made more transactions that month.",
+      "tool_calls": [],
+      "input_tokens": 945,
+      "output_tokens": 70,
+      "cost": 0.0001295,
+      "seconds": 0.86,
+      "date": "2026-11-29"
+    },
+    {
+      "id": "gen-1795961331-YjkpOguOBZJTQugBwxIs",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "parallel-1",
+      "finish_reason": "tool_calls",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_be7d407c92ec4c4385e22cda33ac9009",
+          "type": "function",
+          "function": {
+            "name": "sum_transactions",
+            "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-08-01\", \"end_date\": \"2026-08-31\"}"
+          }
+        },
+        {
+          "id": "call_508e4c8df1844c028b889303f60cebab",
+          "type": "function",
+          "function": {
+            "name": "sum_transactions",
+            "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-09-01\", \"end_date\": \"2026-09-30\"}"
+          }
+        }
+      ],
+      "input_tokens": 188,
+      "output_tokens": 88,
+      "cost": 6.28e-05,
+      "seconds": 1.06,
+      "date": "2026-11-29"
+    },
+    {
+      "id": "gen-1795961332-GQre8z0aY8dxINE4YsIM",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "parallel-2",
+      "finish_reason": "stop",
+      "content": "You spent $330.57 at restaurants in August (14 transactions) and $307.35 in September (17 transactions). September spending was $23.22 lower, despite having three more transactions.",
+      "tool_calls": [],
+      "input_tokens": 324,
+      "output_tokens": 44,
+      "cost": 5.44e-05,
+      "seconds": 1.01,
+      "date": "2026-11-29"
+    }
+  ]
+}

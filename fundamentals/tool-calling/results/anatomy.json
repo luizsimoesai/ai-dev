@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-29",
+  "reasoning": false,
+  "calls": [
+    {
+      "id": "gen-1795961321-1bR8BU1NyZRxR4EKBZ50",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "step": "anatomy-1",
+      "finish_reason": "tool_calls",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "toolu_01Czi2zspDuaA3UNTUTENqsQ",
+          "type": "function",
+          "function": {
+            "name": "sum_transactions",
+            "arguments": "{\"category\": \"restaurants\", \"start_date\": \"2026-09-01\", \"end_date\": \"2026-09-30\"}"
+          }
+        }
+      ],
+      "input_tokens": 621,
+      "output_tokens": 109,
+      "cost": 0.0001166,
+      "seconds": 1.32,
+      "date": "2026-11-29"
+    },
+    {
+      "id": "gen-1795961322-3Zv7qr8nda7qis155Xmt",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Claude Platform on AWS",
+      "step": "anatomy-2",
+      "finish_reason": "stop",
+      "content": "You spent $307.35 on restaurants in September 2026, across 17 transactions.",
+      "tool_calls": [],
+      "input_tokens": 750,
+      "output_tokens": 29,
+      "cost": 8.95e-05,
+      "seconds": 0.72,
+      "date": "2026-11-29"
+    },
+    {
+      "id": "gen-1795961323-gnnYrH4I8QRQvA3y1XrO",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "anatomy-1",
+      "finish_reason": "tool_calls",
+      "content": null,
+      "tool_calls": [
+        {
+          "id": "call_838b57c553594fe6a573b302302cc708",
+          "type": "function",
+          "function": {
+            "name": "sum_transactions",
+            "arguments": "{\"category\":\"restaurants\",\"start_date\":\"2026-09-01\",\"end_date\":\"2026-09-30\"}"
+          }
+        }
+      ],
+      "input_tokens": 189,
+      "output_tokens": 38,
+      "cost": 3.79e-05,
+      "seconds": 1.18,
+      "date": "2026-11-29"
+    },
+    {
+      "id": "gen-1795961324-WbL9mr12PGUKCzusC5RU",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "anatomy-2",
+      "finish_reason": "stop",
+      "content": "You spent **$307.35** on restaurants in September 2026 across 17 transactions.",
+      "tool_calls": [],
+      "input_tokens": 252,
+      "output_tokens": 24,
+      "cost": 3.72e-05,
+      "seconds": 1.01,
+      "date": "2026-11-29"
+    }
+  ]
+}

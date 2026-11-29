@@ -23,7 +23,62 @@
       "output_tokens": 53,
       "cost": 7.94e-05,
       "seconds": 0.97,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969202-ujMs7yUAEFQsDXA8W1h1",
@@ -54,7 +109,81 @@
       "output_tokens": 149,
       "cost": 0.000161,
       "seconds": 1.24,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll start by listing the available routes to find the Lisbon to Paris route.",
+            "tool_calls": [
+              {
+                "id": "toolu_01Qky94f1TU7RMMdJMHiVKXz",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01Qky94f1TU7RMMdJMHiVKXz",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969204-QtMGSb8hMZOJBj9L1wZ0",
@@ -68,7 +197,113 @@
       "output_tokens": 179,
       "cost": 0.0004993,
       "seconds": 1.64,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll start by listing the available routes to find the Lisbon to Paris route.",
+            "tool_calls": [
+              {
+                "id": "toolu_01Qky94f1TU7RMMdJMHiVKXz",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01Qky94f1TU7RMMdJMHiVKXz",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": "Two routes go from Lisbon (LIS) to Paris: R01 (to CDG) and R02 (to ORY). I'll check flights on both.",
+            "tool_calls": [
+              {
+                "id": "toolu_01TKpQJP4ZicS4S6YknF9JTw",
+                "type": "function",
+                "function": {
+                  "name": "get_flights",
+                  "arguments": "{\"route_id\": \"R01\"}"
+                }
+              },
+              {
+                "id": "toolu_0151bHi81eadFtdFyiKC1UqH",
+                "type": "function",
+                "function": {
+                  "name": "get_flights",
+                  "arguments": "{\"route_id\": \"R02\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01TKpQJP4ZicS4S6YknF9JTw",
+            "content": "[{\"fid\": \"FX 1011\", \"dep\": \"20261201T1105\", \"fare_cents\": 22200}, {\"fid\": \"FX 1012\", \"dep\": \"20261201T1520\", \"fare_cents\": 20900}, {\"fid\": \"FX 1021\", \"dep\": \"20261202T0705\", \"fare_cents\": 30300}, {\"fid\": \"FX 1022\", \"dep\": \"20261202T1550\", \"fare_cents\": 16000}, {\"fid\": \"FX 1031\", \"dep\": \"20261203T0620\", \"fare_cents\": 21100}, {\"fid\": \"FX 1032\", \"dep\": \"20261203T1505\", \"fare_cents\": 29500}, {\"fid\": \"FX 1041\", \"dep\": \"20261204T0720\", \"fare_cents\": 26600}, {\"fid\": \"FX 1042\", \"dep\": \"20261204T2035\", \"fare_cents\": 15300}, {\"fid\": \"FX 1051\", \"dep\": \"20261205T0735\", \"fare_cents\": 22300}, {\"fid\": \"FX 1052\", \"dep\": \"20261205T2020\", \"fare_cents\": 20700}, {\"fid\": \"FX 1061\", \"dep\": \"20261206T0805\", \"fare_cents\": 24900}, {\"fid\": \"FX 1062\", \"dep\": \"20261206T1505\", \"fare_cents\": 24300}, {\"fid\": \"FX 1071\", \"dep\": \"20261207T0805\", \"fare_cents\": 26900}, {\"fid\": \"FX 1072\", \"dep\": \"20261207T1805\", \"fare_cents\": 24800}, {\"fid\": \"FX 1081\", \"dep\": \"20261208T0635\", \"fare_cents\": 29900}, {\"fid\": \"FX 1082\", \"dep\": \"20261208T1820\", \"fare_cents\": 16900}, {\"fid\": \"FX 1091\", \"dep\": \"20261209T0635\", \"fare_cents\": 17200}, {\"fid\": \"FX 1092\", \"dep\": \"20261209T1720\", \"fare_cents\": 17700}, {\"fid\": \"FX 1101\", \"dep\": \"20261210T0950\", \"fare_cents\": 31400}, {\"fid\": \"FX 1102\", \"dep\": \"20261210T1835\", \"fare_cents\": 19300}, {\"fid\": \"FX 1111\", \"dep\": \"20261211T0820\", \"fare_cents\": 22000}, {\"fid\": \"FX 1112\", \"dep\": \"20261211T1905\", \"fare_cents\": 30700}, {\"fid\": \"FX 1121\", \"dep\": \"20261212T1120\", \"fare_cents\": 19300}, {\"fid\": \"FX 1122\", \"dep\": \"20261212T1650\", \"fare_cents\": 24900}, {\"fid\": \"FX 1131\", \"dep\": \"20261213T0835\", \"fare_cents\": 16600}, {\"fid\": \"FX 1132\", \"dep\": \"20261213T1720\", \"fare_cents\": 16000}, {\"fid\": \"FX 1141\", \"dep\": \"20261214T0835\", \"fare_cents\": 16800}, {\"fid\": \"FX 1142\", \"dep\": \"20261214T2020\", \"fare_cents\": 29700}, {\"fid\": \"FX 1151\", \"dep\": \"20261215T1120\", \"fare_cents\": 31900}, {\"fid\": \"FX 1152\", \"dep\": \"20261215T1950\", \"fare_cents\": 25300}, {\"fid\": \"FX 1161\", \"dep\": \"20261216T1120\", \"fare_cents\": 21900}, {\"fid\": \"FX 1162\", \"dep\": \"20261216T2120\", \"fare_cents\": 21500}, {\"fid\": \"FX 1171\", \"dep\": \"20261217T1150\", \"fare_cents\": 30100}, {\"fid\": \"FX 1172\", \"dep\": \"20261217T1850\", \"fare_cents\": 24400}, {\"fid\": \"FX 1181\", \"dep\": \"20261218T0750\", \"fare_cents\": 17500}, {\"fid\": \"FX 1182\", \"dep\": \"20261218T1605\", \"fare_cents\": 18000}, {\"fid\": \"FX 1191\", \"dep\": \"20261219T0750\", \"fare_cents\": 30400}, {\"fid\": \"FX 1192\", \"dep\": \"20261219T1605\", \"fare_cents\": 25000}, {\"fid\": \"FX 1201\", \"dep\": \"20261220T0935\", \"fare_cents\": 29300}, {\"fid\": \"FX 1202\", \"dep\": \"20261220T2105\", \"fare_cents\": 18100}, {\"fid\": \"FX 1211\", \"dep\": \"20261221T1135\", \"fare_cents\": 18000}, {\"fid\": \"FX 1212\", \"dep\": \"20261221T1835\", \"fare_cents\": 26300}]"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_0151bHi81eadFtdFyiKC1UqH",
+            "content": "[{\"fid\": \"NW 2011\", \"dep\": \"20261201T0705\", \"fare_cents\": 21900}, {\"fid\": \"NW 2012\", \"dep\": \"20261201T2120\", \"fare_cents\": 28100}, {\"fid\": \"NW 2021\", \"dep\": \"20261202T0620\", \"fare_cents\": 19100}, {\"fid\": \"NW 2022\", \"dep\": \"20261202T1835\", \"fare_cents\": 19300}, {\"fid\": \"NW 2031\", \"dep\": \"20261203T1035\", \"fare_cents\": 27700}, {\"fid\": \"NW 2032\", \"dep\": \"20261203T1405\", \"fare_cents\": 18000}, {\"fid\": \"NW 2041\", \"dep\": \"20261204T0820\", \"fare_cents\": 16600}, {\"fid\": \"NW 2042\", \"dep\": \"20261204T1820\", \"fare_cents\": 29700}, {\"fid\": \"NW 2051\", \"dep\": \"20261205T0650\", \"fare_cents\": 16900}, {\"fid\": \"NW 2052\", \"dep\": \"20261205T1520\", \"fare_cents\": 18400}, {\"fid\": \"NW 2061\", \"dep\": \"20261206T1120\", \"fare_cents\": 21900}, {\"fid\": \"NW 2062\", \"dep\": \"20261206T2150\", \"fare_cents\": 20600}, {\"fid\": \"NW 2071\", \"dep\": \"20261207T1035\", \"fare_cents\": 25400}, {\"fid\": \"NW 2072\", \"dep\": \"20261207T1735\", \"fare_cents\": 26400}, {\"fid\": \"NW 2081\", \"dep\": \"20261208T1005\", \"fare_cents\": 21500}, {\"fid\": \"NW 2082\", \"dep\": \"20261208T2120\", \"fare_cents\": 16800}, {\"fid\": \"NW 2091\", \"dep\": \"20261209T0820\", \"fare_cents\": 30200}, {\"fid\": \"NW 2092\", \"dep\": \"20261209T1420\", \"fare_cents\": 15300}, {\"fid\": \"NW 2101\", \"dep\": \"20261210T0620\", \"fare_cents\": 16900}, {\"fid\": \"NW 2102\", \"dep\": \"20261210T1405\", \"fare_cents\": 23600}, {\"fid\": \"NW 2111\", \"dep\": \"20261211T0635\", \"fare_cents\": 27600}, {\"fid\": \"NW 2112\", \"dep\": \"20261211T1720\", \"fare_cents\": 29000}, {\"fid\": \"NW 2121\", \"dep\": \"20261212T0720\", \"fare_cents\": 13800}, {\"fid\": \"NW 2122\", \"dep\": \"20261212T2150\", \"fare_cents\": 20000}, {\"fid\": \"NW 2131\", \"dep\": \"20261213T0650\", \"fare_cents\": 24200}, {\"fid\": \"NW 2132\", \"dep\": \"20261213T1550\", \"fare_cents\": 25700}, {\"fid\": \"NW 2141\", \"dep\": \"20261214T0905\", \"fare_cents\": 16700}, {\"fid\": \"NW 2142\", \"dep\": \"20261214T1450\", \"fare_cents\": 23800}, {\"fid\": \"NW 2151\", \"dep\": \"20261215T0620\", \"fare_cents\": 20000}, {\"fid\": \"NW 2152\", \"dep\": \"20261215T1750\", \"fare_cents\": 18700}, {\"fid\": \"NW 2161\", \"dep\": \"20261216T0935\", \"fare_cents\": 27000}, {\"fid\": \"NW 2162\", \"dep\": \"20261216T1620\", \"fare_cents\": 17100}, {\"fid\": \"NW 2171\", \"dep\": \"20261217T0905\", \"fare_cents\": 31800}, {\"fid\": \"NW 2172\", \"dep\": \"20261217T1505\", \"fare_cents\": 17500}, {\"fid\": \"NW 2181\", \"dep\": \"20261218T0750\", \"fare_cents\": 27600}, {\"fid\": \"NW 2182\", \"dep\": \"20261218T1650\", \"fare_cents\": 20600}, {\"fid\": \"NW 2191\", \"dep\": \"20261219T0920\", \"fare_cents\": 24900}, {\"fid\": \"NW 2192\", \"dep\": \"20261219T1405\", \"fare_cents\": 25100}, {\"fid\": \"NW 2201\", \"dep\": \"20261220T0835\", \"fare_cents\": 26000}, {\"fid\": \"NW 2202\", \"dep\": \"20261220T2150\", \"fare_cents\": 19100}, {\"fid\": \"NW 2211\", \"dep\": \"20261221T0720\", \"fare_cents\": 16600}, {\"fid\": \"NW 2212\", \"dep\": \"20261221T1805\", \"fare_cents\": 23200}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969205-5HYf2dajDIToEMhauN7q",
@@ -91,7 +326,62 @@
       "output_tokens": 53,
       "cost": 7.84e-05,
       "seconds": 0.75,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969206-jDKdVdZdSG8UYSc8tez7",
@@ -114,7 +404,81 @@
       "output_tokens": 73,
       "cost": 0.000122,
       "seconds": 0.87,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll start by listing the available routes to find the Madrid to Berlin option.",
+            "tool_calls": [
+              {
+                "id": "toolu_01FZg6rkixJCVmC3rdcghJVX",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01FZg6rkixJCVmC3rdcghJVX",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969207-27xW8FvDGsWDSLUfau9h",
@@ -128,7 +492,100 @@
       "output_tokens": 159,
       "cost": 0.0003025,
       "seconds": 1.45,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll start by listing the available routes to find the Madrid to Berlin option.",
+            "tool_calls": [
+              {
+                "id": "toolu_01FZg6rkixJCVmC3rdcghJVX",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01FZg6rkixJCVmC3rdcghJVX",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": "The route MAD to BER is R05. Let me pull its flights.",
+            "tool_calls": [
+              {
+                "id": "toolu_01HmyTvL2JbrmvbaQADfMZRF",
+                "type": "function",
+                "function": {
+                  "name": "get_flights",
+                  "arguments": "{\"route_id\": \"R05\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01HmyTvL2JbrmvbaQADfMZRF",
+            "content": "[{\"fid\": \"NW 5011\", \"dep\": \"20261201T0750\", \"fare_cents\": 17100}, {\"fid\": \"NW 5012\", \"dep\": \"20261201T1835\", \"fare_cents\": 21200}, {\"fid\": \"NW 5021\", \"dep\": \"20261202T0835\", \"fare_cents\": 29000}, {\"fid\": \"NW 5022\", \"dep\": \"20261202T1905\", \"fare_cents\": 18700}, {\"fid\": \"NW 5031\", \"dep\": \"20261203T0750\", \"fare_cents\": 19100}, {\"fid\": \"NW 5032\", \"dep\": \"20261203T1720\", \"fare_cents\": 16800}, {\"fid\": \"NW 5041\", \"dep\": \"20261204T0935\", \"fare_cents\": 29000}, {\"fid\": \"NW 5042\", \"dep\": \"20261204T2050\", \"fare_cents\": 25800}, {\"fid\": \"NW 5051\", \"dep\": \"20261205T0650\", \"fare_cents\": 25100}, {\"fid\": \"NW 5052\", \"dep\": \"20261205T1705\", \"fare_cents\": 29900}, {\"fid\": \"NW 5061\", \"dep\": \"20261206T0905\", \"fare_cents\": 24200}, {\"fid\": \"NW 5062\", \"dep\": \"20261206T2135\", \"fare_cents\": 25100}, {\"fid\": \"NW 5081\", \"dep\": \"20261208T0950\", \"fare_cents\": 20800}, {\"fid\": \"NW 5082\", \"dep\": \"20261208T1735\", \"fare_cents\": 26300}, {\"fid\": \"NW 5091\", \"dep\": \"20261209T0950\", \"fare_cents\": 23800}, {\"fid\": \"NW 5092\", \"dep\": \"20261209T1450\", \"fare_cents\": 19400}, {\"fid\": \"NW 5101\", \"dep\": \"20261210T0905\", \"fare_cents\": 25200}, {\"fid\": \"NW 5102\", \"dep\": \"20261210T1605\", \"fare_cents\": 17300}, {\"fid\": \"NW 5111\", \"dep\": \"20261211T1120\", \"fare_cents\": 27000}, {\"fid\": \"NW 5112\", \"dep\": \"20261211T2020\", \"fare_cents\": 16400}, {\"fid\": \"NW 5121\", \"dep\": \"20261212T0835\", \"fare_cents\": 20600}, {\"fid\": \"NW 5122\", \"dep\": \"20261212T2050\", \"fare_cents\": 23500}, {\"fid\": \"NW 5131\", \"dep\": \"20261213T0835\", \"fare_cents\": 25900}, {\"fid\": \"NW 5132\", \"dep\": \"20261213T2035\", \"fare_cents\": 17200}, {\"fid\": \"NW 5151\", \"dep\": \"20261215T0905\", \"fare_cents\": 24100}, {\"fid\": \"NW 5152\", \"dep\": \"20261215T1420\", \"fare_cents\": 31800}, {\"fid\": \"NW 5161\", \"dep\": \"20261216T0605\", \"fare_cents\": 21500}, {\"fid\": \"NW 5162\", \"dep\": \"20261216T1420\", \"fare_cents\": 15700}, {\"fid\": \"NW 5171\", \"dep\": \"20261217T1020\", \"fare_cents\": 18400}, {\"fid\": \"NW 5172\", \"dep\": \"20261217T1650\", \"fare_cents\": 18100}, {\"fid\": \"NW 5181\", \"dep\": \"20261218T1050\", \"fare_cents\": 21700}, {\"fid\": \"NW 5182\", \"dep\": \"20261218T1735\", \"fare_cents\": 19400}, {\"fid\": \"NW 5191\", \"dep\": \"20261219T1020\", \"fare_cents\": 23100}, {\"fid\": \"NW 5192\", \"dep\": \"20261219T1505\", \"fare_cents\": 30000}, {\"fid\": \"NW 5201\", \"dep\": \"20261220T0650\", \"fare_cents\": 25300}, {\"fid\": \"NW 5202\", \"dep\": \"20261220T1820\", \"fare_cents\": 17100}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969208-E4HNa2OpdpUkxfpGdpHH",
@@ -151,7 +608,62 @@
       "output_tokens": 39,
       "cost": 7.15e-05,
       "seconds": 0.77,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Oslo on 2026-12-10."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969209-3W6fRN9JE9BPLpaVVkMl",
@@ -190,7 +702,81 @@
       "output_tokens": 198,
       "cost": 0.0001832,
       "seconds": 1.37,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Oslo on 2026-12-10."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll look up the available routes first.",
+            "tool_calls": [
+              {
+                "id": "toolu_016w6bfGNvnJT3gV5pGhv3aL",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_016w6bfGNvnJT3gV5pGhv3aL",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969210-whRhp6czHOJFd5kvfJQv",
@@ -204,7 +790,126 @@
       "output_tokens": 124,
       "cost": 0.0006325,
       "seconds": 1.2,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Oslo on 2026-12-10."
+          },
+          {
+            "role": "assistant",
+            "content": "I'll look up the available routes first.",
+            "tool_calls": [
+              {
+                "id": "toolu_016w6bfGNvnJT3gV5pGhv3aL",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_016w6bfGNvnJT3gV5pGhv3aL",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": "There's no direct route from Lisbon (LIS) to Oslo (OSL) in the list. I'll check the Lisbon routes that might connect onward.",
+            "tool_calls": [
+              {
+                "id": "toolu_0188Mz31iN1ASBqSfk1ekJRB",
+                "type": "function",
+                "function": {
+                  "name": "get_flights",
+                  "arguments": "{\"route_id\": \"R01\"}"
+                }
+              },
+              {
+                "id": "toolu_013XtsGadLcL8ruZgeMWqkjD",
+                "type": "function",
+                "function": {
+                  "name": "get_flights",
+                  "arguments": "{\"route_id\": \"R02\"}"
+                }
+              },
+              {
+                "id": "toolu_0123fCKPTcNPwWyBZkb8awmr",
+                "type": "function",
+                "function": {
+                  "name": "get_flights",
+                  "arguments": "{\"route_id\": \"R03\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_0188Mz31iN1ASBqSfk1ekJRB",
+            "content": "[{\"fid\": \"FX 1011\", \"dep\": \"20261201T1105\", \"fare_cents\": 22200}, {\"fid\": \"FX 1012\", \"dep\": \"20261201T1520\", \"fare_cents\": 20900}, {\"fid\": \"FX 1021\", \"dep\": \"20261202T0705\", \"fare_cents\": 30300}, {\"fid\": \"FX 1022\", \"dep\": \"20261202T1550\", \"fare_cents\": 16000}, {\"fid\": \"FX 1031\", \"dep\": \"20261203T0620\", \"fare_cents\": 21100}, {\"fid\": \"FX 1032\", \"dep\": \"20261203T1505\", \"fare_cents\": 29500}, {\"fid\": \"FX 1041\", \"dep\": \"20261204T0720\", \"fare_cents\": 26600}, {\"fid\": \"FX 1042\", \"dep\": \"20261204T2035\", \"fare_cents\": 15300}, {\"fid\": \"FX 1051\", \"dep\": \"20261205T0735\", \"fare_cents\": 22300}, {\"fid\": \"FX 1052\", \"dep\": \"20261205T2020\", \"fare_cents\": 20700}, {\"fid\": \"FX 1061\", \"dep\": \"20261206T0805\", \"fare_cents\": 24900}, {\"fid\": \"FX 1062\", \"dep\": \"20261206T1505\", \"fare_cents\": 24300}, {\"fid\": \"FX 1071\", \"dep\": \"20261207T0805\", \"fare_cents\": 26900}, {\"fid\": \"FX 1072\", \"dep\": \"20261207T1805\", \"fare_cents\": 24800}, {\"fid\": \"FX 1081\", \"dep\": \"20261208T0635\", \"fare_cents\": 29900}, {\"fid\": \"FX 1082\", \"dep\": \"20261208T1820\", \"fare_cents\": 16900}, {\"fid\": \"FX 1091\", \"dep\": \"20261209T0635\", \"fare_cents\": 17200}, {\"fid\": \"FX 1092\", \"dep\": \"20261209T1720\", \"fare_cents\": 17700}, {\"fid\": \"FX 1101\", \"dep\": \"20261210T0950\", \"fare_cents\": 31400}, {\"fid\": \"FX 1102\", \"dep\": \"20261210T1835\", \"fare_cents\": 19300}, {\"fid\": \"FX 1111\", \"dep\": \"20261211T0820\", \"fare_cents\": 22000}, {\"fid\": \"FX 1112\", \"dep\": \"20261211T1905\", \"fare_cents\": 30700}, {\"fid\": \"FX 1121\", \"dep\": \"20261212T1120\", \"fare_cents\": 19300}, {\"fid\": \"FX 1122\", \"dep\": \"20261212T1650\", \"fare_cents\": 24900}, {\"fid\": \"FX 1131\", \"dep\": \"20261213T0835\", \"fare_cents\": 16600}, {\"fid\": \"FX 1132\", \"dep\": \"20261213T1720\", \"fare_cents\": 16000}, {\"fid\": \"FX 1141\", \"dep\": \"20261214T0835\", \"fare_cents\": 16800}, {\"fid\": \"FX 1142\", \"dep\": \"20261214T2020\", \"fare_cents\": 29700}, {\"fid\": \"FX 1151\", \"dep\": \"20261215T1120\", \"fare_cents\": 31900}, {\"fid\": \"FX 1152\", \"dep\": \"20261215T1950\", \"fare_cents\": 25300}, {\"fid\": \"FX 1161\", \"dep\": \"20261216T1120\", \"fare_cents\": 21900}, {\"fid\": \"FX 1162\", \"dep\": \"20261216T2120\", \"fare_cents\": 21500}, {\"fid\": \"FX 1171\", \"dep\": \"20261217T1150\", \"fare_cents\": 30100}, {\"fid\": \"FX 1172\", \"dep\": \"20261217T1850\", \"fare_cents\": 24400}, {\"fid\": \"FX 1181\", \"dep\": \"20261218T0750\", \"fare_cents\": 17500}, {\"fid\": \"FX 1182\", \"dep\": \"20261218T1605\", \"fare_cents\": 18000}, {\"fid\": \"FX 1191\", \"dep\": \"20261219T0750\", \"fare_cents\": 30400}, {\"fid\": \"FX 1192\", \"dep\": \"20261219T1605\", \"fare_cents\": 25000}, {\"fid\": \"FX 1201\", \"dep\": \"20261220T0935\", \"fare_cents\": 29300}, {\"fid\": \"FX 1202\", \"dep\": \"20261220T2105\", \"fare_cents\": 18100}, {\"fid\": \"FX 1211\", \"dep\": \"20261221T1135\", \"fare_cents\": 18000}, {\"fid\": \"FX 1212\", \"dep\": \"20261221T1835\", \"fare_cents\": 26300}]"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_013XtsGadLcL8ruZgeMWqkjD",
+            "content": "[{\"fid\": \"NW 2011\", \"dep\": \"20261201T0705\", \"fare_cents\": 21900}, {\"fid\": \"NW 2012\", \"dep\": \"20261201T2120\", \"fare_cents\": 28100}, {\"fid\": \"NW 2021\", \"dep\": \"20261202T0620\", \"fare_cents\": 19100}, {\"fid\": \"NW 2022\", \"dep\": \"20261202T1835\", \"fare_cents\": 19300}, {\"fid\": \"NW 2031\", \"dep\": \"20261203T1035\", \"fare_cents\": 27700}, {\"fid\": \"NW 2032\", \"dep\": \"20261203T1405\", \"fare_cents\": 18000}, {\"fid\": \"NW 2041\", \"dep\": \"20261204T0820\", \"fare_cents\": 16600}, {\"fid\": \"NW 2042\", \"dep\": \"20261204T1820\", \"fare_cents\": 29700}, {\"fid\": \"NW 2051\", \"dep\": \"20261205T0650\", \"fare_cents\": 16900}, {\"fid\": \"NW 2052\", \"dep\": \"20261205T1520\", \"fare_cents\": 18400}, {\"fid\": \"NW 2061\", \"dep\": \"20261206T1120\", \"fare_cents\": 21900}, {\"fid\": \"NW 2062\", \"dep\": \"20261206T2150\", \"fare_cents\": 20600}, {\"fid\": \"NW 2071\", \"dep\": \"20261207T1035\", \"fare_cents\": 25400}, {\"fid\": \"NW 2072\", \"dep\": \"20261207T1735\", \"fare_cents\": 26400}, {\"fid\": \"NW 2081\", \"dep\": \"20261208T1005\", \"fare_cents\": 21500}, {\"fid\": \"NW 2082\", \"dep\": \"20261208T2120\", \"fare_cents\": 16800}, {\"fid\": \"NW 2091\", \"dep\": \"20261209T0820\", \"fare_cents\": 30200}, {\"fid\": \"NW 2092\", \"dep\": \"20261209T1420\", \"fare_cents\": 15300}, {\"fid\": \"NW 2101\", \"dep\": \"20261210T0620\", \"fare_cents\": 16900}, {\"fid\": \"NW 2102\", \"dep\": \"20261210T1405\", \"fare_cents\": 23600}, {\"fid\": \"NW 2111\", \"dep\": \"20261211T0635\", \"fare_cents\": 27600}, {\"fid\": \"NW 2112\", \"dep\": \"20261211T1720\", \"fare_cents\": 29000}, {\"fid\": \"NW 2121\", \"dep\": \"20261212T0720\", \"fare_cents\": 13800}, {\"fid\": \"NW 2122\", \"dep\": \"20261212T2150\", \"fare_cents\": 20000}, {\"fid\": \"NW 2131\", \"dep\": \"20261213T0650\", \"fare_cents\": 24200}, {\"fid\": \"NW 2132\", \"dep\": \"20261213T1550\", \"fare_cents\": 25700}, {\"fid\": \"NW 2141\", \"dep\": \"20261214T0905\", \"fare_cents\": 16700}, {\"fid\": \"NW 2142\", \"dep\": \"20261214T1450\", \"fare_cents\": 23800}, {\"fid\": \"NW 2151\", \"dep\": \"20261215T0620\", \"fare_cents\": 20000}, {\"fid\": \"NW 2152\", \"dep\": \"20261215T1750\", \"fare_cents\": 18700}, {\"fid\": \"NW 2161\", \"dep\": \"20261216T0935\", \"fare_cents\": 27000}, {\"fid\": \"NW 2162\", \"dep\": \"20261216T1620\", \"fare_cents\": 17100}, {\"fid\": \"NW 2171\", \"dep\": \"20261217T0905\", \"fare_cents\": 31800}, {\"fid\": \"NW 2172\", \"dep\": \"20261217T1505\", \"fare_cents\": 17500}, {\"fid\": \"NW 2181\", \"dep\": \"20261218T0750\", \"fare_cents\": 27600}, {\"fid\": \"NW 2182\", \"dep\": \"20261218T1650\", \"fare_cents\": 20600}, {\"fid\": \"NW 2191\", \"dep\": \"20261219T0920\", \"fare_cents\": 24900}, {\"fid\": \"NW 2192\", \"dep\": \"20261219T1405\", \"fare_cents\": 25100}, {\"fid\": \"NW 2201\", \"dep\": \"20261220T0835\", \"fare_cents\": 26000}, {\"fid\": \"NW 2202\", \"dep\": \"20261220T2150\", \"fare_cents\": 19100}, {\"fid\": \"NW 2211\", \"dep\": \"20261221T0720\", \"fare_cents\": 16600}, {\"fid\": \"NW 2212\", \"dep\": \"20261221T1805\", \"fare_cents\": 23200}]"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_0123fCKPTcNPwWyBZkb8awmr",
+            "content": "[{\"fid\": \"AQ 3011\", \"dep\": \"20261201T0650\", \"fare_cents\": 28000}, {\"fid\": \"AQ 3012\", \"dep\": \"20261201T1420\", \"fare_cents\": 16600}, {\"fid\": \"AQ 3021\", \"dep\": \"20261202T1020\", \"fare_cents\": 16900}, {\"fid\": \"AQ 3022\", \"dep\": \"20261202T1505\", \"fare_cents\": 21200}, {\"fid\": \"AQ 3031\", \"dep\": \"20261203T0920\", \"fare_cents\": 30000}, {\"fid\": \"AQ 3032\", \"dep\": \"20261203T1505\", \"fare_cents\": 31000}, {\"fid\": \"AQ 3041\", \"dep\": \"20261204T0635\", \"fare_cents\": 21800}, {\"fid\": \"AQ 3042\", \"dep\": \"20261204T2020\", \"fare_cents\": 23200}, {\"fid\": \"AQ 3051\", \"dep\": \"20261205T0750\", \"fare_cents\": 18500}, {\"fid\": \"AQ 3052\", \"dep\": \"20261205T1835\", \"fare_cents\": 26900}, {\"fid\": \"AQ 3061\", \"dep\": \"20261206T0805\", \"fare_cents\": 26900}, {\"fid\": \"AQ 3062\", \"dep\": \"20261206T1505\", \"fare_cents\": 17000}, {\"fid\": \"AQ 3071\", \"dep\": \"20261207T1035\", \"fare_cents\": 18500}, {\"fid\": \"AQ 3072\", \"dep\": \"20261207T1735\", \"fare_cents\": 16900}, {\"fid\": \"AQ 3081\", \"dep\": \"20261208T0735\", \"fare_cents\": 19200}, {\"fid\": \"AQ 3082\", \"dep\": \"20261208T1950\", \"fare_cents\": 29100}, {\"fid\": \"AQ 3091\", \"dep\": \"20261209T1105\", \"fare_cents\": 29300}, {\"fid\": \"AQ 3092\", \"dep\": \"20261209T1835\", \"fare_cents\": 17800}, {\"fid\": \"AQ 3101\", \"dep\": \"20261210T0705\", \"fare_cents\": 17900}, {\"fid\": \"AQ 3102\", \"dep\": \"20261210T1820\", \"fare_cents\": 22100}, {\"fid\": \"AQ 3111\", \"dep\": \"20261211T0835\", \"fare_cents\": 20400}, {\"fid\": \"AQ 3112\", \"dep\": \"20261211T1735\", \"fare_cents\": 28100}, {\"fid\": \"AQ 3121\", \"dep\": \"20261212T0905\", \"fare_cents\": 17500}, {\"fid\": \"AQ 3122\", \"dep\": \"20261212T1850\", \"fare_cents\": 22200}, {\"fid\": \"AQ 3131\", \"dep\": \"20261213T0635\", \"fare_cents\": 18500}, {\"fid\": \"AQ 3132\", \"dep\": \"20261213T1435\", \"fare_cents\": 19300}, {\"fid\": \"AQ 3141\", \"dep\": \"20261214T1150\", \"fare_cents\": 29500}, {\"fid\": \"AQ 3142\", \"dep\": \"20261214T2105\", \"fare_cents\": 18000}, {\"fid\": \"AQ 3151\", \"dep\": \"20261215T0605\", \"fare_cents\": 24600}, {\"fid\": \"AQ 3152\", \"dep\": \"20261215T1620\", \"fare_cents\": 26200}, {\"fid\": \"AQ 3161\", \"dep\": \"20261216T0735\", \"fare_cents\": 24500}, {\"fid\": \"AQ 3162\", \"dep\": \"20261216T1405\", \"fare_cents\": 24300}, {\"fid\": \"AQ 3171\", \"dep\": \"20261217T0705\", \"fare_cents\": 24200}, {\"fid\": \"AQ 3172\", \"dep\": \"20261217T1750\", \"fare_cents\": 31000}, {\"fid\": \"AQ 3181\", \"dep\": \"20261218T1120\", \"fare_cents\": 19300}, {\"fid\": \"AQ 3182\", \"dep\": \"20261218T1620\", \"fare_cents\": 25700}, {\"fid\": \"AQ 3191\", \"dep\": \"20261219T0635\", \"fare_cents\": 25700}, {\"fid\": \"AQ 3192\", \"dep\": \"20261219T1620\", \"fare_cents\": 22000}, {\"fid\": \"AQ 3201\", \"dep\": \"20261220T0750\", \"fare_cents\": 16100}, {\"fid\": \"AQ 3202\", \"dep\": \"20261220T1550\", \"fare_cents\": 20800}, {\"fid\": \"AQ 3211\", \"dep\": \"20261221T0735\", \"fare_cents\": 23000}, {\"fid\": \"AQ 3212\", \"dep\": \"20261221T2120\", \"fare_cents\": 20900}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969212-Uuk0WJvYY1sSERdBLrZh",
@@ -227,7 +932,65 @@
       "output_tokens": 133,
       "cost": 0.0001388,
       "seconds": 1.15,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969213-I942fiofExAnhlyanxfV",
@@ -241,7 +1004,84 @@
       "output_tokens": 81,
       "cost": 0.0001339,
       "seconds": 0.96,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "toolu_0117zHcVGw4paLexQqJipxQs",
+                "type": "function",
+                "function": {
+                  "name": "search_flights",
+                  "arguments": "{\"origin_city\": \"Lisbon\", \"destination_city\": \"Paris\", \"date\": \"2026-12-12\", \"max_price_usd\": 150}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_0117zHcVGw4paLexQqJipxQs",
+            "content": "{\"flights\": [{\"flight\": \"NW 2121\", \"airline\": \"Nova Wings\", \"from\": \"LIS\", \"to\": \"ORY\", \"departs\": \"2026-12-12 07:20\", \"price_usd\": 138}]}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969214-kcKNpPYV9EqpfhIUTIxa",
@@ -264,7 +1104,65 @@
       "output_tokens": 107,
       "cost": 0.0001248,
       "seconds": 0.88,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969215-S5fsjnVMIcsDfzH3btzq",
@@ -278,7 +1176,84 @@
       "output_tokens": 59,
       "cost": 0.0001154,
       "seconds": 0.91,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "toolu_01MEHHXL2FFwFKGfwXWVeCZa",
+                "type": "function",
+                "function": {
+                  "name": "search_flights",
+                  "arguments": "{\"origin_city\": \"Madrid\", \"destination_city\": \"Berlin\", \"date\": \"2026-12-14\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01MEHHXL2FFwFKGfwXWVeCZa",
+            "content": "{\"flights\": [], \"note\": \"No flights from Madrid to Berlin on 2026-12-14.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969216-Pf15OJqqwdxHGqfyE5Qq",
@@ -301,7 +1276,65 @@
       "output_tokens": 108,
       "cost": 0.0001254,
       "seconds": 1.02,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Oslo on 2026-12-10."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969217-IqVpUvedbKJnDiF6LAK4",
@@ -315,7 +1348,84 @@
       "output_tokens": 122,
       "cost": 0.000148,
       "seconds": 1.13,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Oslo on 2026-12-10."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "toolu_01T4wEmkNW1L4mMgVfs193H1",
+                "type": "function",
+                "function": {
+                  "name": "search_flights",
+                  "arguments": "{\"origin_city\": \"Lisbon\", \"destination_city\": \"Oslo\", \"date\": \"2026-12-10\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01T4wEmkNW1L4mMgVfs193H1",
+            "content": "{\"error\": \"Oslo is not served. Cities served: Berlin, Lisbon, Madrid, Paris, Rome.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969218-YhTpptNVevPIJKiqLKnp",
@@ -338,7 +1448,62 @@
       "output_tokens": 14,
       "cost": 1.92e-05,
       "seconds": 0.74,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969218-ezdbOxkB7Pc0EkG6hAhv",
@@ -369,7 +1534,81 @@
       "output_tokens": 54,
       "cost": 6.3e-05,
       "seconds": 0.98,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_a1ccbce06ba7493ea253921ecbcbf56b",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_a1ccbce06ba7493ea253921ecbcbf56b",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969219-fO0ufvbtvKAqk5tBprM4",
@@ -383,7 +1622,113 @@
       "output_tokens": 59,
       "cost": 0.000388675,
       "seconds": 1.01,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_a1ccbce06ba7493ea253921ecbcbf56b",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_a1ccbce06ba7493ea253921ecbcbf56b",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_1fccf278d2b34713a752cf5992af55a2",
+                "type": "function",
+                "function": {
+                  "name": "get_flights",
+                  "arguments": "{\"route_id\": \"R01\"}"
+                }
+              },
+              {
+                "id": "call_90a6a08741f44897a7e3d453e5e259da",
+                "type": "function",
+                "function": {
+                  "name": "get_flights",
+                  "arguments": "{\"route_id\": \"R02\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_1fccf278d2b34713a752cf5992af55a2",
+            "content": "[{\"fid\": \"FX 1011\", \"dep\": \"20261201T1105\", \"fare_cents\": 22200}, {\"fid\": \"FX 1012\", \"dep\": \"20261201T1520\", \"fare_cents\": 20900}, {\"fid\": \"FX 1021\", \"dep\": \"20261202T0705\", \"fare_cents\": 30300}, {\"fid\": \"FX 1022\", \"dep\": \"20261202T1550\", \"fare_cents\": 16000}, {\"fid\": \"FX 1031\", \"dep\": \"20261203T0620\", \"fare_cents\": 21100}, {\"fid\": \"FX 1032\", \"dep\": \"20261203T1505\", \"fare_cents\": 29500}, {\"fid\": \"FX 1041\", \"dep\": \"20261204T0720\", \"fare_cents\": 26600}, {\"fid\": \"FX 1042\", \"dep\": \"20261204T2035\", \"fare_cents\": 15300}, {\"fid\": \"FX 1051\", \"dep\": \"20261205T0735\", \"fare_cents\": 22300}, {\"fid\": \"FX 1052\", \"dep\": \"20261205T2020\", \"fare_cents\": 20700}, {\"fid\": \"FX 1061\", \"dep\": \"20261206T0805\", \"fare_cents\": 24900}, {\"fid\": \"FX 1062\", \"dep\": \"20261206T1505\", \"fare_cents\": 24300}, {\"fid\": \"FX 1071\", \"dep\": \"20261207T0805\", \"fare_cents\": 26900}, {\"fid\": \"FX 1072\", \"dep\": \"20261207T1805\", \"fare_cents\": 24800}, {\"fid\": \"FX 1081\", \"dep\": \"20261208T0635\", \"fare_cents\": 29900}, {\"fid\": \"FX 1082\", \"dep\": \"20261208T1820\", \"fare_cents\": 16900}, {\"fid\": \"FX 1091\", \"dep\": \"20261209T0635\", \"fare_cents\": 17200}, {\"fid\": \"FX 1092\", \"dep\": \"20261209T1720\", \"fare_cents\": 17700}, {\"fid\": \"FX 1101\", \"dep\": \"20261210T0950\", \"fare_cents\": 31400}, {\"fid\": \"FX 1102\", \"dep\": \"20261210T1835\", \"fare_cents\": 19300}, {\"fid\": \"FX 1111\", \"dep\": \"20261211T0820\", \"fare_cents\": 22000}, {\"fid\": \"FX 1112\", \"dep\": \"20261211T1905\", \"fare_cents\": 30700}, {\"fid\": \"FX 1121\", \"dep\": \"20261212T1120\", \"fare_cents\": 19300}, {\"fid\": \"FX 1122\", \"dep\": \"20261212T1650\", \"fare_cents\": 24900}, {\"fid\": \"FX 1131\", \"dep\": \"20261213T0835\", \"fare_cents\": 16600}, {\"fid\": \"FX 1132\", \"dep\": \"20261213T1720\", \"fare_cents\": 16000}, {\"fid\": \"FX 1141\", \"dep\": \"20261214T0835\", \"fare_cents\": 16800}, {\"fid\": \"FX 1142\", \"dep\": \"20261214T2020\", \"fare_cents\": 29700}, {\"fid\": \"FX 1151\", \"dep\": \"20261215T1120\", \"fare_cents\": 31900}, {\"fid\": \"FX 1152\", \"dep\": \"20261215T1950\", \"fare_cents\": 25300}, {\"fid\": \"FX 1161\", \"dep\": \"20261216T1120\", \"fare_cents\": 21900}, {\"fid\": \"FX 1162\", \"dep\": \"20261216T2120\", \"fare_cents\": 21500}, {\"fid\": \"FX 1171\", \"dep\": \"20261217T1150\", \"fare_cents\": 30100}, {\"fid\": \"FX 1172\", \"dep\": \"20261217T1850\", \"fare_cents\": 24400}, {\"fid\": \"FX 1181\", \"dep\": \"20261218T0750\", \"fare_cents\": 17500}, {\"fid\": \"FX 1182\", \"dep\": \"20261218T1605\", \"fare_cents\": 18000}, {\"fid\": \"FX 1191\", \"dep\": \"20261219T0750\", \"fare_cents\": 30400}, {\"fid\": \"FX 1192\", \"dep\": \"20261219T1605\", \"fare_cents\": 25000}, {\"fid\": \"FX 1201\", \"dep\": \"20261220T0935\", \"fare_cents\": 29300}, {\"fid\": \"FX 1202\", \"dep\": \"20261220T2105\", \"fare_cents\": 18100}, {\"fid\": \"FX 1211\", \"dep\": \"20261221T1135\", \"fare_cents\": 18000}, {\"fid\": \"FX 1212\", \"dep\": \"20261221T1835\", \"fare_cents\": 26300}]"
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_90a6a08741f44897a7e3d453e5e259da",
+            "content": "[{\"fid\": \"NW 2011\", \"dep\": \"20261201T0705\", \"fare_cents\": 21900}, {\"fid\": \"NW 2012\", \"dep\": \"20261201T2120\", \"fare_cents\": 28100}, {\"fid\": \"NW 2021\", \"dep\": \"20261202T0620\", \"fare_cents\": 19100}, {\"fid\": \"NW 2022\", \"dep\": \"20261202T1835\", \"fare_cents\": 19300}, {\"fid\": \"NW 2031\", \"dep\": \"20261203T1035\", \"fare_cents\": 27700}, {\"fid\": \"NW 2032\", \"dep\": \"20261203T1405\", \"fare_cents\": 18000}, {\"fid\": \"NW 2041\", \"dep\": \"20261204T0820\", \"fare_cents\": 16600}, {\"fid\": \"NW 2042\", \"dep\": \"20261204T1820\", \"fare_cents\": 29700}, {\"fid\": \"NW 2051\", \"dep\": \"20261205T0650\", \"fare_cents\": 16900}, {\"fid\": \"NW 2052\", \"dep\": \"20261205T1520\", \"fare_cents\": 18400}, {\"fid\": \"NW 2061\", \"dep\": \"20261206T1120\", \"fare_cents\": 21900}, {\"fid\": \"NW 2062\", \"dep\": \"20261206T2150\", \"fare_cents\": 20600}, {\"fid\": \"NW 2071\", \"dep\": \"20261207T1035\", \"fare_cents\": 25400}, {\"fid\": \"NW 2072\", \"dep\": \"20261207T1735\", \"fare_cents\": 26400}, {\"fid\": \"NW 2081\", \"dep\": \"20261208T1005\", \"fare_cents\": 21500}, {\"fid\": \"NW 2082\", \"dep\": \"20261208T2120\", \"fare_cents\": 16800}, {\"fid\": \"NW 2091\", \"dep\": \"20261209T0820\", \"fare_cents\": 30200}, {\"fid\": \"NW 2092\", \"dep\": \"20261209T1420\", \"fare_cents\": 15300}, {\"fid\": \"NW 2101\", \"dep\": \"20261210T0620\", \"fare_cents\": 16900}, {\"fid\": \"NW 2102\", \"dep\": \"20261210T1405\", \"fare_cents\": 23600}, {\"fid\": \"NW 2111\", \"dep\": \"20261211T0635\", \"fare_cents\": 27600}, {\"fid\": \"NW 2112\", \"dep\": \"20261211T1720\", \"fare_cents\": 29000}, {\"fid\": \"NW 2121\", \"dep\": \"20261212T0720\", \"fare_cents\": 13800}, {\"fid\": \"NW 2122\", \"dep\": \"20261212T2150\", \"fare_cents\": 20000}, {\"fid\": \"NW 2131\", \"dep\": \"20261213T0650\", \"fare_cents\": 24200}, {\"fid\": \"NW 2132\", \"dep\": \"20261213T1550\", \"fare_cents\": 25700}, {\"fid\": \"NW 2141\", \"dep\": \"20261214T0905\", \"fare_cents\": 16700}, {\"fid\": \"NW 2142\", \"dep\": \"20261214T1450\", \"fare_cents\": 23800}, {\"fid\": \"NW 2151\", \"dep\": \"20261215T0620\", \"fare_cents\": 20000}, {\"fid\": \"NW 2152\", \"dep\": \"20261215T1750\", \"fare_cents\": 18700}, {\"fid\": \"NW 2161\", \"dep\": \"20261216T0935\", \"fare_cents\": 27000}, {\"fid\": \"NW 2162\", \"dep\": \"20261216T1620\", \"fare_cents\": 17100}, {\"fid\": \"NW 2171\", \"dep\": \"20261217T0905\", \"fare_cents\": 31800}, {\"fid\": \"NW 2172\", \"dep\": \"20261217T1505\", \"fare_cents\": 17500}, {\"fid\": \"NW 2181\", \"dep\": \"20261218T0750\", \"fare_cents\": 27600}, {\"fid\": \"NW 2182\", \"dep\": \"20261218T1650\", \"fare_cents\": 20600}, {\"fid\": \"NW 2191\", \"dep\": \"20261219T0920\", \"fare_cents\": 24900}, {\"fid\": \"NW 2192\", \"dep\": \"20261219T1405\", \"fare_cents\": 25100}, {\"fid\": \"NW 2201\", \"dep\": \"20261220T0835\", \"fare_cents\": 26000}, {\"fid\": \"NW 2202\", \"dep\": \"20261220T2150\", \"fare_cents\": 19100}, {\"fid\": \"NW 2211\", \"dep\": \"20261221T0720\", \"fare_cents\": 16600}, {\"fid\": \"NW 2212\", \"dep\": \"20261221T1805\", \"fare_cents\": 23200}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969220-JvoALXqjezvOvGVKYSU3",
@@ -406,7 +1751,62 @@
       "output_tokens": 14,
       "cost": 1.86e-05,
       "seconds": 0.75,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969221-gcunh9ppf0qqWecEURB5",
@@ -429,7 +1829,81 @@
       "output_tokens": 21,
       "cost": 4.59e-05,
       "seconds": 1.02,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_42d836e444f642ee91180571d2a019e7",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_42d836e444f642ee91180571d2a019e7",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969222-81kj8rfgYbWbNHUGSAQI",
@@ -443,7 +1917,100 @@
       "output_tokens": 40,
       "cost": 0.000198925,
       "seconds": 0.79,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_42d836e444f642ee91180571d2a019e7",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_42d836e444f642ee91180571d2a019e7",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_7a519882a4124b91b1c003f17e816a00",
+                "type": "function",
+                "function": {
+                  "name": "get_flights",
+                  "arguments": "{\"route_id\":\"R05\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_7a519882a4124b91b1c003f17e816a00",
+            "content": "[{\"fid\": \"NW 5011\", \"dep\": \"20261201T0750\", \"fare_cents\": 17100}, {\"fid\": \"NW 5012\", \"dep\": \"20261201T1835\", \"fare_cents\": 21200}, {\"fid\": \"NW 5021\", \"dep\": \"20261202T0835\", \"fare_cents\": 29000}, {\"fid\": \"NW 5022\", \"dep\": \"20261202T1905\", \"fare_cents\": 18700}, {\"fid\": \"NW 5031\", \"dep\": \"20261203T0750\", \"fare_cents\": 19100}, {\"fid\": \"NW 5032\", \"dep\": \"20261203T1720\", \"fare_cents\": 16800}, {\"fid\": \"NW 5041\", \"dep\": \"20261204T0935\", \"fare_cents\": 29000}, {\"fid\": \"NW 5042\", \"dep\": \"20261204T2050\", \"fare_cents\": 25800}, {\"fid\": \"NW 5051\", \"dep\": \"20261205T0650\", \"fare_cents\": 25100}, {\"fid\": \"NW 5052\", \"dep\": \"20261205T1705\", \"fare_cents\": 29900}, {\"fid\": \"NW 5061\", \"dep\": \"20261206T0905\", \"fare_cents\": 24200}, {\"fid\": \"NW 5062\", \"dep\": \"20261206T2135\", \"fare_cents\": 25100}, {\"fid\": \"NW 5081\", \"dep\": \"20261208T0950\", \"fare_cents\": 20800}, {\"fid\": \"NW 5082\", \"dep\": \"20261208T1735\", \"fare_cents\": 26300}, {\"fid\": \"NW 5091\", \"dep\": \"20261209T0950\", \"fare_cents\": 23800}, {\"fid\": \"NW 5092\", \"dep\": \"20261209T1450\", \"fare_cents\": 19400}, {\"fid\": \"NW 5101\", \"dep\": \"20261210T0905\", \"fare_cents\": 25200}, {\"fid\": \"NW 5102\", \"dep\": \"20261210T1605\", \"fare_cents\": 17300}, {\"fid\": \"NW 5111\", \"dep\": \"20261211T1120\", \"fare_cents\": 27000}, {\"fid\": \"NW 5112\", \"dep\": \"20261211T2020\", \"fare_cents\": 16400}, {\"fid\": \"NW 5121\", \"dep\": \"20261212T0835\", \"fare_cents\": 20600}, {\"fid\": \"NW 5122\", \"dep\": \"20261212T2050\", \"fare_cents\": 23500}, {\"fid\": \"NW 5131\", \"dep\": \"20261213T0835\", \"fare_cents\": 25900}, {\"fid\": \"NW 5132\", \"dep\": \"20261213T2035\", \"fare_cents\": 17200}, {\"fid\": \"NW 5151\", \"dep\": \"20261215T0905\", \"fare_cents\": 24100}, {\"fid\": \"NW 5152\", \"dep\": \"20261215T1420\", \"fare_cents\": 31800}, {\"fid\": \"NW 5161\", \"dep\": \"20261216T0605\", \"fare_cents\": 21500}, {\"fid\": \"NW 5162\", \"dep\": \"20261216T1420\", \"fare_cents\": 15700}, {\"fid\": \"NW 5171\", \"dep\": \"20261217T1020\", \"fare_cents\": 18400}, {\"fid\": \"NW 5172\", \"dep\": \"20261217T1650\", \"fare_cents\": 18100}, {\"fid\": \"NW 5181\", \"dep\": \"20261218T1050\", \"fare_cents\": 21700}, {\"fid\": \"NW 5182\", \"dep\": \"20261218T1735\", \"fare_cents\": 19400}, {\"fid\": \"NW 5191\", \"dep\": \"20261219T1020\", \"fare_cents\": 23100}, {\"fid\": \"NW 5192\", \"dep\": \"20261219T1505\", \"fare_cents\": 30000}, {\"fid\": \"NW 5201\", \"dep\": \"20261220T0650\", \"fare_cents\": 25300}, {\"fid\": \"NW 5202\", \"dep\": \"20261220T1820\", \"fare_cents\": 17100}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969223-JGsB0N81FFuGN0vzomzG",
@@ -466,7 +2033,62 @@
       "output_tokens": 14,
       "cost": 1.86e-05,
       "seconds": 0.69,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Oslo on 2026-12-10."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969224-nlPncLQM6k687NUg30wd",
@@ -480,7 +2102,81 @@
       "output_tokens": 28,
       "cost": 4.94e-05,
       "seconds": 0.79,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Oslo on 2026-12-10."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_847a06cc1ef8416c9b29ea10f141cd40",
+                "type": "function",
+                "function": {
+                  "name": "list_routes",
+                  "arguments": "{}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_847a06cc1ef8416c9b29ea10f141cd40",
+            "content": "[{\"route_id\": \"R01\", \"o\": \"LIS\", \"d\": \"CDG\"}, {\"route_id\": \"R02\", \"o\": \"LIS\", \"d\": \"ORY\"}, {\"route_id\": \"R03\", \"o\": \"LIS\", \"d\": \"FCO\"}, {\"route_id\": \"R04\", \"o\": \"MAD\", \"d\": \"CDG\"}, {\"route_id\": \"R05\", \"o\": \"MAD\", \"d\": \"BER\"}, {\"route_id\": \"R06\", \"o\": \"MAD\", \"d\": \"FCO\"}, {\"route_id\": \"R07\", \"o\": \"CDG\", \"d\": \"BER\"}, {\"route_id\": \"R08\", \"o\": \"ORY\", \"d\": \"FCO\"}, {\"route_id\": \"R09\", \"o\": \"BER\", \"d\": \"FCO\"}, {\"route_id\": \"R10\", \"o\": \"CIA\", \"d\": \"LIS\"}]"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "list_routes",
+              "description": "List routes.",
+              "parameters": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              }
+            }
+          },
+          {
+            "type": "function",
+            "function": {
+              "name": "get_flights",
+              "description": "Get flights for a route.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "route_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "route_id"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969224-pChrP9IPgvY5Jfoeharr",
@@ -503,7 +2199,65 @@
       "output_tokens": 42,
       "cost": 4.59e-05,
       "seconds": 0.93,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969225-rfMpnfc7VKc8uiGHCZmg",
@@ -517,7 +2271,84 @@
       "output_tokens": 51,
       "cost": 6.17e-05,
       "seconds": 1.03,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Paris on 2026-12-12 for at most 150 dollars."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_5ea6ef14a0154dcd97554fe676f272a2",
+                "type": "function",
+                "function": {
+                  "name": "search_flights",
+                  "arguments": "{\"origin_city\":\"Lisbon\",\"destination_city\":\"Paris\",\"date\":\"2026-12-12\",\"max_price_usd\":150}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_5ea6ef14a0154dcd97554fe676f272a2",
+            "content": "{\"flights\": [{\"flight\": \"NW 2121\", \"airline\": \"Nova Wings\", \"from\": \"LIS\", \"to\": \"ORY\", \"departs\": \"2026-12-12 07:20\", \"price_usd\": 138}]}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969226-pA2UY63KbSVYxQizAvZW",
@@ -540,7 +2371,65 @@
       "output_tokens": 34,
       "cost": 4.13e-05,
       "seconds": 0.86,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969227-u7zjj13eqFaQncTY9S30",
@@ -554,7 +2443,84 @@
       "output_tokens": 23,
       "cost": 4.29e-05,
       "seconds": 0.87,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Madrid to Berlin on 2026-12-14."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_c4da7ca6b27f4a55aef97c67fcf6e504",
+                "type": "function",
+                "function": {
+                  "name": "search_flights",
+                  "arguments": "{\"origin_city\":\"Madrid\",\"destination_city\":\"Berlin\",\"date\":\"2026-12-14\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_c4da7ca6b27f4a55aef97c67fcf6e504",
+            "content": "{\"flights\": [], \"note\": \"No flights from Madrid to Berlin on 2026-12-14.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969228-OzQGRZ2ejLbZYSIIxrjx",
@@ -577,7 +2543,65 @@
       "output_tokens": 36,
       "cost": 4.23e-05,
       "seconds": 0.98,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Oslo on 2026-12-10."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795969229-KdkDjJILksByRCpaEjJI",
@@ -591,7 +2615,84 @@
       "output_tokens": 39,
       "cost": 5.1e-05,
       "seconds": 1.09,
-      "date": "2026-11-29"
+      "date": "2026-11-29",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 600,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel assistant. You search flights with the tools; you never book. Prices are in US dollars. Only mention flights that the tools returned. Answer in two or three sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Oslo on 2026-12-10."
+          },
+          {
+            "role": "assistant",
+            "content": null,
+            "tool_calls": [
+              {
+                "id": "call_f310bc665eec4791b0108ffd9f956963",
+                "type": "function",
+                "function": {
+                  "name": "search_flights",
+                  "arguments": "{\"origin_city\":\"Lisbon\",\"destination_city\":\"Oslo\",\"date\":\"2026-12-10\"}"
+                }
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_f310bc665eec4791b0108ffd9f956963",
+            "content": "{\"error\": \"Oslo is not served. Cities served: Berlin, Lisbon, Madrid, Paris, Rome.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "search_flights",
+              "description": "Search one-way flights between two cities on one date. Read-only: it never books. Use city names, such as Paris; a city with more than one airport is searched in all of them. Returns up to 5 flights sorted by price, each with flight number, airline, airports, departure time and price in US dollars. If max_price_usd is set, only flights at or under it are returned, and the reply says what the cheapest flight costs when none fits.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "origin_city": {
+                    "type": "string",
+                    "description": "City name, for example Lisbon."
+                  },
+                  "destination_city": {
+                    "type": "string",
+                    "description": "City name, for example Paris."
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Departure date, YYYY-MM-DD."
+                  },
+                  "max_price_usd": {
+                    "type": "integer",
+                    "description": "Optional budget per ticket, in US dollars."
+                  }
+                },
+                "required": [
+                  "origin_city",
+                  "destination_city",
+                  "date"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

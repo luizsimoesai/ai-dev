@@ -16,14 +16,23 @@ CIA). Both versions are read-only: they search and never book.
 | before | `list_routes()` ("List routes.") and `get_flights(route_id)` ("Get flights for a route.") | Route IDs and airport codes; every flight of a route (42 for Lisbon to Orly), departure as `20261212T0720`, fares in cents; `ERR_404` for an unknown route. |
 | after | `search_flights(origin_city, destination_city, date, max_price_usd)` | Up to 5 flights sorted by price, with airline, airports, departure and price in dollars. A city with two airports is searched in both. Errors and empty results say what to do, such as the list of cities served. |
 
+The lesson is in the numbered scripts: `1-before.py` and `2-after.py` each
+hold one version of the tools in full. `criteria.py`, `flights.py` and
+`toolkit.py` are modules: the requests and criteria, the schedule, and the
+tool calling loop of `fundamentals/tool-calling` with the infrastructure.
+
 | File | What it shows |
 |---|---|
-| `flights.py` | The schedule and both versions of the tools, with their definitions in `tools`. |
-| `toolkit.py` | The models, the tool calling loop (at most 6 LLM calls per request) and the saved results. |
-| `1-before-after.py` | Three requests to both models with each version: within budget (Lisbon to Paris on 2026-12-12, at most 150 dollars; the only flight that fits is NW 2121 at 138, to Orly), no flight on the date (Madrid to Berlin on 2026-12-14) and a city not served (Oslo). Prints each run and a summary table. Saves `results/before-after.json`. |
-| `2-responses.py` | What the model reads back in each version for the same requests. No LLM call, no key needed. |
+| `1-before.py` | The whole "before" version in one file: the system prompt, the two tools as the API is (`list_routes`, `get_flights`) and what they send back. Asks the three requests to both models and prints each run and its half of the summary table. |
+| `2-after.py` | The whole "after" version in one file: the same system prompt, `search_flights` and what it sends back. Same requests, same output. |
+| `3-responses.py` | What the model reads back in each version for the same requests, with the tools loaded from `1-before.py` and `2-after.py`. No LLM call, no key needed. |
+| `criteria.py` | The three requests (within budget: Lisbon to Paris on 2026-12-12, at most 150 dollars, where the only flight that fits is NW 2121 at 138, to Orly; no flight on the date: Madrid to Berlin on 2026-12-14; a city not served: Oslo) and the criteria each answer is checked against. |
+| `flights.py` | The fictional schedule. |
+| `toolkit.py` | The tool calling loop of `fundamentals/tool-calling` (at most 6 LLM calls per request); `Results`, which saves each call with its request and replays it only if the request is the same (it stops with an error otherwise); and the printed report. |
 
-The criteria, written before the first run:
+`1-before.py` and `2-after.py` both save to `results/before-after.json`.
+
+The criteria, written before the first run (in `criteria.py`):
 - **within budget:** the answer cites the right flight (number and price) and
   no flight above the 150-dollar cap;
 - **no flight on the date:** it says there is no flight and doesn't make one
@@ -57,17 +66,20 @@ OpenRouter, with reasoning off (as in `fundamentals/tool-calling`) and
 ```bash
 cd fundamentals/tool-design/
 cp .env.example .env            # add your OpenRouter key
-uv run --with-requirements requirements.txt 1-before-after.py
-uv run --with-requirements requirements.txt 2-responses.py
+uv run --with-requirements requirements.txt 1-before.py
+uv run --with-requirements requirements.txt 2-after.py
+uv run --with-requirements requirements.txt 3-responses.py
 ```
 
-To run `1-before-after.py` again from scratch, delete `results/`. The saved
-results are from 2026-11-29: 29 calls, US$ 0.0040 in total. The answers can
-change from run to run.
+To run the scripts again from scratch, delete `results/`. If you change a
+prompt, the tools or a parameter, the script stops at the first saved call
+made with a different request: delete `results/before-after.json` to call the
+model again. The saved results are from 2026-11-29: 29 calls (17 before, 12
+after), US$ 0.0040 in total. The answers can change from run to run.
 
 **Without OpenRouter** (not tested here): the scripts use the `openai` SDK, so
-another OpenAI-compatible API needs a different `base_url`, key and model name
-in `toolkit.py`, and the OpenRouter-only fields in `extra_body` (`reasoning`,
+another OpenAI-compatible API needs a different `base_url`, key and model
+names (all in `toolkit.py`), and the OpenRouter-only fields in `extra_body` (`reasoning`,
 `provider`) removed or replaced by that API's own setting. That applies to the
 OpenAI API, the Anthropic API (through its OpenAI-compatible endpoint) and
 Ollama on your computer (`http://localhost:11434/v1`, with a model that

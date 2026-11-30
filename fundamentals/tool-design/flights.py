@@ -11,8 +11,8 @@ because the three requests depend on them:
 - Madrid to Berlin: no flight on 2026-12-14 (a Monday; the route skips Mondays);
 - Oslo: not served.
 
-The two versions of the tools are in their own scripts, 1-before.py and
-2-after.py; both are read-only: they search and never book.
+The two versions of the tools are in their own scripts, 2-before.py and
+3-after.py; both are read-only: they search and never book.
 """
 
 import random

@@ -3,8 +3,9 @@
 The loop is the one from fundamentals/tool-calling (the note on tool calling):
 the request carries `tools`, the model replies with `tool_calls`, the code runs
 each one and sends the result back as a "tool" message with the same
-tool_call_id. 1-before.py and 2-after.py pass in their own system prompt,
-tools and tool runner; the lesson of this note is in those two files.
+tool_call_id. 2-before.py and 3-after.py pass in their own system prompt,
+tools and tool runner. The lesson, with a lean version of the tool after the
+design, is 1-search-flights.py; those two files hold the full versions.
 
 Results and the report are infrastructure: Results saves each call with its
 request and replays it only if the request is the same (otherwise the script

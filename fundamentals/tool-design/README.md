@@ -16,21 +16,26 @@ CIA). Both versions are read-only: they search and never book.
 | before | `list_routes()` ("List routes.") and `get_flights(route_id)` ("Get flights for a route.") | Route IDs and airport codes; every flight of a route (42 for Lisbon to Orly), departure as `20261212T0720`, fares in cents; `ERR_404` for an unknown route. |
 | after | `search_flights(origin_city, destination_city, date, max_price_usd)` | Up to 5 flights sorted by price, with airline, airports, departure and price in dollars. A city with two airports is searched in both. Errors and empty results say what to do, such as the list of cities served. |
 
-The lesson is in the numbered scripts: `1-before.py` and `2-after.py` each
-hold one version of the tools in full. `criteria.py`, `flights.py` and
+`1-search-flights.py` is the lesson in a straight line: a lean version of
+`search_flights` with the five design principles, one model
+(`anthropic/claude-haiku-5.5`, reasoning off) and one request, the two calls
+of the tool calling loop written out, no saved calls and no check. The scripts
+after it are the experiments: `2-before.py` and `3-after.py` each hold one
+version of the tools in full and ask the three requests to both models. `criteria.py`, `flights.py` and
 `toolkit.py` are modules: the requests and criteria, the schedule, and the
 tool calling loop of `fundamentals/tool-calling` with the infrastructure.
 
 | File | What it shows |
 |---|---|
-| `1-before.py` | The whole "before" version in one file: the system prompt, the two tools as the API is (`list_routes`, `get_flights`) and what they send back. Asks the three requests to both models and prints each run and its half of the summary table. |
-| `2-after.py` | The whole "after" version in one file: the same system prompt, `search_flights` and what it sends back. Same requests, same output. |
-| `3-responses.py` | What the model reads back in each version for the same requests, with the tools loaded from `1-before.py` and `2-after.py`. No LLM call, no key needed. |
+| `1-search-flights.py` | The lesson: the tool after the design, in a lean version (a city resolved to all its airports, an error that lists the cities served, prices in dollars, the budget filter, at most 5 results), its definition, and one request in two calls: the model asks for the tool, the code runs it and sends the result back, the model answers. Leaves out the date error, the airline's name and the note on the cheapest flight, which are in `3-after.py`. |
+| `2-before.py` | The whole "before" version in one file: the system prompt, the two tools as the API is (`list_routes`, `get_flights`) and what they send back. Asks the three requests to both models and prints each run and its half of the summary table. |
+| `3-after.py` | The whole "after" version in one file: the same system prompt, `search_flights` and what it sends back. Same requests, same output. |
+| `4-responses.py` | What the model reads back in each version for the same requests, with the tools loaded from `2-before.py` and `3-after.py`. No LLM call, no key needed. |
 | `criteria.py` | The three requests (within budget: Lisbon to Paris on 2026-12-12, at most 150 dollars, where the only flight that fits is NW 2121 at 138, to Orly; no flight on the date: Madrid to Berlin on 2026-12-14; a city not served: Oslo) and the criteria each answer is checked against. |
 | `flights.py` | The fictional schedule. |
 | `toolkit.py` | The tool calling loop of `fundamentals/tool-calling` (at most 6 LLM calls per request); `Results`, which saves each call with its request and replays it only if the request is the same (it stops with an error otherwise); and the printed report. |
 
-`1-before.py` and `2-after.py` both save to `results/before-after.json`.
+`2-before.py` and `3-after.py` both save to `results/before-after.json`.
 
 The criteria, written before the first run (in `criteria.py`):
 - **within budget:** the answer cites the right flight (number and price) and
@@ -66,9 +71,10 @@ OpenRouter, with reasoning off (as in `fundamentals/tool-calling`) and
 ```bash
 cd fundamentals/tool-design/
 cp .env.example .env            # add your OpenRouter key
-uv run --with-requirements requirements.txt 1-before.py
-uv run --with-requirements requirements.txt 2-after.py
-uv run --with-requirements requirements.txt 3-responses.py
+uv run --with-requirements requirements.txt 1-search-flights.py
+uv run --with-requirements requirements.txt 2-before.py
+uv run --with-requirements requirements.txt 3-after.py
+uv run --with-requirements requirements.txt 4-responses.py
 ```
 
 To run the scripts again from scratch, delete `results/`. If you change a

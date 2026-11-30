@@ -1,5 +1,5 @@
 """
-1. The travel assistant with the tools before the design
+2. The travel assistant with the tools before the design
 ========================================================
 
 The flight API wrapped as it is, as two tools: list_routes() and
@@ -10,9 +10,9 @@ prompt, the tool definitions and what each tool sends back.
 From the other files it takes the schedule (flights.py), the three requests
 and their criteria (criteria.py), and the tool calling loop of the note on tool
 calling, with the saved results and the report (toolkit.py).
-2-after.py asks the same requests with the tools after the design.
+3-after.py asks the same requests with the tools after the design.
 
-    uv run --with-requirements requirements.txt 1-before.py   # needs OPENROUTER_API_KEY in .env
+    uv run --with-requirements requirements.txt 2-before.py   # needs OPENROUTER_API_KEY
 
 Saves results/before-after.json after every call; running it again replays the saved calls.
 """
@@ -81,7 +81,7 @@ def run_before(name: str, args: dict) -> str:
 
 
 def main() -> None:
-    results = Results("before-after")  # the same file for 1-before.py and 2-after.py
+    results = Results("before-after")  # the same file for 2-before.py and 3-after.py
     print(f"Reasoning {'on' if REASONING else 'off'} ({results.data['date']}), at most {MAX_STEPS} calls per request")
     rows = []
     for model in MODELS:

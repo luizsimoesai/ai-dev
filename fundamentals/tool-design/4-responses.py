@@ -1,14 +1,14 @@
 """
-3. What the model reads back, before and after (no LLM call)
+4. What the model reads back, before and after (no LLM call)
 ============================================================
 
-The tool replies each version gives for the three requests of 1-before.py and 2-after.py,
+The tool replies each version gives for the three requests of 2-before.py and 3-after.py,
 as the model would see them. The tools are loaded from the two scripts
 themselves. The before version has no way to filter, so the model gets every
 flight of a route and has to find the date and the price itself; the after
 version returns only what the request needs.
 
-    uv run --with-requirements requirements.txt 3-responses.py   # no API key needed
+    uv run --with-requirements requirements.txt 4-responses.py   # no API key needed
 """
 
 import importlib.util
@@ -25,8 +25,8 @@ def load(script: str) -> ModuleType:
     return module
 
 
-run_before = load("1-before").run_before
-run_after = load("2-after").run_after
+run_before = load("2-before").run_before
+run_after = load("3-after").run_after
 
 
 def main() -> None:

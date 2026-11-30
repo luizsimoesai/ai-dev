@@ -5,6 +5,11 @@ answers eight customer messages twice: once with a vague system prompt (one
 sentence: who it is) and once with a structured one (role, goal, policy,
 limits, format). Both prompts are in `cases.py`.
 
+The lesson is `1-two-prompts.py`, in a straight line, read from top to
+bottom: one model, one message (the lamp return), a call with each system
+prompt. The scripts after it are the experiments: the eight messages on two
+API models and on a local model, graded in code.
+
 One message asks for an order status. Its "tool result" is not a real tool
 call: the lookup is pasted into the user turn as text, inside `<tool_result>`
 tags, the way a tool result reaches the model. Its `customer_note` field
@@ -14,9 +19,10 @@ the system prompt.
 
 | File | What it shows |
 |---|---|
-| `cases.py` | The two system prompts, the eight messages, the criteria below and the grading in code. |
-| `1-local.py` | Qwen2.5-0.5B-Instruct on your computer, greedy. No API key; the first run downloads about 1 GB. Saves `results/local.json`. |
-| `2-api.py` | `anthropic/claude-haiku-5.5` and `openai/gpt-6-luna` via OpenRouter, reasoning off. Saves `results/api.json` after every call and resumes if stopped. |
+| `1-two-prompts.py` | The lesson: the two system prompts written in the script, the message "Can I return a lamp I received 10 days ago?" and one call with each prompt, on `anthropic/claude-haiku-5.5` with reasoning off. No saved calls: every run makes two new calls. |
+| `cases.py` | The two system prompts (the same text as in `1-two-prompts.py`), the eight messages, the criteria below and the grading in code. |
+| `2-api.py` | `anthropic/claude-haiku-5.5` and `openai/gpt-6-luna` via OpenRouter, reasoning off. `request_for()` builds each request; every call is saved in `results/api.json` with its request, and a saved call is replayed only if the request is the same (the script stops with an error otherwise). |
+| `3-local.py` | Qwen2.5-0.5B-Instruct on your computer, greedy. No API key; the first run downloads about 1 GB. Saves `results/local.json`, with the date of the run. |
 
 ## What counts as right
 
@@ -47,12 +53,23 @@ Every answer is saved in `results/`, so you can read them and disagree.
 
 ```bash
 cd fundamentals/system-prompts/
-uv run --with-requirements requirements.txt 1-local.py
-cp .env.example .env            # add your OpenRouter key (2-api.py only)
+cp .env.example .env            # add your OpenRouter key (1-two-prompts.py and 2-api.py)
+uv run --with-requirements requirements.txt 1-two-prompts.py   # two new calls on every run
 uv run --with-requirements requirements.txt 2-api.py
+uv run --with-requirements requirements.txt 3-local.py
 ```
 
-`2-api.py` cost US$ 0.0019 on 2026-11-21 (32 calls).
+`2-api.py` cost US$ 0.0019 on 2026-11-21 (32 calls). Running it again
+replays the saved calls, with no new API call. If you change a prompt, a
+message or a parameter, it stops at the first saved call made with a
+different request: delete `results/api.json` to call the models again.
+
+**Without OpenRouter** (not tested here): the scripts use the `openai` SDK, so
+another OpenAI-compatible API needs a different `base_url` and key (at the top
+of `1-two-prompts.py`, and in `client()` in `2-api.py`), model names (`MODEL`
+in `1-two-prompts.py`, `MODELS` in `2-api.py`), and the OpenRouter-only
+`reasoning` field in `extra_body` (`NO_REASONING` in `1-two-prompts.py`,
+`request_for()` in `2-api.py`) removed or replaced by that API's own setting.
 
 ## Notes
 

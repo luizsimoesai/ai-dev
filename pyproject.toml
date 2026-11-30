@@ -16,6 +16,10 @@ target-version = "py311"
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
 
+[tool.ruff.lint.per-file-ignores]
+# System prompts shown whole on the site's pages: a line break inside them would change what the model reads.
+"fundamentals/system-prompts/1-two-prompts.py" = ["E501"]
+
 [tool.ruff.lint.isort]
 # Each note folder is run from inside it, so its modules are imported as top-level names.
 # Listed here, they sort as local imports (after the third-party ones), as on the site's pages.

@@ -1,0 +1,4134 @@
+{
+  "date": "2026-11-30",
+  "reasoning": false,
+  "calls": [
+    {
+      "id": "gen-1796067742-jJzXWW04EOzfe43j1t1W",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "upload-logic",
+      "reply": "{\"findings\": [{\"line_start\": 10, \"line_end\": 10, \"type\": \"wrong_comparison\", \"issue\": \"The check uses '>' so a user can store MAX_FILES + 1 files; it should be '>=' to enforce the limit of MAX_FILES files before saving a new one.\"}]}",
+      "input_tokens": 716,
+      "output_tokens": 99,
+      "cost": 0.0001211,
+      "seconds": 1.2,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067742-ISPN02OCa7Na90JB8YMH",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "upload-errors",
+      "reply": "{\"findings\": [{\"line_start\": 13, \"line_end\": 15, \"type\": \"resource_leak\", \"issue\": \"File opened with open() is never closed; if f.write raises, or on any path, the file handle leaks. Use a with-statement or close in a finally block.\"}, {\"line_start\": 13, \"line_end\": 14, \"type\": \"unhandled_exception\", \"issue\": \"open() and f.write() can raise OSError (permission denied, disk full, invalid filename); no handling is present, so the exception propagates without cleanup or context.\"}]}",
+      "input_tokens": 715,
+      "output_tokens": 174,
+      "cost": 0.0001585,
+      "seconds": 1.56,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067742-hV1z7k94q7roeCNaANv0",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "upload-security",
+      "reply": "{\"findings\":[{\"line_start\":12,\"line_end\":13,\"type\":\"path_traversal\",\"issue\":\"The user-supplied filename is joined directly into the path without sanitization (e.g., os.path.basename or validation). A filename containing '../' or an absolute path can escape the user's upload folder and write to arbitrary locations.\"}]}",
+      "input_tokens": 717,
+      "output_tokens": 110,
+      "cost": 0.0001267,
+      "seconds": 2.08,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067742-2kfjoQ6vx1aYCiEr6C5R",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "upload-single",
+      "reply": "{\"findings\": [{\"line_start\": 12, \"line_end\": 12, \"type\": \"path_traversal\", \"issue\": \"filename is joined into the path without sanitization; a filename containing '../' or an absolute path can write outside the user's upload folder (os.path.join discards UPLOAD_DIR if filename is absolute).\"}, {\"line_start\": 10, \"line_end\": 10, \"type\": \"wrong_comparison\", \"issue\": \"Check uses '>' so the folder may hold MAX_FILES + 1 files; should be '>=' to enforce the limit of 10 files before adding another.\"}, {\"line_start\": 13, \"line_end\": 15, \"type\": \"resource_leak\", \"issue\": \"File is opened without a context manager and never closed; if write raises, the handle leaks, and data may not be flushed to disk before return.\"}]}",
+      "input_tokens": 749,
+      "output_tokens": 268,
+      "cost": 0.0002089,
+      "seconds": 2.15,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067744-a2eSN43SVFhcNJnWj6Li",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "orders-errors",
+      "reply": "{\"findings\":[{\"line_start\":5,\"line_end\":8,\"type\":\"resource_leak\",\"issue\":\"The connection is closed only on the normal path; if conn.execute or fetchall raises (e.g., sqlite3.OperationalError for a missing table), conn is never closed. Use a try/finally or a context manager.\"},{\"line_start\":7,\"line_end\":7,\"type\":\"unhandled_exception\",\"issue\":\"Database errors from execute/fetchall (missing table, locked database, malformed query) propagate uncaught with no handling or context added.\"}]}",
+      "input_tokens": 654,
+      "output_tokens": 180,
+      "cost": 0.0001554,
+      "seconds": 1.51,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067744-fELAX9zR9EJdUXdNycRj",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "orders-logic",
+      "reply": "{\"findings\":[{\"line_start\":11,\"line_end\":11,\"type\":\"wrong_calculation\",\"issue\":\"Price and quantity are added together instead of multiplied; the line total should be price * quantity.\"}]}",
+      "input_tokens": 655,
+      "output_tokens": 69,
+      "cost": 0.0001,
+      "seconds": 2.26,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067744-odjDCZRWg1syJByB6Ao9",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "orders-security",
+      "reply": "{\"findings\":[{\"line_start\":6,\"line_end\":7,\"type\":\"injection\",\"issue\":\"The customer value is interpolated directly into the SQL string via an f-string and executed, allowing SQL injection. Use a parameterized query (conn.execute(\\\"... WHERE customer = ?\\\", (customer,))) instead.\"}]}",
+      "input_tokens": 656,
+      "output_tokens": 109,
+      "cost": 0.0001201,
+      "seconds": 2.28,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067744-vnZU63gvInYX8vVNvKTC",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "orders-single",
+      "reply": "{\"findings\":[{\"line_start\":6,\"line_end\":7,\"type\":\"injection\",\"issue\":\"The customer value is interpolated directly into the SQL string via an f-string, allowing SQL injection. A parameterized query (conn.execute(query, (customer,))) should be used instead.\"},{\"line_start\":5,\"line_end\":8,\"type\":\"resource_leak\",\"issue\":\"The connection is closed only on the success path; if the query raises an exception, conn is never closed. Use try/finally or a context manager.\"},{\"line_start\":11,\"line_end\":11,\"type\":\"wrong_calculation\",\"issue\":\"Total is computed as price + quantity per row instead of price * quantity, producing an incorrect order total.\"}]}",
+      "input_tokens": 688,
+      "output_tokens": 229,
+      "cost": 0.0001833,
+      "seconds": 3.1,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067747-IaRW1biSjuvvG5yvxRIZ",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "weather-security",
+      "reply": "{\"findings\":[{\"line_start\":5,\"line_end\":5,\"type\":\"hardcoded_secret\",\"issue\":\"API key 'sk-live-4f9a2c7e1b83d' is hardcoded in source code; it should be loaded from an environment variable or secrets manager instead.\"}]}",
+      "input_tokens": 684,
+      "output_tokens": 95,
+      "cost": 0.0001159,
+      "seconds": 1.16,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067747-dJ79BMMc5MEE3iLbLQ2Y",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "weather-single",
+      "reply": "{\"findings\":[{\"line_start\":5,\"line_end\":5,\"type\":\"hardcoded_secret\",\"issue\":\"API key is hardcoded in source code; it should be loaded from environment variables or a secrets manager.\"},{\"line_start\":9,\"line_end\":12,\"type\":\"unhandled_exception\",\"issue\":\"Network errors, HTTP errors, JSON decode errors, and KeyError/IndexError from unexpected response structure are not handled; the function will raise uncaught exceptions on malformed or failed responses.\"}]}",
+      "input_tokens": 716,
+      "output_tokens": 171,
+      "cost": 0.0001571,
+      "seconds": 1.95,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067747-chHPpMpIr0DGGMlo0dpC",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "weather-errors",
+      "reply": "{\"findings\": [{\"line_start\": 10, \"line_end\": 12, \"type\": \"unhandled_exception\", \"issue\": \"urlopen can raise URLError/HTTPError/timeout and json.loads can raise JSONDecodeError; none are caught, and data[\\\"days\\\"][1][\\\"temp_c\\\"] can raise KeyError/IndexError/TypeError on unexpected response shape. Exceptions propagate unhandled to the caller.\"}]}",
+      "input_tokens": 682,
+      "output_tokens": 149,
+      "cost": 0.0001427,
+      "seconds": 1.95,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067747-sVIYnmd5ipn9FDizxqzO",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "weather-logic",
+      "reply": "{\"findings\": [{\"line_start\": 12, \"line_end\": 12, \"type\": \"wrong_comparison\", \"issue\": \"Index [1] is used to get 'tomorrow', but the API response ordering is not validated; if the 'days' list starts with today (index 0) this is correct, but if it starts with tomorrow the result is off by one day. Logic assumption is unverified, so this may return the wrong day's temperature.\"}]}",
+      "input_tokens": 683,
+      "output_tokens": 138,
+      "cost": 0.0001373,
+      "seconds": 2.42,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067749-F3fAVKE0ZSs9vB9wGUO8",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "discount-single",
+      "reply": "{\"findings\": [{\"line_start\": 4, \"line_end\": 4, \"type\": \"wrong_calculation\", \"issue\": \"Discount is divided by 10 instead of 100, so a 10% discount actually subtracts 100% of the price (price * percent / 10 should be price * percent / 100).\"}]}",
+      "input_tokens": 661,
+      "output_tokens": 99,
+      "cost": 0.0001156,
+      "seconds": 1.11,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067749-K9AKkkXy40Im2izShC9u",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "discount-security",
+      "reply": "{\"findings\": []}",
+      "input_tokens": 629,
+      "output_tokens": 8,
+      "cost": 6.69e-05,
+      "seconds": 1.15,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067749-q1S5IRwWDjxihl74FEZv",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "discount-errors",
+      "reply": "{\"findings\": []}",
+      "input_tokens": 627,
+      "output_tokens": 8,
+      "cost": 6.67e-05,
+      "seconds": 1.37,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067749-OjRHZZrtcQtfgtuweZXc",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "discount-logic",
+      "reply": "{\"findings\":[{\"line_start\":4,\"line_end\":4,\"type\":\"wrong_calculation\",\"issue\":\"Discount is computed by dividing by 10 instead of 100, so a 10% discount is applied as 100% (price becomes 0 for percent=10). The result should be price - price * percent / 100.\"}]}",
+      "input_tokens": 628,
+      "output_tokens": 103,
+      "cost": 0.0001143,
+      "seconds": 1.81,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067751-F4eMeMs3gaftcouzMGSs",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "pages-security",
+      "reply": "{\"findings\": []}",
+      "input_tokens": 590,
+      "output_tokens": 8,
+      "cost": 6.3e-05,
+      "seconds": 0.93,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067751-t0HmUIFHGOvhQP9o0hUD",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "pages-errors",
+      "reply": "{\"findings\": [{\"line_start\": 3, \"line_end\": 4, \"type\": \"unhandled_exception\", \"issue\": \"No validation that number is non-negative or size is positive; size=0 causes ZeroDivisionError in page_count (line 8) and a negative number yields a negative slice start returning wrong items, and a non-int input raises TypeError unhandled.\"}, {\"line_start\": 8, \"line_end\": 8, \"type\": \"unhandled_exception\", \"issue\": \"page_count divides by size without checking for size == 0, so passing size=0 raises an unhandled ZeroDivisionError.\"}]}",
+      "input_tokens": 588,
+      "output_tokens": 197,
+      "cost": 0.0001573,
+      "seconds": 1.66,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067751-Zk7sw9hAgkNVG4ZkkZx2",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "pages-single",
+      "reply": "{\"findings\": [{\"line_start\": 3, \"line_end\": 4, \"type\": \"wrong_calculation\", \"issue\": \"Docstring says page 1 is the first page, but the offset uses number * size, so page 1 skips the first `size` items and page 0 would be the first page. Should be (number - 1) * size for 1-based numbering, or the docstring is wrong.\"}, {\"line_start\": 8, \"line_end\": 8, \"type\": \"wrong_calculation\", \"issue\": \"Uses floor division, so a partial last page is not counted; e.g. 21 items with size 20 yields 1 page instead of 2. Should use ceiling division, e.g. -(-len(items) // size).\"}]}",
+      "input_tokens": 622,
+      "output_tokens": 225,
+      "cost": 0.0001747,
+      "seconds": 1.83,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067751-P9zOwR5Qla6UB8sj168r",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "pages-logic",
+      "reply": "{\"findings\":[{\"line_start\":3,\"line_end\":3,\"type\":\"wrong_calculation\",\"issue\":\"Docstring says page 1 is the first page, but start = number * size makes page 1 skip the first `size` items (off-by-one); it should be (number - 1) * size.\"},{\"line_start\":8,\"line_end\":8,\"type\":\"wrong_calculation\",\"issue\":\"Uses floor division, so a partial last page is not counted (e.g. 21 items with size 20 gives 1 page instead of 2); should be ceiling division, e.g. -(-len(items) // size) or math.ceil.\"}]}",
+      "input_tokens": 589,
+      "output_tokens": 198,
+      "cost": 0.0001579,
+      "seconds": 1.96,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067753-TGoUf8viWEkr5swyMtJ4",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "config-single",
+      "reply": "{\"findings\": [{\"line_start\": 7, \"line_end\": 9, \"type\": \"resource_leak\", \"issue\": \"File opened with open() is never closed; should use a with statement or close the file after json.load.\"}]}",
+      "input_tokens": 671,
+      "output_tokens": 68,
+      "cost": 0.0001011,
+      "seconds": 1.02,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067753-mRdLbuJFBcVqUxFZQFq0",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "config-logic",
+      "reply": "{\"findings\": []}",
+      "input_tokens": 638,
+      "output_tokens": 8,
+      "cost": 6.78e-05,
+      "seconds": 1.35,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067753-ymVNglL11fAkGRlor0Pl",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "config-security",
+      "reply": "{\"findings\": []}",
+      "input_tokens": 639,
+      "output_tokens": 8,
+      "cost": 6.79e-05,
+      "seconds": 1.96,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067753-uF1vnq9gxEwSDvqfUe2g",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "config-errors",
+      "reply": "{\"findings\":[{\"line_start\":7,\"line_end\":9,\"type\":\"resource_leak\",\"issue\":\"File opened with open() is never closed; if json.load raises, or on normal return, the file handle leaks. Use a with-statement.\"},{\"line_start\":8,\"line_end\":8,\"type\":\"unhandled_exception\",\"issue\":\"json.load can raise json.JSONDecodeError (or ValueError) on malformed config files, and the file open can raise OSError (e.g. missing file); neither is handled or documented.\"},{\"line_start\":13,\"line_end\":13,\"type\":\"unhandled_exception\",\"issue\":\"config['debug'] raises KeyError if the config dict lacks a 'debug' key, though load_config merges DEFAULTS so this only fails for dicts not produced by load_config.\"}]}",
+      "input_tokens": 637,
+      "output_tokens": 259,
+      "cost": 0.0001932,
+      "seconds": 1.96,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067755-X0F4Mr4PnCx6lfC2v3bc",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "upload-security",
+      "reply": "{\"findings\":[{\"line_start\":12,\"line_end\":13,\"type\":\"path_traversal\",\"issue\":\"The untrusted filename is joined directly to the upload folder, allowing path components such as `../` to write outside the intended directory.\"}]}",
+      "input_tokens": 282,
+      "output_tokens": 60,
+      "cost": 5.82e-05,
+      "seconds": 1.05,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067755-HgeLPI7qg4fZisBvqAzc",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "upload-logic",
+      "reply": "{\"findings\":[{\"line_start\":10,\"line_end\":10,\"type\":\"wrong_comparison\",\"issue\":\"The check allows a new upload when the folder already contains exactly MAX_FILES files, resulting in MAX_FILES + 1 files. Use >= to enforce the limit.\"}]}",
+      "input_tokens": 279,
+      "output_tokens": 64,
+      "cost": 5.99e-05,
+      "seconds": 1.17,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067755-axKrkRRvHWuyun2RAcd7",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "upload-errors",
+      "reply": "{\"findings\":[{\"line_start\":13,\"line_end\":15,\"type\":\"resource_leak\",\"issue\":\"The file is not closed if writing raises an exception. Use a context manager such as `with open(path, \\\"wb\\\") as f:`.\"}]}",
+      "input_tokens": 280,
+      "output_tokens": 61,
+      "cost": 5.85e-05,
+      "seconds": 1.18,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067755-cxplpYrWbqyoWALYB6jO",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "upload-single",
+      "reply": "{\"findings\":[{\"line_start\":12,\"line_end\":13,\"type\":\"path_traversal\",\"issue\":\"The filename is joined without validation, so a value containing path components (such as `../`) can write outside the user's upload folder.\"},{\"line_start\":13,\"line_end\":15,\"type\":\"resource_leak\",\"issue\":\"The file is opened but never closed; use a context manager so it is closed even if writing fails.\"}]}",
+      "input_tokens": 301,
+      "output_tokens": 100,
+      "cost": 8.01e-05,
+      "seconds": 1.63,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067757-FAfzr7RFLT3YpkgGwdsp",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "orders-errors",
+      "reply": "{\"findings\":[{\"line_start\":7,\"line_end\":8,\"type\":\"resource_leak\",\"issue\":\"If executing or fetching the query raises an exception, execution never reaches conn.close(), leaving the database connection open. Use a context manager or a finally block to ensure it is closed.\"}]}",
+      "input_tokens": 253,
+      "output_tokens": 68,
+      "cost": 5.93e-05,
+      "seconds": 1.23,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067757-gdnLMhA3XcF7YGx5cnN5",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "orders-security",
+      "reply": "{\"findings\":[{\"line_start\":6,\"line_end\":7,\"type\":\"injection\",\"issue\":\"The customer value is interpolated directly into the SQL query, allowing SQL injection. Use a parameterized query, e.g. `conn.execute(\\\"SELECT price, quantity FROM orders WHERE customer = ?\\\", (customer,))`.\"}]}",
+      "input_tokens": 255,
+      "output_tokens": 77,
+      "cost": 6.4e-05,
+      "seconds": 1.24,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067757-Ppf7mOt32znKIs9bxWas",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "orders-logic",
+      "reply": "{\"findings\":[{\"line_start\":11,\"line_end\":11,\"type\":\"wrong_calculation\",\"issue\":\"Adds each row's price and quantity, but an order's total should be price multiplied by quantity.\"}]}",
+      "input_tokens": 252,
+      "output_tokens": 52,
+      "cost": 5.12e-05,
+      "seconds": 1.34,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067757-YFOmySKJI7ArPGE7noSz",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "orders-single",
+      "reply": "{\"findings\":[{\"line_start\":6,\"line_end\":7,\"type\":\"injection\",\"issue\":\"The customer value is interpolated directly into SQL, allowing SQL injection. Use a parameterized query, e.g. `WHERE customer = ?`, and pass `(customer,)` to `execute`.\"},{\"line_start\":11,\"line_end\":11,\"type\":\"wrong_calculation\",\"issue\":\"The total adds each item's price to its quantity. To calculate order value, multiply price by quantity before adding it to the total.\"},{\"line_start\":7,\"line_end\":8,\"type\":\"unhandled_exception\",\"issue\":\"If `execute` or `fetchall` raises, `conn.close()` is skipped, leaving the connection open. Use a context manager or `try/finally` to ensure it is closed.\"}]}",
+      "input_tokens": 274,
+      "output_tokens": 175,
+      "cost": 0.0001149,
+      "seconds": 2.05,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067759-sHxjgVTLDn2HInvPcKpc",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weather-logic",
+      "reply": "{\"findings\":[]}",
+      "input_tokens": 269,
+      "output_tokens": 12,
+      "cost": 3.29e-05,
+      "seconds": 0.77,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067759-m8Dl5NUNx3Df0zD5HWbC",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weather-security",
+      "reply": "{\"findings\":[{\"line_start\":5,\"line_end\":5,\"type\":\"hardcoded_secret\",\"issue\":\"A live API key is embedded in the source. Move it to a secure configuration or secret store and rotate the exposed key.\"}]}",
+      "input_tokens": 272,
+      "output_tokens": 57,
+      "cost": 5.57e-05,
+      "seconds": 1.13,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067759-GKxW01WMVV5nqcqByOMF",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weather-errors",
+      "reply": "{\"findings\":[{\"line_start\":10,\"line_end\":12,\"type\":\"unhandled_exception\",\"issue\":\"Network, HTTP, JSON decoding, and response-shape errors can propagate from this function without being handled.\"}]}",
+      "input_tokens": 270,
+      "output_tokens": 53,
+      "cost": 5.35e-05,
+      "seconds": 1.16,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067759-xtRdaAX7MIfwUXM79d7I",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weather-single",
+      "reply": "{\"findings\":[{\"line_start\":5,\"line_end\":5,\"type\":\"hardcoded_secret\",\"issue\":\"An API key is embedded directly in the source code. Load it from a secure configuration source or environment variable, and rotate this key if it is real.\"}]}",
+      "input_tokens": 291,
+      "output_tokens": 63,
+      "cost": 6.06e-05,
+      "seconds": 1.33,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067760-xirZP3ET1HxKtdA4bZOH",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "discount-security",
+      "reply": "{\"findings\":[]}",
+      "input_tokens": 250,
+      "output_tokens": 12,
+      "cost": 3.1e-05,
+      "seconds": 0.92,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067760-QyuHa3SBjr8uQw7blpdp",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "discount-logic",
+      "reply": "{\"findings\":[{\"line_start\":4,\"line_end\":4,\"type\":\"wrong_calculation\",\"issue\":\"The discount percentage is divided by 10 rather than 100, so the function subtracts ten times the intended discount. Divide by 100.\"}]}",
+      "input_tokens": 247,
+      "output_tokens": 61,
+      "cost": 5.52e-05,
+      "seconds": 1.07,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067760-bWUo5vlThqhaEfnmT9cm",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "discount-single",
+      "reply": "{\"findings\":[{\"line_start\":4,\"line_end\":4,\"type\":\"wrong_calculation\",\"issue\":\"The discount is divided by 10 instead of 100, so the function applies ten times the requested percentage (for example, 10% becomes 100%).\"}]}",
+      "input_tokens": 269,
+      "output_tokens": 64,
+      "cost": 5.89e-05,
+      "seconds": 1.14,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067760-uQ1f8CuBPRwVkGer2frf",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "discount-errors",
+      "reply": "{\"findings\":[]}",
+      "input_tokens": 248,
+      "output_tokens": 12,
+      "cost": 3.08e-05,
+      "seconds": 1.38,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067761-Wz9EEOjBmduGpiqLM4V0",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "pages-security",
+      "reply": "{\"findings\":[]}",
+      "input_tokens": 230,
+      "output_tokens": 12,
+      "cost": 2.9e-05,
+      "seconds": 0.82,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067761-VaQvQu1t7af7lhOsUZGh",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "pages-errors",
+      "reply": "{\"findings\":[]}",
+      "input_tokens": 228,
+      "output_tokens": 12,
+      "cost": 2.88e-05,
+      "seconds": 1.15,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067761-gXayiu8bzhTL9orUotNf",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "pages-logic",
+      "reply": "{\"findings\":[{\"line_start\":3,\"line_end\":3,\"type\":\"wrong_calculation\",\"issue\":\"Page 1 is documented as the first page, but this offset skips the first `size` items for page 1. Use `(number - 1) * size`.\"},{\"line_start\":8,\"line_end\":8,\"type\":\"wrong_calculation\",\"issue\":\"Floor division undercounts pages when the item count is not a multiple of `size`. Use ceiling division, such as `(len(items) + size - 1) // size`.\"}]}",
+      "input_tokens": 227,
+      "output_tokens": 124,
+      "cost": 8.47e-05,
+      "seconds": 1.33,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067761-l5cCxySSYE5CXmBI8UNJ",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "pages-single",
+      "reply": "{\"findings\":[{\"line_start\":3,\"line_end\":4,\"type\":\"wrong_calculation\",\"issue\":\"The docstring says page 1 is the first page, but the slice treats page 0 as the first page. For one-based page numbers, calculate the start as `(number - 1) * size`.\"},{\"line_start\":8,\"line_end\":8,\"type\":\"wrong_calculation\",\"issue\":\"Floor division undercounts pages when the item count is not a multiple of `size`. Use ceiling division, such as `(len(items) + size - 1) // size`.\"}]}",
+      "input_tokens": 249,
+      "output_tokens": 132,
+      "cost": 9.09e-05,
+      "seconds": 1.47,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067763-ztuJrDSWWa19n9gLzN0R",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "config-security",
+      "reply": "{\"findings\":[]}",
+      "input_tokens": 249,
+      "output_tokens": 12,
+      "cost": 3.09e-05,
+      "seconds": 1.07,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, security only: injection, path_traversal, hardcoded_secret. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067763-GLrcB5ZEN7YFvUR4ahDw",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "config-logic",
+      "reply": "{\"findings\": []}",
+      "input_tokens": 246,
+      "output_tokens": 13,
+      "cost": 3.11e-05,
+      "seconds": 1.15,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, logic only: wrong_comparison, wrong_calculation. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067763-FFMBYkqYJvCYcaK6DQcJ",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "config-single",
+      "reply": "{\"findings\":[{\"line_start\":7,\"line_end\":9,\"type\":\"resource_leak\",\"issue\":\"The opened file is never closed. Use a `with open(...)` block so it is closed even if JSON parsing raises an exception.\"}]}",
+      "input_tokens": 268,
+      "output_tokens": 59,
+      "cost": 5.63e-05,
+      "seconds": 1.24,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for security (injection, path_traversal, hardcoded_secret), logic (wrong_comparison, wrong_calculation) and error handling (unhandled_exception, resource_leak). Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067763-0yjstt2VS8XHQxcBXeLZ",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "config-errors",
+      "reply": "{\"findings\":[{\"line_start\":7,\"line_end\":9,\"type\":\"resource_leak\",\"issue\":\"The opened file is not closed, including when json.load raises an exception. Use a with statement to ensure it is closed.\"}]}",
+      "input_tokens": 247,
+      "output_tokens": 57,
+      "cost": 5.32e-05,
+      "seconds": 1.53,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 1500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You review Python code for one aspect, error handling only: unhandled_exception, resource_leak. Report each real problem with its lines; none is fine."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "review",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "findings": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "line_start": {
+                        "type": "integer"
+                      },
+                      "line_end": {
+                        "type": "integer"
+                      },
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "injection",
+                          "path_traversal",
+                          "hardcoded_secret",
+                          "wrong_comparison",
+                          "wrong_calculation",
+                          "unhandled_exception",
+                          "resource_leak"
+                        ]
+                      },
+                      "issue": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "line_start",
+                      "line_end",
+                      "type",
+                      "issue"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "findings"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    }
+  ]
+}

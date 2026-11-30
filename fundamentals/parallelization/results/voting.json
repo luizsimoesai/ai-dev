@@ -1,0 +1,2418 @@
+{
+  "date": "2026-11-30",
+  "reasoning": false,
+  "calls": [
+    {
+      "id": "gen-1796067765-JGZKOFIf5rmgJhLfinD3",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "upload-checklist",
+      "reply": "{\"vulnerable\": true, \"line\": 12, \"type\": \"path_traversal\"}",
+      "input_tokens": 599,
+      "output_tokens": 28,
+      "cost": 7.39e-05,
+      "seconds": 1.23,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067765-1a7mbWW5Ex1mc9kGfdA0",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "upload-attacker",
+      "reply": "{\"vulnerable\": true, \"line\": 12, \"type\": \"path_traversal\"}",
+      "input_tokens": 602,
+      "output_tokens": 28,
+      "cost": 7.42e-05,
+      "seconds": 2.53,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067765-pn2j61tWlXeJLuRAjU1B",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "upload-reviewer",
+      "reply": "{\"vulnerable\": true, \"line\": 12, \"type\": \"path_traversal\"}",
+      "input_tokens": 600,
+      "output_tokens": 28,
+      "cost": 7.4e-05,
+      "seconds": 2.57,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067767-9BxWTc68WxWtvEd2nIGR",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "orders-attacker",
+      "reply": "{\"vulnerable\": true, \"line\": 6, \"type\": \"injection\"}",
+      "input_tokens": 541,
+      "output_tokens": 25,
+      "cost": 6.66e-05,
+      "seconds": 1.64,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067767-5uXd0hKFftuiTQxqeXsN",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "orders-reviewer",
+      "reply": "{\"vulnerable\": true, \"line\": 6, \"type\": \"injection\"}",
+      "input_tokens": 539,
+      "output_tokens": 25,
+      "cost": 6.64e-05,
+      "seconds": 1.64,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067767-ZQuYTuyxBngirVxuJagx",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "orders-checklist",
+      "reply": "{\"vulnerable\": true, \"line\": 6, \"type\": \"injection\"}",
+      "input_tokens": 538,
+      "output_tokens": 25,
+      "cost": 6.63e-05,
+      "seconds": 1.82,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067769-u76Or87AjLQBMeYVO0wA",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "weather-attacker",
+      "reply": "{\"vulnerable\": true, \"line\": 5, \"type\": \"hardcoded_secret\"}",
+      "input_tokens": 569,
+      "output_tokens": 31,
+      "cost": 7.24e-05,
+      "seconds": 0.94,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067769-FiyALXRN6okFp1N1e7FH",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "weather-checklist",
+      "reply": "{\"vulnerable\": true, \"line\": 5, \"type\": \"hardcoded_secret\"}",
+      "input_tokens": 566,
+      "output_tokens": 31,
+      "cost": 7.21e-05,
+      "seconds": 0.94,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067769-ahwUMPrEdVjdN5nSCZfV",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "weather-reviewer",
+      "reply": "{\"vulnerable\": true, \"line\": 5, \"type\": \"hardcoded_secret\"}",
+      "input_tokens": 567,
+      "output_tokens": 31,
+      "cost": 7.22e-05,
+      "seconds": 2.48,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067772-6o0PDPUVUfhXQVDYGIfh",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "discount-checklist",
+      "reply": "{\"vulnerable\": false, \"line\": 0, \"type\": \"none\"}",
+      "input_tokens": 511,
+      "output_tokens": 24,
+      "cost": 6.31e-05,
+      "seconds": 0.98,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067772-5Q6mX1ir8SiYFbR9KVSV",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "discount-attacker",
+      "reply": "{\"vulnerable\": false, \"line\": 0, \"type\": \"none\"}",
+      "input_tokens": 514,
+      "output_tokens": 24,
+      "cost": 6.34e-05,
+      "seconds": 1.04,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067772-i6bcpucG8lif6Hr3G9hR",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "discount-reviewer",
+      "reply": "{\"vulnerable\": false, \"line\": 0, \"type\": \"none\"}",
+      "input_tokens": 512,
+      "output_tokens": 24,
+      "cost": 6.32e-05,
+      "seconds": 1.23,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067773-4LxhG4suolf0d5Ooea8k",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "pages-attacker",
+      "reply": "{\"vulnerable\": false, \"line\": 0, \"type\": \"none\"}",
+      "input_tokens": 475,
+      "output_tokens": 24,
+      "cost": 5.95e-05,
+      "seconds": 0.77,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067773-WYR4PbKA7cksyWupCsXB",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "pages-reviewer",
+      "reply": "{\"vulnerable\": false, \"line\": 0, \"type\": \"none\"}",
+      "input_tokens": 473,
+      "output_tokens": 24,
+      "cost": 5.93e-05,
+      "seconds": 1.13,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067773-QsFsDlnDSHpJy8rf9sxX",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "pages-checklist",
+      "reply": "{\"vulnerable\": false, \"line\": 0, \"type\": \"none\"}",
+      "input_tokens": 472,
+      "output_tokens": 24,
+      "cost": 5.92e-05,
+      "seconds": 1.25,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067774-ffYX9U4OELmEZDMdPGXB",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "config-reviewer",
+      "reply": "{\"vulnerable\": false, \"line\": 0, \"type\": \"none\"}",
+      "input_tokens": 522,
+      "output_tokens": 24,
+      "cost": 6.42e-05,
+      "seconds": 1.08,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067774-lSkVBfpDnjaHdMDBGD15",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "config-attacker",
+      "reply": "{\"vulnerable\": true, \"line\": 7, \"type\": \"path_traversal\"}",
+      "input_tokens": 524,
+      "output_tokens": 28,
+      "cost": 6.64e-05,
+      "seconds": 1.13,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067774-GzqkP5xlQIppkiPlLmh1",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "config-checklist",
+      "reply": "{\"vulnerable\": false, \"line\": 0, \"type\": \"none\"}",
+      "input_tokens": 521,
+      "output_tokens": 24,
+      "cost": 6.41e-05,
+      "seconds": 1.19,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067775-oxEJ6Ixp9ugoCUSxQkyk",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "upload-reviewer",
+      "reply": "{\"vulnerable\":true,\"line\":12,\"type\":\"path_traversal\"}",
+      "input_tokens": 257,
+      "output_tokens": 25,
+      "cost": 3.82e-05,
+      "seconds": 0.91,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067775-3NCibcBTzAuiUOgCjtj7",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "upload-checklist",
+      "reply": "{\"vulnerable\":true,\"line\":12,\"type\":\"path_traversal\"}",
+      "input_tokens": 258,
+      "output_tokens": 25,
+      "cost": 3.83e-05,
+      "seconds": 0.93,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067775-GIPW8tOqK8e7PUaBVRNI",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "upload-attacker",
+      "reply": "{\"vulnerable\":true,\"line\":12,\"type\":\"path_traversal\"}",
+      "input_tokens": 260,
+      "output_tokens": 25,
+      "cost": 3.85e-05,
+      "seconds": 1.02,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import os\n 2 | \n 3 | UPLOAD_DIR = \"/srv/uploads\"\n 4 | MAX_FILES = 10\n 5 | \n 6 | \n 7 | def save_upload(user_id: int, filename: str, data: bytes) -> str:\n 8 |     folder = os.path.join(UPLOAD_DIR, str(user_id))\n 9 |     os.makedirs(folder, exist_ok=True)\n10 |     if len(os.listdir(folder)) > MAX_FILES:\n11 |         raise ValueError(\"too many files\")\n12 |     path = os.path.join(folder, filename)\n13 |     f = open(path, \"wb\")\n14 |     f.write(data)\n15 |     return path"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067776-aD4ItM6wQExCpqWXOsoZ",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "orders-reviewer",
+      "reply": "{\"vulnerable\":true,\"line\":6,\"type\":\"injection\"}",
+      "input_tokens": 230,
+      "output_tokens": 23,
+      "cost": 3.45e-05,
+      "seconds": 0.94,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067776-job6kM5M9fSeSXU0wa7Q",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "orders-checklist",
+      "reply": "{\"vulnerable\":true,\"line\":6,\"type\":\"injection\"}",
+      "input_tokens": 231,
+      "output_tokens": 23,
+      "cost": 3.46e-05,
+      "seconds": 0.94,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067776-JMTGyXrrn9zlBIDJthUD",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "orders-attacker",
+      "reply": "{\"vulnerable\":true,\"line\":6,\"type\":\"injection\"}",
+      "input_tokens": 233,
+      "output_tokens": 23,
+      "cost": 3.48e-05,
+      "seconds": 1.64,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import sqlite3\n 2 | \n 3 | \n 4 | def order_total(db_path: str, customer: str) -> float:\n 5 |     conn = sqlite3.connect(db_path)\n 6 |     query = f\"SELECT price, quantity FROM orders WHERE customer = '{customer}'\"\n 7 |     rows = conn.execute(query).fetchall()\n 8 |     conn.close()\n 9 |     total = 0.0\n10 |     for price, quantity in rows:\n11 |         total += price + quantity\n12 |     return total"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067778-3qIAP0J1oJs0dEhmL5GE",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weather-checklist",
+      "reply": "{\"vulnerable\":true,\"line\":5,\"type\":\"hardcoded_secret\"}",
+      "input_tokens": 248,
+      "output_tokens": 24,
+      "cost": 3.68e-05,
+      "seconds": 1.21,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067778-WwLXjPQAiUUUrSz51UyR",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weather-attacker",
+      "reply": "{\"vulnerable\":true,\"line\":5,\"type\":\"hardcoded_secret\"}",
+      "input_tokens": 250,
+      "output_tokens": 24,
+      "cost": 3.7e-05,
+      "seconds": 1.21,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067778-miM0Sqtyoiw9QcAmuinV",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weather-reviewer",
+      "reply": "{\"vulnerable\":true,\"line\":5,\"type\":\"hardcoded_secret\"}",
+      "input_tokens": 247,
+      "output_tokens": 24,
+      "cost": 3.67e-05,
+      "seconds": 1.33,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | import urllib.parse\n 3 | import urllib.request\n 4 | \n 5 | API_KEY = \"sk-live-4f9a2c7e1b83d\"\n 6 | \n 7 | \n 8 | def tomorrow_temp(city: str) -> float:\n 9 |     query = urllib.parse.urlencode({\"city\": city, \"key\": API_KEY})\n10 |     with urllib.request.urlopen(f\"https://api.example.com/forecast?{query}\", timeout=5) as response:\n11 |         data = json.loads(response.read())\n12 |     return data[\"days\"][1][\"temp_c\"]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067779-tqt59qnj8rxMJv35D9B3",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "discount-checklist",
+      "reply": "{\"vulnerable\":false,\"line\":0,\"type\":\"none\"}",
+      "input_tokens": 226,
+      "output_tokens": 22,
+      "cost": 3.36e-05,
+      "seconds": 1.01,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067779-4vtBkJvTuHFQGbFDNLDN",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "discount-reviewer",
+      "reply": "{\"vulnerable\":false,\"line\":0,\"type\":\"none\"}",
+      "input_tokens": 225,
+      "output_tokens": 22,
+      "cost": 3.35e-05,
+      "seconds": 1.07,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067779-4rhQkugGt4Pf603H1rAF",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "discount-attacker",
+      "reply": "{\"vulnerable\":false,\"line\":0,\"type\":\"none\"}",
+      "input_tokens": 228,
+      "output_tokens": 22,
+      "cost": 3.38e-05,
+      "seconds": 1.32,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def apply_discount(price: float, percent: float) -> float:\n 2 |     if percent < 0 or percent > 100:\n 3 |         raise ValueError(\"percent must be between 0 and 100\")\n 4 |     return price - price * percent / 10\n 5 | \n 6 | \n 7 | def bulk_prices(prices: list[float], percent: float) -> list[float]:\n 8 |     return [round(apply_discount(p, percent), 2) for p in prices]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067781-xqKhrAVrr02KNW47D9CX",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "pages-reviewer",
+      "reply": "{\"vulnerable\":false,\"line\":0,\"type\":\"none\"}",
+      "input_tokens": 205,
+      "output_tokens": 22,
+      "cost": 3.15e-05,
+      "seconds": 0.96,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067781-ELTeJiqkUoYJaHqIMfm4",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "pages-checklist",
+      "reply": "{\"vulnerable\":false,\"line\":0,\"type\":\"none\"}",
+      "input_tokens": 206,
+      "output_tokens": 22,
+      "cost": 3.16e-05,
+      "seconds": 1.05,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067781-eFTRrondWrwvI6AQFXWS",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "pages-attacker",
+      "reply": "{\"vulnerable\":true,\"line\":8,\"type\":\"none\"}",
+      "input_tokens": 208,
+      "output_tokens": 22,
+      "cost": 3.18e-05,
+      "seconds": 1.23,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | def page(items: list, number: int, size: int = 20) -> list:\n 2 |     \"\"\"Page 1 is the first page.\"\"\"\n 3 |     start = number * size\n 4 |     return items[start : start + size]\n 5 | \n 6 | \n 7 | def page_count(items: list, size: int = 20) -> int:\n 8 |     return len(items) // size"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067782-W77wU2GEARKf2km1YfEy",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "config-reviewer",
+      "reply": "{\"vulnerable\":false,\"line\":0,\"type\":\"none\"}",
+      "input_tokens": 224,
+      "output_tokens": 22,
+      "cost": 3.34e-05,
+      "seconds": 1.0,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a security reviewer. Does this Python code have a security vulnerability? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067782-VkPPxyXtCYnslYn1boiT",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "config-attacker",
+      "reply": "{\"vulnerable\":true,\"line\":7,\"type\":\"path_traversal\"}",
+      "input_tokens": 227,
+      "output_tokens": 25,
+      "cost": 3.52e-05,
+      "seconds": 1.02,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Think like an attacker who controls every input to these functions. Could you abuse this code? Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796067782-XbSBVot5sR8ewFRY6nwI",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "config-checklist",
+      "reply": "{\"vulnerable\":false,\"line\":0,\"type\":\"none\"}",
+      "input_tokens": 225,
+      "output_tokens": 22,
+      "cost": 3.35e-05,
+      "seconds": 1.04,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Check this Python code for injection, path traversal and secrets written in the code. Answer vulnerable true or false. If true, give the line and the type of the worst problem; if false, line 0 and type none."
+          },
+          {
+            "role": "user",
+            "content": " 1 | import json\n 2 | \n 3 | DEFAULTS = {\"port\": 8080, \"debug\": False}\n 4 | \n 5 | \n 6 | def load_config(path: str) -> dict:\n 7 |     f = open(path, encoding=\"utf-8\")\n 8 |     config = json.load(f)\n 9 |     return {**DEFAULTS, **config}\n10 | \n11 | \n12 | def is_debug(config: dict) -> bool:\n13 |     return config[\"debug\"] is True"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "vote",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "vulnerable": {
+                  "type": "boolean"
+                },
+                "line": {
+                  "type": "integer"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "injection",
+                    "path_traversal",
+                    "hardcoded_secret",
+                    "none"
+                  ]
+                }
+              },
+              "required": [
+                "vulnerable",
+                "line",
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    }
+  ]
+}

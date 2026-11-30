@@ -17,8 +17,8 @@ target-version = "py311"
 select = ["E", "F", "W", "I", "UP", "B"]
 
 [tool.ruff.lint.per-file-ignores]
-# System prompts shown whole on the site's pages: a line break inside them would change what the model reads.
-"fundamentals/system-prompts/1-two-prompts.py" = ["E501"]
+# System prompts of the experiments: a line break inside them would change what the model reads.
+# The first scripts, shown whole on the site's pages, keep every line within 120 characters.
 "fundamentals/what-an-agent-is/3-agent.py" = ["E501"]
 "fundamentals/workflow-or-agent/3-agent.py" = ["E501"]
 

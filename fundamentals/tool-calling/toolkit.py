@@ -1,12 +1,12 @@
-"""Shared pieces: the statement data, the saved results, and the lesson of 1-anatomy.py for scripts 2 and 3.
+"""Shared pieces: the statement data, the saved results, and the lesson as functions for scripts 3 and 4.
 
 The statement is fictional: statement.csv, 199 transactions from 2026-08-01 to
 2026-10-31 (the same file as fundamentals/cost-and-latency/statement-3m.csv).
 Amounts are negative for money out.
 
-1-anatomy.py holds the whole lesson in one file: the tool, its definition,
-the call and the loop. Here the same pieces become functions that
-2-parallel.py and 3-validation.py reuse, with the full validation of the
+1-anatomy.py holds the lesson in a straight line, and 2-two-models.py runs it
+as a loop on two models. Here the same pieces become functions that
+3-parallel.py and 4-validation.py reuse, with the full validation of the
 arguments added (validate). Results is infrastructure only: it saves each call
 and replays it, and it stops if a saved call was made with a different request.
 """

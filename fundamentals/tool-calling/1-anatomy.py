@@ -1,115 +1,60 @@
-"""
-1. Anatomy of a tool call
-=========================
-
-One question about the fictional bank statement, asked to each model with the
-tool sum_transactions in the request (`tools`). The whole lesson is in this
-file: the tool, its definition, the call and the loop. The script prints every
-piece of the exchange:
-- the model's reply: finish_reason and tool_calls (id, name, arguments);
-- the arguments, which arrive as a string, and whether they could be used;
-- the tool message the code sends back, with the same tool_call_id;
-- the final answer, checked against the total computed in Python.
-
-From toolkit.py it takes only the statement data and Results, which saves each
-call and replays it. 2-parallel.py and 3-validation.py reuse these same pieces
-from toolkit.py, where the validation of the arguments is complete.
-
-    uv run --with-requirements requirements.txt 1-anatomy.py   # needs OPENROUTER_API_KEY in .env
-
-Saves results/anatomy.json after every call; running it again replays the saved calls.
-"""
+"""Anatomy of a tool call: the model asks, your code runs the tool, the model answers."""
 
 import json
+import os
 
-from toolkit import CATEGORIES, TRANSACTIONS, Results, client  # data and infrastructure
+from dotenv import load_dotenv
+from openai import OpenAI
 
-MODELS = ["anthropic/claude-haiku-5.5", "openai/gpt-6-luna"]
-REASONING = False  # set explicitly, never the provider default
-MAX_STEPS = 3  # LLM calls per question, at most
-QUESTION = "How much did I spend on restaurants in September 2026?"
-SYSTEM = (
-    "You answer questions about the user's bank statement. Amounts are in US dollars. "
-    "Use the tools for every number; never add up amounts yourself. Answer in one or two sentences."
-)
-TOOLS = [
-    {
-        "type": "function",
-        "function": {
-            "name": "sum_transactions",
-            "description": (
-                "Add up the bank statement transactions of one category between two dates, inclusive. "
-                "Returns the total (negative means money spent) and the number of transactions."
-            ),
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "category": {"type": "string", "enum": CATEGORIES},
-                    "start_date": {"type": "string", "description": "First day, YYYY-MM-DD."},
-                    "end_date": {"type": "string", "description": "Last day, YYYY-MM-DD."},
-                },
-                "required": ["category", "start_date", "end_date"],
-                "additionalProperties": False,
-            },
-        },
-    }
-]
+from toolkit import CATEGORIES, TRANSACTIONS  # the fictional bank statement (data only)
+
+load_dotenv()
+client = OpenAI(base_url="https://openrouter.ai/api/v1", api_key=os.environ["OPENROUTER_API_KEY"])
+MODEL = "anthropic/claude-haiku-5.5"
+NO_REASONING = {"reasoning": {"enabled": False}}  # set explicitly, never the provider default
 
 
+# 1. The tool: a plain Python function
 def sum_transactions(category: str, start_date: str, end_date: str) -> dict:
-    """The tool itself: read-only, it changes nothing."""
     rows = [t for t in TRANSACTIONS if t["category"] == category and start_date <= t["date"] <= end_date]
     return {"total": round(sum(float(t["amount"]) for t in rows), 2), "count": len(rows)}
 
 
-def run_tool_call(tool_call: dict) -> tuple[str, str | None]:
-    """Parse the arguments (a string) and run the tool. Returns the tool message content and the error."""
-    try:
-        return json.dumps(sum_transactions(**json.loads(tool_call["function"]["arguments"]))), None
-    except (json.JSONDecodeError, TypeError) as e:  # broken JSON or wrong fields: 3-validation.py goes further
-        return json.dumps({"error": f"bad arguments: {e}"}), f"bad arguments: {e}"
-
-
-def ask(results: Results, model: str, step: int, messages: list) -> dict:
-    request = {
-        "model": model,
-        "max_tokens": 500,
-        "messages": messages,
-        "tools": TOOLS,  # tools in every call
-        "extra_body": {"reasoning": {"enabled": REASONING}, "provider": {"require_parameters": True}},
+# 2. Its definition, sent to the model with the question
+tools = [
+    {
+        "type": "function",
+        "function": {
+            "name": "sum_transactions",
+            "description": "Add up the transactions of one category between two dates, inclusive.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "category": {"type": "string", "enum": CATEGORIES},
+                    "start_date": {"type": "string", "description": "YYYY-MM-DD"},
+                    "end_date": {"type": "string", "description": "YYYY-MM-DD"},
+                },
+                "required": ["category", "start_date", "end_date"],
+            },
+        },
     }
-    call = results.saved_call(f"anatomy-{step}", request)  # replayed only if the request is the same
-    if call is None:
-        call = results.save_call(f"anatomy-{step}", request, client().chat.completions.create(**request))
-    return call
+]
+messages = [{"role": "user", "content": "How much did I spend on restaurants in September 2026?"}]
 
+# 3. First call: the model does not answer; it asks for the tool
+response = client.chat.completions.create(model=MODEL, messages=messages, tools=tools, extra_body=NO_REASONING)
+message = response.choices[0].message
+tool_call = message.tool_calls[0]
+print("The model asks for:", tool_call.function.name, tool_call.function.arguments)
 
-def main() -> None:
-    results = Results("anatomy")
-    expected = f"{-sum_transactions('restaurants', '2026-09-01', '2026-09-30')['total']:.2f}"
-    print(f"Reasoning {'on' if REASONING else 'off'} ({results.data['date']}), at most {MAX_STEPS} calls")
-    print(f"Question: {QUESTION}")
-    for model in MODELS:
-        print(f"\n{model}")
-        messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": QUESTION}]
-        for step in range(1, MAX_STEPS + 1):
-            call = ask(results, model, step, messages)
-            print(f"  call {step}: finish_reason={call['finish_reason']}, input tokens={call['input_tokens']}")
-            if not call["tool_calls"]:
-                break  # a plain answer: the loop ends
-            messages.append({"role": "assistant", "content": call["content"], "tool_calls": call["tool_calls"]})
-            for tool_call in call["tool_calls"]:  # one tool message per tool call, same id
-                content, error = run_tool_call(tool_call)
-                messages.append({"role": "tool", "tool_call_id": tool_call["id"], "content": content})
-                print(f"    tool_call id={tool_call['id']} name={tool_call['function']['name']}")
-                print(f"      arguments (a string): {tool_call['function']['arguments']}")
-                print(f"      validation: {error or 'ok'}")
-                print(f"      tool message: tool_call_id={tool_call['id']} content={content}")
-        answer = None if call["tool_calls"] else (call["content"] or "").strip()
-        print(f"  answer: {answer}")
-        print(f"  right: {'yes' if answer and expected in answer else 'no'} (expected {expected})")
-        print(f"  total: {results.summary(model, 'anatomy')}")
+# 4. Your code runs the tool (the arguments arrive as a JSON string)
+result = sum_transactions(**json.loads(tool_call.function.arguments))
+print("The tool returns:", result)
 
+# 5. Send the result back, linked by the same id
+messages.append(message)
+messages.append({"role": "tool", "tool_call_id": tool_call.id, "content": json.dumps(result)})
 
-if __name__ == "__main__":
-    main()
+# 6. Second call: now the model answers, using the result
+final = client.chat.completions.create(model=MODEL, messages=messages, tools=tools, extra_body=NO_REASONING)
+print("Answer:", final.choices[0].message.content)

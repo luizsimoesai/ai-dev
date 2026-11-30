@@ -12,7 +12,68 @@
       "output_tokens": 182,
       "cost": 0.0001507,
       "seconds": 2.58,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You adjust recipes. Keep each ingredient's name and unit exactly as given. Reply with the adjusted ingredients."
+          },
+          {
+            "role": "user",
+            "content": "Recipe: {\"name\": \"pancakes\", \"servings\": 4, \"ingredients\": [{\"name\": \"flour\", \"quantity\": 250, \"unit\": \"g\"}, {\"name\": \"milk\", \"quantity\": 400, \"unit\": \"ml\"}, {\"name\": \"eggs\", \"quantity\": 3, \"unit\": \"whole\"}, {\"name\": \"butter\", \"quantity\": 40, \"unit\": \"g\"}, {\"name\": \"sugar\", \"quantity\": 2, \"unit\": \"tbsp\"}, {\"name\": \"baking powder\", \"quantity\": 2, \"unit\": \"tsp\"}, {\"name\": \"salt\", \"quantity\": 0.5, \"unit\": \"tsp\"}]}\n\nAdjust the pancake recipe for 6 people."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "recipe",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "quantity",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "ingredients"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795466270-ijLFY6ruk1T48D6wb1lZ",
@@ -24,7 +85,68 @@
       "output_tokens": 109,
       "cost": 7.94e-05,
       "seconds": 1.54,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You adjust recipes. Keep each ingredient's name and unit exactly as given. Reply with the adjusted ingredients."
+          },
+          {
+            "role": "user",
+            "content": "Recipe: {\"name\": \"pancakes\", \"servings\": 4, \"ingredients\": [{\"name\": \"flour\", \"quantity\": 250, \"unit\": \"g\"}, {\"name\": \"milk\", \"quantity\": 400, \"unit\": \"ml\"}, {\"name\": \"eggs\", \"quantity\": 3, \"unit\": \"whole\"}, {\"name\": \"butter\", \"quantity\": 40, \"unit\": \"g\"}, {\"name\": \"sugar\", \"quantity\": 2, \"unit\": \"tbsp\"}, {\"name\": \"baking powder\", \"quantity\": 2, \"unit\": \"tsp\"}, {\"name\": \"salt\", \"quantity\": 0.5, \"unit\": \"tsp\"}]}\n\nAdjust the pancake recipe for 6 people."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "recipe",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "quantity",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "ingredients"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

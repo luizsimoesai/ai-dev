@@ -12,7 +12,81 @@
       "output_tokens": 26,
       "cost": 6.99e-05,
       "seconds": 1.65,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You help users adjust recipes. You work in steps. At each step, reply with one JSON action:\n- get_recipe: see the recipe, with its servings and ingredients. Set servings to 0 and ingredients to [].\n- scale_recipe: scale the recipe to a number of servings. Set servings to that number and ingredients to [].\n- answer: your final answer. Set servings and the adjusted ingredients (name, quantity, unit).\nAfter each action you get an Observation."
+          },
+          {
+            "role": "user",
+            "content": "Adjust the pancake recipe for 6 people."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "get_recipe",
+                    "scale_recipe",
+                    "answer"
+                  ]
+                },
+                "servings": {
+                  "type": "integer"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "quantity",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "action",
+                "servings",
+                "ingredients"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795466273-kc2L0DGsmG2aUgcL77W9",
@@ -24,7 +98,89 @@
       "output_tokens": 27,
       "cost": 9.54e-05,
       "seconds": 1.27,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You help users adjust recipes. You work in steps. At each step, reply with one JSON action:\n- get_recipe: see the recipe, with its servings and ingredients. Set servings to 0 and ingredients to [].\n- scale_recipe: scale the recipe to a number of servings. Set servings to that number and ingredients to [].\n- answer: your final answer. Set servings and the adjusted ingredients (name, quantity, unit).\nAfter each action you get an Observation."
+          },
+          {
+            "role": "user",
+            "content": "Adjust the pancake recipe for 6 people."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"get_recipe\",\"servings\":0,\"ingredients\":[]}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"pancakes\", \"servings\": 4, \"ingredients\": [{\"name\": \"flour\", \"quantity\": 250, \"unit\": \"g\"}, {\"name\": \"milk\", \"quantity\": 400, \"unit\": \"ml\"}, {\"name\": \"eggs\", \"quantity\": 3, \"unit\": \"whole\"}, {\"name\": \"butter\", \"quantity\": 40, \"unit\": \"g\"}, {\"name\": \"sugar\", \"quantity\": 2, \"unit\": \"tbsp\"}, {\"name\": \"baking powder\", \"quantity\": 2, \"unit\": \"tsp\"}, {\"name\": \"salt\", \"quantity\": 0.5, \"unit\": \"tsp\"}]}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "get_recipe",
+                    "scale_recipe",
+                    "answer"
+                  ]
+                },
+                "servings": {
+                  "type": "integer"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "quantity",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "action",
+                "servings",
+                "ingredients"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795466274-vNkGPqHY5PxdeRWE6sMj",
@@ -36,7 +192,97 @@
       "output_tokens": 192,
       "cost": 0.000204,
       "seconds": 1.51,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You help users adjust recipes. You work in steps. At each step, reply with one JSON action:\n- get_recipe: see the recipe, with its servings and ingredients. Set servings to 0 and ingredients to [].\n- scale_recipe: scale the recipe to a number of servings. Set servings to that number and ingredients to [].\n- answer: your final answer. Set servings and the adjusted ingredients (name, quantity, unit).\nAfter each action you get an Observation."
+          },
+          {
+            "role": "user",
+            "content": "Adjust the pancake recipe for 6 people."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"get_recipe\",\"servings\":0,\"ingredients\":[]}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"pancakes\", \"servings\": 4, \"ingredients\": [{\"name\": \"flour\", \"quantity\": 250, \"unit\": \"g\"}, {\"name\": \"milk\", \"quantity\": 400, \"unit\": \"ml\"}, {\"name\": \"eggs\", \"quantity\": 3, \"unit\": \"whole\"}, {\"name\": \"butter\", \"quantity\": 40, \"unit\": \"g\"}, {\"name\": \"sugar\", \"quantity\": 2, \"unit\": \"tbsp\"}, {\"name\": \"baking powder\", \"quantity\": 2, \"unit\": \"tsp\"}, {\"name\": \"salt\", \"quantity\": 0.5, \"unit\": \"tsp\"}]}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"scale_recipe\",\"servings\":6,\"ingredients\":[]}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"pancakes\", \"servings\": 6, \"ingredients\": [{\"name\": \"flour\", \"quantity\": 375.0, \"unit\": \"g\"}, {\"name\": \"milk\", \"quantity\": 600.0, \"unit\": \"ml\"}, {\"name\": \"eggs\", \"quantity\": 5, \"unit\": \"whole\"}, {\"name\": \"butter\", \"quantity\": 60.0, \"unit\": \"g\"}, {\"name\": \"sugar\", \"quantity\": 3.0, \"unit\": \"tbsp\"}, {\"name\": \"baking powder\", \"quantity\": 3.0, \"unit\": \"tsp\"}, {\"name\": \"salt\", \"quantity\": 0.75, \"unit\": \"tsp\"}]}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "get_recipe",
+                    "scale_recipe",
+                    "answer"
+                  ]
+                },
+                "servings": {
+                  "type": "integer"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "quantity",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "action",
+                "servings",
+                "ingredients"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795466276-RkeRUKxt8rMwQ2WMQTku",
@@ -48,7 +294,81 @@
       "output_tokens": 27,
       "cost": 3.25e-05,
       "seconds": 1.21,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You help users adjust recipes. You work in steps. At each step, reply with one JSON action:\n- get_recipe: see the recipe, with its servings and ingredients. Set servings to 0 and ingredients to [].\n- scale_recipe: scale the recipe to a number of servings. Set servings to that number and ingredients to [].\n- answer: your final answer. Set servings and the adjusted ingredients (name, quantity, unit).\nAfter each action you get an Observation."
+          },
+          {
+            "role": "user",
+            "content": "Adjust the pancake recipe for 6 people."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "get_recipe",
+                    "scale_recipe",
+                    "answer"
+                  ]
+                },
+                "servings": {
+                  "type": "integer"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "quantity",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "action",
+                "servings",
+                "ingredients"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795466277-itPZxoTVTf3rrFyNxnUV",
@@ -60,7 +380,89 @@
       "output_tokens": 21,
       "cost": 4.77e-05,
       "seconds": 1.25,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You help users adjust recipes. You work in steps. At each step, reply with one JSON action:\n- get_recipe: see the recipe, with its servings and ingredients. Set servings to 0 and ingredients to [].\n- scale_recipe: scale the recipe to a number of servings. Set servings to that number and ingredients to [].\n- answer: your final answer. Set servings and the adjusted ingredients (name, quantity, unit).\nAfter each action you get an Observation."
+          },
+          {
+            "role": "user",
+            "content": "Adjust the pancake recipe for 6 people."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"get_recipe\",\"servings\":0,\"ingredients\":[]}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"pancakes\", \"servings\": 4, \"ingredients\": [{\"name\": \"flour\", \"quantity\": 250, \"unit\": \"g\"}, {\"name\": \"milk\", \"quantity\": 400, \"unit\": \"ml\"}, {\"name\": \"eggs\", \"quantity\": 3, \"unit\": \"whole\"}, {\"name\": \"butter\", \"quantity\": 40, \"unit\": \"g\"}, {\"name\": \"sugar\", \"quantity\": 2, \"unit\": \"tbsp\"}, {\"name\": \"baking powder\", \"quantity\": 2, \"unit\": \"tsp\"}, {\"name\": \"salt\", \"quantity\": 0.5, \"unit\": \"tsp\"}]}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "get_recipe",
+                    "scale_recipe",
+                    "answer"
+                  ]
+                },
+                "servings": {
+                  "type": "integer"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "quantity",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "action",
+                "servings",
+                "ingredients"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795466278-jF9iVpTNWqtHm0EraT9V",
@@ -72,7 +474,97 @@
       "output_tokens": 116,
       "cost": 0.0001144,
       "seconds": 3.23,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 500,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You help users adjust recipes. You work in steps. At each step, reply with one JSON action:\n- get_recipe: see the recipe, with its servings and ingredients. Set servings to 0 and ingredients to [].\n- scale_recipe: scale the recipe to a number of servings. Set servings to that number and ingredients to [].\n- answer: your final answer. Set servings and the adjusted ingredients (name, quantity, unit).\nAfter each action you get an Observation."
+          },
+          {
+            "role": "user",
+            "content": "Adjust the pancake recipe for 6 people."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"get_recipe\",\"servings\":0,\"ingredients\":[]}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"pancakes\", \"servings\": 4, \"ingredients\": [{\"name\": \"flour\", \"quantity\": 250, \"unit\": \"g\"}, {\"name\": \"milk\", \"quantity\": 400, \"unit\": \"ml\"}, {\"name\": \"eggs\", \"quantity\": 3, \"unit\": \"whole\"}, {\"name\": \"butter\", \"quantity\": 40, \"unit\": \"g\"}, {\"name\": \"sugar\", \"quantity\": 2, \"unit\": \"tbsp\"}, {\"name\": \"baking powder\", \"quantity\": 2, \"unit\": \"tsp\"}, {\"name\": \"salt\", \"quantity\": 0.5, \"unit\": \"tsp\"}]}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"scale_recipe\",\"servings\":6,\"ingredients\":[]}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"pancakes\", \"servings\": 6, \"ingredients\": [{\"name\": \"flour\", \"quantity\": 375.0, \"unit\": \"g\"}, {\"name\": \"milk\", \"quantity\": 600.0, \"unit\": \"ml\"}, {\"name\": \"eggs\", \"quantity\": 5, \"unit\": \"whole\"}, {\"name\": \"butter\", \"quantity\": 60.0, \"unit\": \"g\"}, {\"name\": \"sugar\", \"quantity\": 3.0, \"unit\": \"tbsp\"}, {\"name\": \"baking powder\", \"quantity\": 3.0, \"unit\": \"tsp\"}, {\"name\": \"salt\", \"quantity\": 0.75, \"unit\": \"tsp\"}]}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "get_recipe",
+                    "scale_recipe",
+                    "answer"
+                  ]
+                },
+                "servings": {
+                  "type": "integer"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "quantity": {
+                        "type": "number"
+                      },
+                      "unit": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "quantity",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "action",
+                "servings",
+                "ingredients"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

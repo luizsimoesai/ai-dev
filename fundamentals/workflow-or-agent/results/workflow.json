@@ -13,7 +13,26 @@
       "output_tokens": 26,
       "cost": 3.18e-05,
       "seconds": 1.36,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions using only the handbook document below. Answer in at most 3 sentences. If the document does not answer the question, reply exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "# Business travel\n- Book flights at least 14 days before departure, through the travel portal.\n- Fly economy on flights under 6 hours; premium economy is allowed on longer flights.\n- Hotels: up to 180 dollars per night.\n- If the trip takes under 4 hours by train, take the train instead of flying.\n\nQuestion: How many days before a business trip do I need to book my flight?"
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464622-uvSZd3S6ulf5FHHRPn6a",
@@ -26,7 +45,26 @@
       "output_tokens": 125,
       "cost": 8.09e-05,
       "seconds": 1.19,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions using only the handbook document below. Answer in at most 3 sentences. If the document does not answer the question, reply exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "# Working remotely\n- You can work from home up to 3 days per week.\n- Working from another country: up to 30 days per year. Tell HR at least 10 days before you go.\n- Coworking spaces are reimbursed under the expenses policy.\n\nQuestion: I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464623-gPZyrzglODD8f7fyff6K",
@@ -39,7 +77,26 @@
       "output_tokens": 15,
       "cost": 2.09e-05,
       "seconds": 1.49,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions using only the handbook document below. Answer in at most 3 sentences. If the document does not answer the question, reply exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "# Business travel\n- Book flights at least 14 days before departure, through the travel portal.\n- Fly economy on flights under 6 hours; premium economy is allowed on longer flights.\n- Hotels: up to 180 dollars per night.\n- If the trip takes under 4 hours by train, take the train instead of flying.\n\nQuestion: How many days before a business trip do I need to book my flight?"
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464624-THcED9GkSz4AowmOzyNO",
@@ -52,7 +109,26 @@
       "output_tokens": 25,
       "cost": 2.58e-05,
       "seconds": 1.23,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions using only the handbook document below. Answer in at most 3 sentences. If the document does not answer the question, reply exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "# Working remotely\n- You can work from home up to 3 days per week.\n- Working from another country: up to 30 days per year. Tell HR at least 10 days before you go.\n- Coworking spaces are reimbursed under the expenses policy.\n\nQuestion: I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
     }
   ]
 }

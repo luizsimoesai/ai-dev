@@ -13,7 +13,61 @@
       "output_tokens": 19,
       "cost": 5.5e-05,
       "seconds": 2.42,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many days before a business trip do I need to book my flight?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464634-Vanf7Viv6JhswChY0xv8",
@@ -26,7 +80,69 @@
       "output_tokens": 20,
       "cost": 6.71e-05,
       "seconds": 1.33,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many days before a business trip do I need to book my flight?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464635-I5jTfaFm3hzTiGw7g4j4",
@@ -39,7 +155,77 @@
       "output_tokens": 74,
       "cost": 0.000109,
       "seconds": 1.26,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many days before a business trip do I need to book my flight?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"read_document\",\"name\":\"travel\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"travel\", \"text\": \"# Business travel\\n- Book flights at least 14 days before departure, through the travel portal.\\n- Fly economy on flights under 6 hours; premium economy is allowed on longer flights.\\n- Hotels: up to 180 dollars per night.\\n- If the trip takes under 4 hours by train, take the train instead of flying.\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464636-swDEBIN9J5eVK7b2cPXA",
@@ -52,7 +238,61 @@
       "output_tokens": 19,
       "cost": 5.72e-05,
       "seconds": 1.7,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464638-CunX5BBNn17DfwMk3qBk",
@@ -65,7 +305,69 @@
       "output_tokens": 22,
       "cost": 7.03e-05,
       "seconds": 1.4,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464639-Hg8zKwVlucEuej1mpM4E",
@@ -78,7 +380,77 @@
       "output_tokens": 21,
       "cost": 8.24e-05,
       "seconds": 1.4,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"read_document\",\"name\":\"remote-work\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"remote-work\", \"text\": \"# Working remotely\\n- You can work from home up to 3 days per week.\\n- Working from another country: up to 30 days per year. Tell HR at least 10 days before you go.\\n- Coworking spaces are reimbursed under the expenses policy.\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464641-im354vBzFQYeXDA1XSjq",
@@ -91,7 +463,85 @@
       "output_tokens": 151,
       "cost": 0.0001646,
       "seconds": 1.86,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"read_document\",\"name\":\"remote-work\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"remote-work\", \"text\": \"# Working remotely\\n- You can work from home up to 3 days per week.\\n- Working from another country: up to 30 days per year. Tell HR at least 10 days before you go.\\n- Coworking spaces are reimbursed under the expenses policy.\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"read_document\",\"name\":\"expenses\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"expenses\", \"text\": \"# Expenses and reimbursement\\n- Submit expenses within 30 days, with a receipt for anything over 25 dollars.\\n- Meals while traveling: up to 60 dollars per day.\\n- Coworking spaces: up to 300 dollars per month, with your manager's approval before you sign up.\\n- Not reimbursed: fines, personal entertainment and upgrades you chose.\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464643-kkxEipLnuSkY8SuqQZOB",
@@ -104,7 +554,61 @@
       "output_tokens": 19,
       "cost": 5.47e-05,
       "seconds": 1.01,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many weeks of parental leave do I get?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464644-mi7LUCwezSHWHb38wM6N",
@@ -117,7 +621,69 @@
       "output_tokens": 27,
       "cost": 7.03e-05,
       "seconds": 1.19,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many weeks of parental leave do I get?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464645-TB0XuRRty85NxWLXpMKQ",
@@ -130,7 +696,61 @@
       "output_tokens": 63,
       "cost": 5.03e-05,
       "seconds": 1.86,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many days before a business trip do I need to book my flight?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464647-VYg2KP77qncnzYCjongT",
@@ -143,7 +763,69 @@
       "output_tokens": 19,
       "cost": 3.44e-05,
       "seconds": 1.22,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many days before a business trip do I need to book my flight?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"error\": \"the reply must be exactly one JSON action\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464648-PVrNUeSoKRuZdh4sSl0h",
@@ -156,7 +838,77 @@
       "output_tokens": 21,
       "cost": 4.32e-05,
       "seconds": 1.56,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many days before a business trip do I need to book my flight?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"error\": \"the reply must be exactly one JSON action\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464650-9GPCIDx3BS7ZKW2V4qG8",
@@ -169,7 +921,85 @@
       "output_tokens": 32,
       "cost": 5.94e-05,
       "seconds": 1.34,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many days before a business trip do I need to book my flight?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"error\": \"the reply must be exactly one JSON action\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"read_document\",\"name\":\"travel\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"travel\", \"text\": \"# Business travel\\n- Book flights at least 14 days before departure, through the travel portal.\\n- Fly economy on flights under 6 hours; premium economy is allowed on longer flights.\\n- Hotels: up to 180 dollars per night.\\n- If the trip takes under 4 hours by train, take the train instead of flying.\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464651-DbPleE1ZgCQKM6eQIT3N",
@@ -182,7 +1012,61 @@
       "output_tokens": 63,
       "cost": 5.14e-05,
       "seconds": 1.69,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464653-5JXZfP3t6fZu7at0fSSO",
@@ -195,7 +1079,69 @@
       "output_tokens": 19,
       "cost": 3.55e-05,
       "seconds": 1.12,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"error\": \"the reply must be exactly one JSON action\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464654-qdLMK2oNljUelrAhhQSH",
@@ -208,7 +1154,77 @@
       "output_tokens": 22,
       "cost": 4.48e-05,
       "seconds": 1.51,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"error\": \"the reply must be exactly one JSON action\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464655-iZkMac4osKKJczwBVjVa",
@@ -221,7 +1237,85 @@
       "output_tokens": 21,
       "cost": 5.39e-05,
       "seconds": 1.21,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"error\": \"the reply must be exactly one JSON action\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"read_document\",\"name\":\"remote-work\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"remote-work\", \"text\": \"# Working remotely\\n- You can work from home up to 3 days per week.\\n- Working from another country: up to 30 days per year. Tell HR at least 10 days before you go.\\n- Coworking spaces are reimbursed under the expenses policy.\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464656-2XaU0xANZOaN5sq0axO7",
@@ -234,7 +1328,93 @@
       "output_tokens": 67,
       "cost": 8.82e-05,
       "seconds": 2.22,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "I'll work from Lisbon for two weeks next month. Can I get my coworking space reimbursed, and up to how much?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}\n\n{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"error\": \"the reply must be exactly one JSON action\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"read_document\",\"name\":\"remote-work\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"remote-work\", \"text\": \"# Working remotely\\n- You can work from home up to 3 days per week.\\n- Working from another country: up to 30 days per year. Tell HR at least 10 days before you go.\\n- Coworking spaces are reimbursed under the expenses policy.\"}"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"read_document\",\"name\":\"expenses\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"name\": \"expenses\", \"text\": \"# Expenses and reimbursement\\n- Submit expenses within 30 days, with a receipt for anything over 25 dollars.\\n- Meals while traveling: up to 60 dollars per day.\\n- Coworking spaces: up to 300 dollars per month, with your manager's approval before you sign up.\\n- Not reimbursed: fines, personal entertainment and upgrades you chose.\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464659-k4L0W24NhicpRi1dP1kY",
@@ -247,7 +1427,61 @@
       "output_tokens": 25,
       "cost": 3.08e-05,
       "seconds": 1.34,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many weeks of parental leave do I get?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795464660-6g2NiHlxtPjN42FlF2Nn",
@@ -260,7 +1494,69 @@
       "output_tokens": 24,
       "cost": 3.81e-05,
       "seconds": 1.25,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer employees' questions about the company handbook. You work in steps. At each step, reply with one JSON action:\n- list_documents: see the names and titles of the handbook documents. Leave name and text empty.\n- read_document: read one document. Fill name with a document name. Leave text empty.\n- answer: your final answer, at most 3 sentences. Fill text. Leave name empty.\nAfter each action you get an Observation. Answer only from documents you read. If the handbook does not cover the question, answer exactly: The handbook does not cover this."
+          },
+          {
+            "role": "user",
+            "content": "How many weeks of parental leave do I get?"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"list_documents\",\"name\":\"\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"name\": \"travel\", \"title\": \"Business travel\"}, {\"name\": \"expenses\", \"title\": \"Expenses and reimbursement\"}, {\"name\": \"remote-work\", \"title\": \"Working remotely\"}, {\"name\": \"equipment\", \"title\": \"Equipment\"}]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "list_documents",
+                    "read_document",
+                    "answer"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "name",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

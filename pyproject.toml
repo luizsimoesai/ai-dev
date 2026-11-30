@@ -20,6 +20,7 @@ select = ["E", "F", "W", "I", "UP", "B"]
 # System prompts shown whole on the site's pages: a line break inside them would change what the model reads.
 "fundamentals/system-prompts/1-two-prompts.py" = ["E501"]
 "fundamentals/what-an-agent-is/3-agent.py" = ["E501"]
+"fundamentals/workflow-or-agent/3-agent.py" = ["E501"]
 
 [tool.ruff.lint.isort]
 # Each note folder is run from inside it, so its modules are imported as top-level names.

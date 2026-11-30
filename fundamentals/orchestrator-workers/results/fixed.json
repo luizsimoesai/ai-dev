@@ -1,0 +1,1926 @@
+{
+  "date": "2026-11-30",
+  "reasoning": false,
+  "calls": [
+    {
+      "id": "gen-1796079419-QfgSOEPVtiyrgC37beSz",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "leftovers-cook-1",
+      "reply": "{\"dish\": \"Garlic Butter Spaghetti with Parmesan and Parsley\", \"ingredients\": [\"spaghetti\", \"salt\", \"water\", \"unsalted butter\", \"garlic\", \"olive oil\", \"red pepper flakes\", \"grated Parmesan cheese\", \"fresh parsley\", \"black pepper\", \"lemon zest\"], \"minutes\": 25}",
+      "input_tokens": 369,
+      "output_tokens": 123,
+      "cost": 9.84e-05,
+      "seconds": 1.98,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Monday dinner: a pasta or noodle dish\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079419-ndreSTyPPgyRwFb1lufD",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "weeknights-cook-4",
+      "reply": "{\"dish\": \"Sheet-pan roasted vegetable and chickpea tray bake with lemon-herb dressing\", \"ingredients\": [\"chickpeas\", \"red bell pepper\", \"zucchini\", \"red onion\", \"cherry tomatoes\", \"olive oil\", \"garlic\", \"dried oregano\", \"smoked paprika\", \"salt\", \"black pepper\", \"lemon\", \"fresh parsley\", \"feta cheese\"], \"minutes\": 30}",
+      "input_tokens": 371,
+      "output_tokens": 149,
+      "cost": 0.0001116,
+      "seconds": 2.13,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Thursday dinner: a tray bake\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079419-83NgmldRqTy9iKOMStHG",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "birthday-cook-1",
+      "reply": "{\"dish\":\"Gluten-Free Garlic Lemon Spaghetti with Spinach\",\"ingredients\":[\"brown rice spaghetti\",\"olive oil\",\"garlic\",\"baby spinach\",\"lemon zest\",\"lemon juice\",\"red pepper flakes\",\"Parmesan cheese\",\"salt\",\"black pepper\",\"fresh parsley\"],\"minutes\":25}",
+      "input_tokens": 367,
+      "output_tokens": 117,
+      "cost": 9.52e-05,
+      "seconds": 2.14,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Monday dinner: a pasta or noodle dish\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079419-2pseAVuuOsplJiTCXQEB",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "weeknights-cook-1",
+      "reply": "{\"dish\": \"Garlic and Olive Oil Spaghetti with Cherry Tomatoes and Parmesan\", \"ingredients\": [\"spaghetti\", \"extra virgin olive oil\", \"garlic\", \"cherry tomatoes\", \"fresh basil\", \"red pepper flakes\", \"parmesan cheese\", \"salt\", \"black pepper\"], \"minutes\": 25}",
+      "input_tokens": 375,
+      "output_tokens": 126,
+      "cost": 0.0001005,
+      "seconds": 2.22,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Monday dinner: a pasta or noodle dish\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079420-2DGtXOSFMnc4nDs1ylbL",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "leftovers-cook-2",
+      "reply": "{\"dish\": \"Hearty Lentil and Vegetable Soup\", \"ingredients\": [\"olive oil\", \"yellow onion\", \"carrots\", \"celery\", \"garlic\", \"red lentils\", \"vegetable broth\", \"diced tomatoes\", \"cumin\", \"smoked paprika\", \"bay leaf\", \"spinach\", \"lemon juice\", \"salt\", \"black pepper\"], \"minutes\": 35}",
+      "input_tokens": 367,
+      "output_tokens": 133,
+      "cost": 0.0001032,
+      "seconds": 2.22,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Tuesday dinner: a soup or stew\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079419-rMyUE1x6l6Yb8PdocsdY",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "weeknights-cook-5",
+      "reply": "{\"dish\": \"Shakshuka with white beans\", \"ingredients\": [\"olive oil\", \"yellow onion\", \"red bell pepper\", \"garlic\", \"canned crushed tomatoes\", \"ground cumin\", \"smoked paprika\", \"salt\", \"black pepper\", \"cannellini beans\", \"eggs\", \"fresh parsley\", \"crumbled feta cheese\"], \"minutes\": 25}",
+      "input_tokens": 373,
+      "output_tokens": 129,
+      "cost": 0.0001018,
+      "seconds": 2.33,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Friday dinner: an egg or bean dish\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079419-ZRDRV9tHkF08tsSDipLQ",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "birthday-cook-3",
+      "reply": "{\"dish\": \"Lemon herb quinoa bowl with roasted chickpeas and vegetables\", \"ingredients\": [\"quinoa\", \"water\", \"chickpeas\", \"olive oil\", \"zucchini\", \"red bell pepper\", \"red onion\", \"cherry tomatoes\", \"baby spinach\", \"lemon\", \"garlic\", \"fresh parsley\", \"smoked paprika\", \"cumin\", \"salt\", \"black pepper\", \"feta cheese\", \"tahini\", \"honey\"], \"minutes\": 40}",
+      "input_tokens": 368,
+      "output_tokens": 166,
+      "cost": 0.0001198,
+      "seconds": 2.35,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Wednesday dinner: a rice or grain bowl\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079420-T6BXVAgDYTBvlzMN4Hdo",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "birthday-cook-5",
+      "reply": "{\"dish\": \"Shakshuka with white beans\", \"ingredients\": [\"olive oil\", \"yellow onion\", \"red bell pepper\", \"garlic\", \"cumin\", \"smoked paprika\", \"crushed tomatoes\", \"cannellini beans\", \"eggs\", \"fresh parsley\", \"feta cheese\", \"salt\", \"black pepper\"], \"minutes\": 30}",
+      "input_tokens": 365,
+      "output_tokens": 121,
+      "cost": 9.7e-05,
+      "seconds": 2.36,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Friday dinner: an egg or bean dish\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079419-y8T6Dy6fJWS5QF4BTP1k",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "weeknights-cook-2",
+      "reply": "{\"dish\": \"Red Lentil and Tomato Soup\", \"ingredients\": [\"red lentils\", \"olive oil\", \"yellow onion\", \"garlic\", \"carrot\", \"celery\", \"ground cumin\", \"smoked paprika\", \"crushed tomatoes\", \"vegetable broth\", \"lemon juice\", \"salt\", \"black pepper\", \"fresh parsley\"], \"minutes\": 30}",
+      "input_tokens": 373,
+      "output_tokens": 129,
+      "cost": 0.0001018,
+      "seconds": 2.47,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Tuesday dinner: a soup or stew\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079420-3FACbLE1dFDiNndQ38jq",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "leftovers-cook-5",
+      "reply": "{\"dish\": \"Shakshuka with white beans\", \"ingredients\": [\"olive oil\", \"1 onion\", \"2 garlic cloves\", \"1 red bell pepper\", \"1 can (400g) crushed tomatoes\", \"1 can (400g) cannellini beans, drained\", \"1 tsp cumin\", \"1 tsp smoked paprika\", \"1/2 tsp chili flakes\", \"salt\", \"black pepper\", \"4 eggs\", \"fresh parsley\", \"crusty bread\"], \"minutes\": 30}",
+      "input_tokens": 367,
+      "output_tokens": 170,
+      "cost": 0.0001217,
+      "seconds": 2.47,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Friday dinner: an egg or bean dish\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079420-bbKVwv7jA5gUQgGslg29",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "birthday-cook-2",
+      "reply": "{\"dish\": \"Hearty Lentil and Vegetable Stew\", \"ingredients\": [\"olive oil\", \"yellow onion\", \"carrots\", \"celery\", \"garlic\", \"red lentils\", \"diced tomatoes\", \"vegetable broth\", \"bay leaf\", \"smoked paprika\", \"ground cumin\", \"dried thyme\", \"baby spinach\", \"lemon juice\", \"salt\", \"black pepper\"], \"minutes\": 45}",
+      "input_tokens": 365,
+      "output_tokens": 144,
+      "cost": 0.0001085,
+      "seconds": 2.5,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Tuesday dinner: a soup or stew\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079420-7Mg7iqJgKUtIw57R8Tc3",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "birthday-cook-4",
+      "reply": "{\"dish\":\"Gluten-free sheet-pan chicken and vegetable tray bake\",\"ingredients\":[\"boneless chicken thighs\",\"baby potatoes\",\"red bell pepper\",\"zucchini\",\"red onion\",\"cherry tomatoes\",\"garlic cloves\",\"olive oil\",\"smoked paprika\",\"dried oregano\",\"salt\",\"black pepper\",\"lemon\"],\"minutes\":45}",
+      "input_tokens": 363,
+      "output_tokens": 125,
+      "cost": 9.88e-05,
+      "seconds": 2.51,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Thursday dinner: a tray bake\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079420-VX757cf8I2SLpmewH68u",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "leftovers-cook-4",
+      "reply": "{\"dish\": \"Sheet-Pan Lemon Herb Chicken with Potatoes and Green Beans\", \"ingredients\": [\"chicken thighs, bone-in or boneless\", \"baby potatoes\", \"green beans\", \"red onion\", \"olive oil\", \"lemon\", \"garlic\", \"fresh rosemary\", \"fresh thyme\", \"dried oregano\", \"paprika\", \"salt\", \"black pepper\"], \"minutes\": 40}",
+      "input_tokens": 365,
+      "output_tokens": 145,
+      "cost": 0.000109,
+      "seconds": 2.55,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Thursday dinner: a tray bake\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079420-u28Km39u46VH8ovWFC8o",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "leftovers-cook-3",
+      "reply": "{\"dish\": \"Lemon Herb Quinoa Bowl with Roasted Chickpeas and Vegetables\", \"ingredients\": [\"quinoa\", \"water\", \"salt\", \"chickpeas\", \"olive oil\", \"smoked paprika\", \"cumin\", \"zucchini\", \"bell pepper\", \"cherry tomatoes\", \"red onion\", \"baby spinach\", \"avocado\", \"lemon\", \"garlic\", \"feta cheese\", \"fresh parsley\", \"black pepper\"], \"minutes\": 35}",
+      "input_tokens": 370,
+      "output_tokens": 167,
+      "cost": 0.0001205,
+      "seconds": 2.56,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Wednesday dinner: a rice or grain bowl\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079419-6HOlrW7ZJuHh6fv5c1cG",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "weeknights-cook-3",
+      "reply": "{\"dish\": \"Roasted Vegetable and Chickpea Grain Bowl with Lemon-Tahini Dressing\", \"ingredients\": [\"1 cup brown rice\", \"2 cups water\", \"1 can chickpeas (15 oz), drained and rinsed\", \"1 zucchini, diced\", \"1 red bell pepper, diced\", \"1/2 red onion, sliced\", \"1 tablespoon olive oil\", \"1/2 teaspoon smoked paprika\", \"1/2 teaspoon ground cumin\", \"Salt to taste\", \"Black pepper to taste\", \"2 cups baby spinach\", \"1/4 cup tahini\", \"2 tablespoons lemon juice\", \"1 tablespoon maple syrup\", \"2-3 tablespoons warm water\"], \"minutes\": 30}",
+      "input_tokens": 376,
+      "output_tokens": 265,
+      "cost": 0.0001701,
+      "seconds": 2.63,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Wednesday dinner: a rice or grain bowl\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-Ntt8iPkkblVSC4iZezeV",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "leftovers-cook-1",
+      "reply": "{\"dish\":\"Garlic Parmesan Spaghetti\",\"ingredients\":[\"spaghetti\",\"olive oil\",\"garlic\",\"Parmesan cheese\",\"salt\",\"black pepper\",\"fresh parsley\"],\"minutes\":20}",
+      "input_tokens": 120,
+      "output_tokens": 45,
+      "cost": 3.45e-05,
+      "seconds": 1.35,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Monday dinner: a pasta or noodle dish\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-992xa3Ga7xTM7xD0U2xm",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-1",
+      "reply": "{\"dish\":\"Spinach and Tomato Pasta\",\"ingredients\":[\"300 g pasta\",\"2 tbsp olive oil\",\"3 garlic cloves, minced\",\"250 g cherry tomatoes, halved\",\"150 g baby spinach\",\"40 g grated Parmesan cheese\",\"Salt\",\"Black pepper\"],\"minutes\":20}",
+      "input_tokens": 122,
+      "output_tokens": 62,
+      "cost": 4.32e-05,
+      "seconds": 1.37,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Monday dinner: a pasta or noodle dish\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-ERb2vFRvYAhKQe9MS4b8",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-5",
+      "reply": "{\"dish\":\"Quick vegetarian bean chili\",\"ingredients\":[\"1 tablespoon olive oil\",\"1 onion, diced\",\"2 garlic cloves, minced\",\"1 bell pepper, diced\",\"1 can kidney beans, drained and rinsed\",\"1 can black beans, drained and rinsed\",\"1 can diced tomatoes\",\"1 teaspoon ground cumin\",\"1 teaspoon chili powder\",\"Salt\",\"Black pepper\"],\"minutes\":25}",
+      "input_tokens": 122,
+      "output_tokens": 84,
+      "cost": 5.42e-05,
+      "seconds": 1.48,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Friday dinner: an egg or bean dish\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-a2vNWqI3BjllAMsAfXDm",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-4",
+      "reply": "{\"dish\":\"30-Minute Vegetarian Halloumi and Vegetable Tray Bake\",\"ingredients\":[\"Halloumi\",\"Red bell pepper\",\"Zucchini\",\"Red onion\",\"Cherry tomatoes\",\"Olive oil\",\"Dried oregano\",\"Smoked paprika\",\"Salt\",\"Black pepper\",\"Lemon\"],\"minutes\":30}",
+      "input_tokens": 120,
+      "output_tokens": 67,
+      "cost": 4.55e-05,
+      "seconds": 1.48,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Thursday dinner: a tray bake\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-FQoQL5YlDUQXPJA8WDH3",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "birthday-cook-4",
+      "reply": "{\"dish\":\"Gluten-Free Lemon Herb Chicken and Vegetable Tray Bake\",\"ingredients\":[\"chicken thighs\",\"baby potatoes\",\"red onion\",\"bell pepper\",\"zucchini\",\"olive oil\",\"lemon\",\"garlic\",\"dried oregano\",\"dried thyme\",\"salt\",\"black pepper\"] ,\"minutes\":50}",
+      "input_tokens": 117,
+      "output_tokens": 67,
+      "cost": 4.52e-05,
+      "seconds": 1.49,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Thursday dinner: a tray bake\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-RKxPdaahSAfYrNvnmiNl",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-3",
+      "reply": "{\"dish\":\"Quick Chickpea and Vegetable Rice Bowl\",\"ingredients\":[\"1 cup quick-cooking brown rice\",\"1 can chickpeas, drained and rinsed\",\"1 red bell pepper, diced\",\"1 zucchini, diced\",\"1 cup baby spinach\",\"1 tablespoon olive oil\",\"1 teaspoon ground cumin\",\"1/2 teaspoon paprika\",\"Salt\",\"Black pepper\",\"1 lemon, cut into wedges\"] ,\"minutes\":25}",
+      "input_tokens": 122,
+      "output_tokens": 88,
+      "cost": 5.62e-05,
+      "seconds": 1.5,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Wednesday dinner: a rice or grain bowl\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-YrUcwVVhNe3fw9JfuUTE",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "leftovers-cook-2",
+      "reply": "{\"dish\":\"Quick chicken and vegetable soup\",\"ingredients\":[\"1 tablespoon olive oil\",\"1 onion, diced\",\"2 carrots, sliced\",\"2 celery stalks, sliced\",\"2 garlic cloves, minced\",\"6 cups chicken broth\",\"2 cups cooked chicken, shredded\",\"1 cup small pasta\",\"1 teaspoon dried thyme\",\"1 bay leaf\",\"Salt\",\"Black pepper\",\"2 tablespoons chopped parsley\"],\"minutes\":35}",
+      "input_tokens": 119,
+      "output_tokens": 87,
+      "cost": 5.54e-05,
+      "seconds": 1.51,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Tuesday dinner: a soup or stew\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-D2fqQV0Zcp3orWW3RWAF",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-2",
+      "reply": "{\"dish\":\"Quick Lentil and Vegetable Soup\",\"ingredients\":[\"1 tablespoon olive oil\",\"1 onion, diced\",\"2 carrots, diced\",\"2 celery stalks, diced\",\"2 garlic cloves, minced\",\"1 teaspoon ground cumin\",\"1 cup dried red lentils, rinsed\",\"1 can (14 ounces) diced tomatoes\",\"4 cups vegetable broth\",\"2 cups chopped spinach\",\"Salt\",\"Black pepper\",\"1 tablespoon lemon juice\"],\"minutes\":25}",
+      "input_tokens": 121,
+      "output_tokens": 96,
+      "cost": 6.01e-05,
+      "seconds": 1.62,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Tuesday dinner: a soup or stew\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-LwjIMGS3fuYTW1AVCIMg",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "leftovers-cook-5",
+      "reply": "{\"dish\":\"Quick black bean and corn skillet with fried eggs\",\"ingredients\":[\"2 tablespoons olive oil\",\"1 small onion, diced\",\"1 red bell pepper, diced\",\"2 garlic cloves, minced\",\"2 cans black beans, drained and rinsed\",\"1 cup corn kernels\",\"1 teaspoon ground cumin\",\"1/2 teaspoon smoked paprika\",\"1/4 teaspoon salt\",\"4 eggs\",\"1 lime, cut into wedges\",\"Fresh cilantro, chopped\"],\"minutes\":30}",
+      "input_tokens": 120,
+      "output_tokens": 99,
+      "cost": 6.15e-05,
+      "seconds": 1.62,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Friday dinner: an egg or bean dish\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-plxR69MbdoszHF1TBlDJ",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "leftovers-cook-4",
+      "reply": "{\"dish\":\"Lemon-herb chicken and vegetable tray bake\",\"ingredients\":[\"boneless chicken thighs\",\"baby potatoes\",\"red bell pepper\",\"red onion\",\"zucchini\",\"olive oil\",\"lemon\",\"garlic\",\"dried oregano\",\"salt\",\"black pepper\"],\"minutes\":40}",
+      "input_tokens": 118,
+      "output_tokens": 64,
+      "cost": 4.38e-05,
+      "seconds": 1.63,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Thursday dinner: a tray bake\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-KBFOONpVMDv0fq406xPR",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "birthday-cook-3",
+      "reply": "{\"dish\":\"Ginger-Sesame Salmon Rice Bowl\",\"ingredients\":[\"salmon fillet\",\"rice\",\"water\",\"broccoli\",\"carrot\",\"shelled edamame\",\"gluten-free tamari\",\"sesame oil\",\"fresh ginger\",\"garlic\",\"rice vinegar\",\"honey\",\"sesame seeds\",\"scallions\",\"salt\",\"black pepper\"],\"minutes\":30}",
+      "input_tokens": 119,
+      "output_tokens": 83,
+      "cost": 5.34e-05,
+      "seconds": 1.68,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Wednesday dinner: a rice or grain bowl\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-5HcduzmDcvY7Lu3Snu2a",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "leftovers-cook-3",
+      "reply": "{\"dish\":\"Ginger-Soy Chicken and Vegetable Rice Bowl\",\"ingredients\":[\"1 cup jasmine rice\",\"1 pound boneless chicken thighs, diced\",\"1 tablespoon neutral oil\",\"2 tablespoons soy sauce\",\"1 tablespoon honey\",\"1 teaspoon grated fresh ginger\",\"1 garlic clove, minced\",\"1 cup broccoli florets\",\"1 red bell pepper, sliced\",\"1 carrot, thinly sliced\",\"2 scallions, sliced\",\"1 teaspoon sesame seeds\",\"Salt and black pepper\"],\"minutes\":35}",
+      "input_tokens": 120,
+      "output_tokens": 104,
+      "cost": 6.4e-05,
+      "seconds": 1.74,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Wednesday dinner: a rice or grain bowl\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-cCyIOFKkRiPpWZjmtYjL",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "birthday-cook-5",
+      "reply": "{\"dish\":\"Spiced Chickpea and Spinach Skillet\",\"ingredients\":[\"2 tablespoons olive oil\",\"1 onion, diced\",\"2 cloves garlic, minced\",\"1 teaspoon ground cumin\",\"1/2 teaspoon smoked paprika\",\"1/4 teaspoon chili flakes\",\"2 cans (15 ounces each) chickpeas, drained and rinsed\",\"1 can (14 ounces) diced tomatoes\",\"4 cups fresh spinach\",\"1/2 teaspoon salt\",\"1/4 teaspoon black pepper\",\"1 tablespoon lemon juice\"],\"minutes\":30}",
+      "input_tokens": 119,
+      "output_tokens": 109,
+      "cost": 6.64e-05,
+      "seconds": 1.76,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Friday dinner: an egg or bean dish\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-r2rE555zYsYZYwn5vZ9D",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "birthday-cook-2",
+      "reply": "{\"dish\":\"Gluten-Free Lentil and Vegetable Stew\",\"ingredients\":[\"1 tablespoon olive oil\",\"1 onion, diced\",\"2 carrots, diced\",\"2 celery stalks, diced\",\"3 garlic cloves, minced\",\"1 cup dried green or brown lentils, rinsed\",\"1 can (14.5 ounces) diced tomatoes\",\"6 cups gluten-free vegetable broth\",\"1 teaspoon ground cumin\",\"1 teaspoon dried thyme\",\"1 bay leaf\",\"1/2 teaspoon salt\",\"1/4 teaspoon black pepper\",\"2 cups chopped spinach\",\"1 tablespoon lemon juice\"], \"minutes\":50}",
+      "input_tokens": 118,
+      "output_tokens": 123,
+      "cost": 7.33e-05,
+      "seconds": 1.78,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Tuesday dinner: a soup or stew\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079422-bNIxvSjq7bA7n5g9J61S",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "birthday-cook-1",
+      "reply": "{\"dish\":\"Gluten-Free Tomato Basil Pasta\",\"ingredients\":[\"gluten-free pasta\",\"olive oil\",\"garlic\",\"canned crushed tomatoes\",\"fresh basil\",\"salt\",\"black pepper\",\"Parmesan cheese (optional)\"],\"minutes\":25}",
+      "input_tokens": 119,
+      "output_tokens": 56,
+      "cost": 3.99e-05,
+      "seconds": 2.11,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Monday dinner: a pasta or noodle dish\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    }
+  ]
+}

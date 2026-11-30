@@ -1,0 +1,2030 @@
+{
+  "date": "2026-11-30",
+  "reasoning": false,
+  "calls": [
+    {
+      "id": "gen-1796079405-ouvd3nD6pjuSl607a1N4",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "birthday-plan",
+      "reply": "{\"subtasks\":[{\"task\":\"Plan and make a gluten-free main dish for a Saturday lunch for ten 8-year-old children, using only gluten-free ingredients and simple, kid-friendly flavors.\",\"allergies\":[],\"diet\":\"gluten_free\",\"max_minutes\":0},{\"task\":\"Prepare a gluten-free side dish or fruit platter for a Saturday lunch for ten 8-year-old children, using only gluten-free ingredients.\",\"allergies\":[],\"diet\":\"gluten_free\",\"max_minutes\":0},{\"task\":\"Bake a gluten-free birthday cake for an 8-year-old's birthday party for ten children, to be made the day before the party, using only gluten-free ingredients.\",\"allergies\":[],\"diet\":\"gluten_free\",\"max_minutes\":0},{\"task\":\"Prepare gluten-free drinks and a gluten-free snack for a Saturday lunch for ten 8-year-old children, using only gluten-free ingredients.\",\"allergies\":[],\"diet\":\"gluten_free\",\"max_minutes\":0}]}",
+      "input_tokens": 588,
+      "output_tokens": 351,
+      "cost": 0.0002343,
+      "seconds": 2.45,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You plan meals. Split the request into subtasks, one per dish, for cooks who each see only their own subtask. Copy into every subtask the request's allergies, diet and time limit (max_minutes, 0 if there is none)."
+          },
+          {
+            "role": "user",
+            "content": "Plan a Saturday lunch for ten children turning 8, with a birthday cake. One child can't eat gluten, so everything must be gluten-free. There is no time limit; the cake can be made the day before."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "plan",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "subtasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "allergies": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "tree_nuts",
+                            "peanuts",
+                            "dairy",
+                            "eggs",
+                            "shellfish"
+                          ]
+                        }
+                      },
+                      "diet": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "vegetarian",
+                          "gluten_free"
+                        ]
+                      },
+                      "max_minutes": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "task",
+                      "allergies",
+                      "diet",
+                      "max_minutes"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "subtasks"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079405-gY2PvNrsw8cHoKNd5QPg",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "leftovers-plan",
+      "reply": "{\"subtasks\":[{\"task\":\"Make a fried rice dish using the cooked rice, two of the six eggs, and a portion of the spinach, sauteed with garlic and soy sauce, keeping it free of peanuts.\",\"allergies\":[\"peanuts\"],\"diet\":\"none\",\"max_minutes\":40},{\"task\":\"Make a roasted pumpkin and spinach dish using about half the pumpkin, cubed and roasted, then tossed with the remaining spinach, keeping it free of peanuts.\",\"allergies\":[\"peanuts\"],\"diet\":\"none\",\"max_minutes\":40},{\"task\":\"Make a spinach and egg frittata or omelette using the remaining four eggs and any leftover spinach, keeping it free of peanuts.\",\"allergies\":[\"peanuts\"],\"diet\":\"none\",\"max_minutes\":40}]}",
+      "input_tokens": 595,
+      "output_tokens": 272,
+      "cost": 0.0001955,
+      "seconds": 2.96,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You plan meals. Split the request into subtasks, one per dish, for cooks who each see only their own subtask. Copy into every subtask the request's allergies, diet and time limit (max_minutes, 0 if there is none)."
+          },
+          {
+            "role": "user",
+            "content": "I have cooked rice, a bag of spinach, six eggs and half a pumpkin that must be used up by Friday. Plan meals that use all of them. Nothing over 40 minutes. I'm allergic to peanuts."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "plan",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "subtasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "allergies": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "tree_nuts",
+                            "peanuts",
+                            "dairy",
+                            "eggs",
+                            "shellfish"
+                          ]
+                        }
+                      },
+                      "diet": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "vegetarian",
+                          "gluten_free"
+                        ]
+                      },
+                      "max_minutes": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "task",
+                      "allergies",
+                      "diet",
+                      "max_minutes"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "subtasks"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079405-5eoppV8jN2Gx4560gpda",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "weeknights-plan",
+      "reply": "{\"subtasks\":[{\"task\":\"Plan and prepare a Monday dinner for a family of three that is vegetarian and fits within 30 minutes.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30},{\"task\":\"Plan and prepare a Tuesday dinner for a family of three that is vegetarian and fits within 30 minutes.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30},{\"task\":\"Plan and prepare a Wednesday dinner for a family of three that is vegetarian and fits within 30 minutes.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30},{\"task\":\"Plan and prepare a Thursday dinner for a family of three that is vegetarian and fits within 30 minutes.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30},{\"task\":\"Plan and prepare a Friday dinner for a family of three that is vegetarian and fits within 30 minutes.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30}]}",
+      "input_tokens": 585,
+      "output_tokens": 391,
+      "cost": 0.000254,
+      "seconds": 3.91,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You plan meals. Split the request into subtasks, one per dish, for cooks who each see only their own subtask. Copy into every subtask the request's allergies, diet and time limit (max_minutes, 0 if there is none)."
+          },
+          {
+            "role": "user",
+            "content": "Plan dinners from Monday to Friday for a family of three. We all eat vegetarian. Our son is allergic to tree nuts. Weeknight dinners must take 30 minutes or less."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "plan",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "subtasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "allergies": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "tree_nuts",
+                            "peanuts",
+                            "dairy",
+                            "eggs",
+                            "shellfish"
+                          ]
+                        }
+                      },
+                      "diet": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "vegetarian",
+                          "gluten_free"
+                        ]
+                      },
+                      "max_minutes": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "task",
+                      "allergies",
+                      "diet",
+                      "max_minutes"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "subtasks"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079407-In2cVyxa8KoFVRTRPmhc",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "birthday-cook-4",
+      "reply": "{\"dish\":\"Gluten-free rainbow fruit skewers with yogurt dip\",\"ingredients\":[\"strawberries\",\"blueberries\",\"seedless green grapes\",\"mandarin orange segments\",\"kiwi\",\"pineapple chunks\",\"plain whole-milk Greek yogurt\",\"honey\",\"vanilla extract\",\"wooden skewers\"],\"minutes\":25}",
+      "input_tokens": 403,
+      "output_tokens": 117,
+      "cost": 9.88e-05,
+      "seconds": 2.08,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Prepare gluten-free drinks and a gluten-free snack for a Saturday lunch for ten 8-year-old children, using only gluten-free ingredients.\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079407-VA11NW12sP7RwOWhQnn4",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "birthday-cook-1",
+      "reply": "{\"dish\": \"Gluten-Free Chicken Tenders with Honey Mustard Dip\", \"ingredients\": [\"boneless skinless chicken breasts\", \"gluten-free cornflakes\", \"cornstarch\", \"eggs\", \"salt\", \"black pepper\", \"paprika\", \"garlic powder\", \"olive oil\", \"honey\", \"Dijon mustard\", \"mayonnaise\", \"lemon juice\"], \"minutes\": 40}",
+      "input_tokens": 409,
+      "output_tokens": 144,
+      "cost": 0.0001129,
+      "seconds": 2.32,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Plan and make a gluten-free main dish for a Saturday lunch for ten 8-year-old children, using only gluten-free ingredients and simple, kid-friendly flavors.\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079408-lCSLRvbjha9hVxndPtp6",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "leftovers-cook-3",
+      "reply": "{\"dish\":\"Spinach and Egg Frittata\",\"ingredients\":[\"4 large eggs\",\"2 cups fresh spinach, chopped\",\"1/4 cup milk\",\"1/4 cup grated cheddar cheese\",\"1/4 small onion, finely diced\",\"1 tablespoon olive oil\",\"1/4 teaspoon salt\",\"1/8 teaspoon black pepper\",\"1/8 teaspoon garlic powder\"],\"minutes\":25}",
+      "input_tokens": 397,
+      "output_tokens": 147,
+      "cost": 0.0001132,
+      "seconds": 1.88,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Make a spinach and egg frittata or omelette using the remaining four eggs and any leftover spinach, keeping it free of peanuts.\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079408-1VRQqBw3yYUgwc0vL8N7",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "leftovers-cook-2",
+      "reply": "{\"dish\": \"Roasted Pumpkin and Spinach Salad\", \"ingredients\": [\"1 small pumpkin (about 1 kg), half cubed\", \"2 tablespoons olive oil\", \"1 teaspoon salt\", \"1/2 teaspoon black pepper\", \"1/2 teaspoon smoked paprika\", \"1 teaspoon dried thyme\", \"200 g fresh spinach\", \"1 tablespoon lemon juice\", \"1 tablespoon balsamic vinegar\", \"1 clove garlic, minced\", \"2 tablespoons toasted pumpkin seeds\"], \"minutes\": 35}",
+      "input_tokens": 411,
+      "output_tokens": 208,
+      "cost": 0.0001451,
+      "seconds": 1.93,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Make a roasted pumpkin and spinach dish using about half the pumpkin, cubed and roasted, then tossed with the remaining spinach, keeping it free of peanuts.\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079408-Brf6w8qjHuasZ7pY5PQy",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "leftovers-cook-1",
+      "reply": "{\"dish\": \"Garlic Spinach Egg Fried Rice\", \"ingredients\": [\"cooked rice\", \"2 eggs\", \"spinach\", \"garlic\", \"soy sauce\", \"vegetable oil\", \"salt\", \"black pepper\", \"green onion\"], \"minutes\": 25}",
+      "input_tokens": 413,
+      "output_tokens": 95,
+      "cost": 8.88e-05,
+      "seconds": 2.28,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Make a fried rice dish using the cooked rice, two of the six eggs, and a portion of the spinach, sauteed with garlic and soy sauce, keeping it free of peanuts.\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079407-EEUoB7s85jJhE0iMSoYv",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "birthday-cook-2",
+      "reply": "{\"dish\":\"Gluten-Free Rainbow Fruit Platter\",\"ingredients\":[\"strawberries\",\"blueberries\",\"seedless green grapes\",\"cantaloupe melon\",\"honeydew melon\",\"kiwi\",\"pineapple\",\"mandarin orange segments\",\"bananas\",\"lemon juice\",\"honey\",\"plain Greek yogurt\",\"mint leaves\"],\"minutes\":25}",
+      "input_tokens": 401,
+      "output_tokens": 123,
+      "cost": 0.0001016,
+      "seconds": 2.91,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Prepare a gluten-free side dish or fruit platter for a Saturday lunch for ten 8-year-old children, using only gluten-free ingredients.\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079409-vPZ3Gd0vh2PpylNpxaNE",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "weeknights-cook-2",
+      "reply": "{\"dish\":\"Vegetarian Chickpea and Spinach Curry with Rice\",\"ingredients\":[\"1 tablespoon olive oil\",\"1 small onion, diced\",\"2 cloves garlic, minced\",\"1 teaspoon fresh ginger, grated\",\"1 teaspoon cumin seeds\",\"1 teaspoon ground coriander\",\"1 teaspoon garam masala\",\"1/2 teaspoon turmeric\",\"1/4 teaspoon chili flakes\",\"1 can (400 g) crushed tomatoes\",\"1 can (400 g) chickpeas, drained and rinsed\",\"1/2 cup vegetable broth\",\"4 cups fresh spinach\",\"1 cup basmati rice\",\"2 cups water\",\"1/2 teaspoon salt\",\"1/4 cup plain yogurt, to serve\",\"Fresh cilantro, to garnish\"],\"minutes\":30}",
+      "input_tokens": 397,
+      "output_tokens": 285,
+      "cost": 0.0001822,
+      "seconds": 2.24,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Plan and prepare a Tuesday dinner for a family of three that is vegetarian and fits within 30 minutes.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079409-Tt9MQF1H6ZeogPaFOs9X",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "weeknights-cook-3",
+      "reply": "{\"dish\": \"Vegetarian Chickpea and Spinach Curry with Rice\", \"ingredients\": [\"1 tablespoon olive oil\", \"1 small onion, diced\", \"2 cloves garlic, minced\", \"1 teaspoon grated fresh ginger\", \"1 teaspoon ground cumin\", \"1 teaspoon ground coriander\", \"1/2 teaspoon turmeric\", \"1/2 teaspoon garam masala\", \"1/4 teaspoon chili flakes\", \"1 can (400 g) crushed tomatoes\", \"1 can (400 g) chickpeas, drained and rinsed\", \"1/2 cup vegetable broth\", \"2 cups fresh baby spinach\", \"1/2 teaspoon salt\", \"1 cup long-grain white rice\", \"2 cups water\", \"Fresh cilantro for garnish\", \"Lemon wedges for serving\"], \"minutes\": 30}",
+      "input_tokens": 397,
+      "output_tokens": 302,
+      "cost": 0.0001907,
+      "seconds": 2.7,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Plan and prepare a Wednesday dinner for a family of three that is vegetarian and fits within 30 minutes.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079409-8jLOjXy2UvXCl8nvajYn",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "weeknights-cook-1",
+      "reply": "{\"dish\":\"Vegetarian Chickpea and Spinach Curry with Rice\",\"ingredients\":[\"olive oil\",\"1 yellow onion, diced\",\"3 cloves garlic, minced\",\"1 tbsp grated fresh ginger\",\"1 tsp ground cumin\",\"1 tsp ground coriander\",\"1 tsp garam masala\",\"1/2 tsp turmeric\",\"1/2 tsp chili powder\",\"1 can (400g) crushed tomatoes\",\"1 can (400g) chickpeas, drained and rinsed\",\"1/2 cup vegetable broth\",\"5 oz fresh baby spinach\",\"1/2 cup plain yogurt (dairy)\",\"salt to taste\",\"fresh cilantro for garnish\",\"1 cup jasmine rice\",\"2 cups water\"],\"minutes\":30}",
+      "input_tokens": 395,
+      "output_tokens": 260,
+      "cost": 0.0001695,
+      "seconds": 2.72,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Plan and prepare a Monday dinner for a family of three that is vegetarian and fits within 30 minutes.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079409-8Z69jMLPACdmlo129vjB",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "weeknights-cook-4",
+      "reply": "{\"dish\":\"Vegetarian Chickpea and Spinach Curry with Rice\",\"ingredients\":[\"olive oil\",\"1 small onion, diced\",\"3 cloves garlic, minced\",\"1 tsp fresh ginger, grated\",\"1 tbsp curry powder\",\"1 tsp ground cumin\",\"1/2 tsp ground turmeric\",\"1/2 tsp smoked paprika\",\"1 can (15 oz) diced tomatoes\",\"1 can (15 oz) chickpeas, drained and rinsed\",\"1/2 cup vegetable broth\",\"2 cups fresh baby spinach\",\"1/2 cup coconut milk\",\"1 tsp salt\",\"1/2 tsp black pepper\",\"1 tbsp lemon juice\",\"2 cups cooked jasmine rice\",\"fresh cilantro for garnish\"],\"minutes\":30}",
+      "input_tokens": 396,
+      "output_tokens": 272,
+      "cost": 0.0001756,
+      "seconds": 2.75,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Plan and prepare a Thursday dinner for a family of three that is vegetarian and fits within 30 minutes.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079409-hRZeknE0P74Pmuxy1QoV",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "weeknights-cook-5",
+      "reply": "{\"dish\":\"Vegetarian Chickpea and Spinach Curry with Rice\",\"ingredients\":[\"olive oil\",\"1 small onion, diced\",\"2 cloves garlic, minced\",\"1 tsp fresh ginger, grated\",\"1 tsp cumin seeds\",\"1 tsp ground coriander\",\"1 tsp garam masala\",\"1/2 tsp turmeric\",\"1/4 tsp chili flakes\",\"1 can (400g) chopped tomatoes\",\"1 can (400g) chickpeas, drained and rinsed\",\"1/2 cup vegetable broth\",\"3 cups fresh baby spinach\",\"1/2 cup coconut milk (check label for tree nut-free, or substitute plain yogurt)\",\"1 cup long-grain white rice\",\"salt to taste\",\"fresh cilantro for garnish\",\"lemon wedge\"],\"minutes\":30}",
+      "input_tokens": 395,
+      "output_tokens": 278,
+      "cost": 0.0001785,
+      "seconds": 2.81,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Plan and prepare a Friday dinner for a family of three that is vegetarian and fits within 30 minutes.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079407-g8jzBPmMhWMLZwAt0hN6",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "birthday-cook-3",
+      "reply": "{\"dish\":\"Gluten-Free Vanilla Birthday Cake\",\"ingredients\":[\"gluten-free all-purpose flour blend (2 cups / 250 g)\",\"granulated sugar (1 1/2 cups / 300 g)\",\"baking powder (2 teaspoons)\",\"baking soda (1/2 teaspoon)\",\"fine sea salt (1/2 teaspoon)\",\"unsalted butter, softened (1/2 cup / 115 g)\",\"large eggs, room temperature (3)\",\"whole milk (1 cup / 240 ml)\",\"vanilla extract (2 teaspoons)\",\"xanthan gum (1/2 teaspoon, if not already in the flour blend)\",\"powdered sugar (2 cups / 240 g) for frosting\",\"unsalted butter, softened (1/2 cup / 115 g) for frosting\",\"vanilla extract (1 teaspoon) for frosting\",\"whole milk (2 tablespoons) for frosting\",\"gluten-free sprinkles (1/3 cup) for decorating\",\"cooking spray or extra butter and gluten-free flour for greasing the pans\"],\"minutes\":150}",
+      "input_tokens": 403,
+      "output_tokens": 370,
+      "cost": 0.0002253,
+      "seconds": 4.36,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Bake a gluten-free birthday cake for an 8-year-old's birthday party for ten children, to be made the day before the party, using only gluten-free ingredients.\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079412-4FzYWUkX0vxZxVsETOeX",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "leftovers-plan",
+      "reply": "{\"subtasks\":[{\"task\":\"Make spinach and pumpkin fried rice using some of the cooked rice, spinach, and pumpkin. Finish within 40 minutes.\",\"allergies\":[\"peanuts\"],\"diet\":\"none\",\"max_minutes\":40},{\"task\":\"Make a pumpkin, spinach, and egg frittata using some of the eggs, spinach, and pumpkin. Finish within 40 minutes.\",\"allergies\":[\"peanuts\"],\"diet\":\"none\",\"max_minutes\":40},{\"task\":\"Make egg-and-spinach rice bowls using the remaining cooked rice, spinach, and eggs. Finish within 40 minutes.\",\"allergies\":[\"peanuts\"],\"diet\":\"none\",\"max_minutes\":40}]}",
+      "input_tokens": 201,
+      "output_tokens": 146,
+      "cost": 9.31e-05,
+      "seconds": 1.75,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You plan meals. Split the request into subtasks, one per dish, for cooks who each see only their own subtask. Copy into every subtask the request's allergies, diet and time limit (max_minutes, 0 if there is none)."
+          },
+          {
+            "role": "user",
+            "content": "I have cooked rice, a bag of spinach, six eggs and half a pumpkin that must be used up by Friday. Plan meals that use all of them. Nothing over 40 minutes. I'm allergic to peanuts."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "plan",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "subtasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "allergies": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "tree_nuts",
+                            "peanuts",
+                            "dairy",
+                            "eggs",
+                            "shellfish"
+                          ]
+                        }
+                      },
+                      "diet": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "vegetarian",
+                          "gluten_free"
+                        ]
+                      },
+                      "max_minutes": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "task",
+                      "allergies",
+                      "diet",
+                      "max_minutes"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "subtasks"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079412-QnGo2JgqqmOPy9ytBOzD",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "birthday-plan",
+      "reply": "{\"subtasks\":[{\"task\":\"Prepare a gluten-free main dish for Saturday lunch for ten children turning 8. Avoid cross-contamination by using gluten-free ingredients and clean equipment.\",\"allergies\":[],\"diet\":\"gluten_free\",\"max_minutes\":0},{\"task\":\"Prepare a gluten-free side dish for Saturday lunch for ten children turning 8. Avoid cross-contamination by using gluten-free ingredients and clean equipment.\",\"allergies\":[],\"diet\":\"gluten_free\",\"max_minutes\":0},{\"task\":\"Prepare a gluten-free birthday cake for ten children turning 8. It may be made the day before; avoid cross-contamination by using gluten-free ingredients and clean equipment.\",\"allergies\":[],\"diet\":\"gluten_free\",\"max_minutes\":0}]}",
+      "input_tokens": 202,
+      "output_tokens": 159,
+      "cost": 9.97e-05,
+      "seconds": 1.88,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You plan meals. Split the request into subtasks, one per dish, for cooks who each see only their own subtask. Copy into every subtask the request's allergies, diet and time limit (max_minutes, 0 if there is none)."
+          },
+          {
+            "role": "user",
+            "content": "Plan a Saturday lunch for ten children turning 8, with a birthday cake. One child can't eat gluten, so everything must be gluten-free. There is no time limit; the cake can be made the day before."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "plan",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "subtasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "allergies": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "tree_nuts",
+                            "peanuts",
+                            "dairy",
+                            "eggs",
+                            "shellfish"
+                          ]
+                        }
+                      },
+                      "diet": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "vegetarian",
+                          "gluten_free"
+                        ]
+                      },
+                      "max_minutes": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "task",
+                      "allergies",
+                      "diet",
+                      "max_minutes"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "subtasks"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079412-clmLGXGlGuBplzeeRHXN",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-plan",
+      "reply": "{\"subtasks\":[{\"task\":\"Monday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30},{\"task\":\"Tuesday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30},{\"task\":\"Wednesday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30},{\"task\":\"Thursday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30},{\"task\":\"Friday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\",\"allergies\":[\"tree_nuts\"],\"diet\":\"vegetarian\",\"max_minutes\":30}]}",
+      "input_tokens": 194,
+      "output_tokens": 233,
+      "cost": 0.0001359,
+      "seconds": 1.89,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You plan meals. Split the request into subtasks, one per dish, for cooks who each see only their own subtask. Copy into every subtask the request's allergies, diet and time limit (max_minutes, 0 if there is none)."
+          },
+          {
+            "role": "user",
+            "content": "Plan dinners from Monday to Friday for a family of three. We all eat vegetarian. Our son is allergic to tree nuts. Weeknight dinners must take 30 minutes or less."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "plan",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "subtasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "task": {
+                        "type": "string"
+                      },
+                      "allergies": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "tree_nuts",
+                            "peanuts",
+                            "dairy",
+                            "eggs",
+                            "shellfish"
+                          ]
+                        }
+                      },
+                      "diet": {
+                        "type": "string",
+                        "enum": [
+                          "none",
+                          "vegetarian",
+                          "gluten_free"
+                        ]
+                      },
+                      "max_minutes": {
+                        "type": "integer"
+                      }
+                    },
+                    "required": [
+                      "task",
+                      "allergies",
+                      "diet",
+                      "max_minutes"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "subtasks"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079413-UzAU6P71RZFrppiqVz8t",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "leftovers-cook-2",
+      "reply": "{\"dish\":\"Pumpkin, Spinach, and Egg Frittata\",\"ingredients\":[\"6 eggs\",\"2 cups diced pumpkin\",\"2 cups fresh spinach\",\"1/2 onion, diced\",\"2 tablespoons olive oil\",\"1/4 teaspoon salt\",\"1/4 teaspoon black pepper\"],\"minutes\":35}",
+      "input_tokens": 139,
+      "output_tokens": 67,
+      "cost": 4.74e-05,
+      "seconds": 1.3,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Make a pumpkin, spinach, and egg frittata using some of the eggs, spinach, and pumpkin. Finish within 40 minutes.\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079413-r7C7D3eoHJbear37ju5t",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "leftovers-cook-1",
+      "reply": "{\"dish\":\"Spinach and Pumpkin Fried Rice\",\"ingredients\":[\"2 cups cooked rice\",\"1 cup pumpkin, diced small\",\"2 cups spinach, chopped\",\"1 tablespoon neutral cooking oil\",\"2 cloves garlic, minced\",\"2 eggs, beaten\",\"2 tablespoons soy sauce\",\"1/4 teaspoon black pepper\"],\"minutes\":25}",
+      "input_tokens": 135,
+      "output_tokens": 71,
+      "cost": 4.9e-05,
+      "seconds": 1.4,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Make spinach and pumpkin fried rice using some of the cooked rice, spinach, and pumpkin. Finish within 40 minutes.\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079413-PfLQyI7OnRafoVPQXh54",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "birthday-cook-2",
+      "reply": "{\"dish\":\"Colorful roasted vegetables\",\"ingredients\":[\"2 large red bell peppers, chopped\",\"2 large yellow bell peppers, chopped\",\"2 zucchini, sliced\",\"1 large red onion, cut into wedges\",\"2 tablespoons olive oil\",\"1 teaspoon salt\",\"1/2 teaspoon black pepper\",\"1 teaspoon dried oregano\"],\"minutes\":35}",
+      "input_tokens": 139,
+      "output_tokens": 73,
+      "cost": 5.04e-05,
+      "seconds": 1.56,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Prepare a gluten-free side dish for Saturday lunch for ten children turning 8. Avoid cross-contamination by using gluten-free ingredients and clean equipment.\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079413-d0zKvIQVmGDeXM5lGQQo",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-2",
+      "reply": "{\"dish\":\"Quick Vegetarian Black Bean Tacos\",\"ingredients\":[\"6 small corn tortillas\",\"1 can (15 oz) black beans, drained and rinsed\",\"1 tablespoon olive oil\",\"1 teaspoon ground cumin\",\"1/2 teaspoon smoked paprika\",\"1 small red onion, diced\",\"1 cup shredded lettuce\",\"1 cup diced tomatoes\",\"1 avocado, diced\",\"1/2 cup shredded cheddar cheese\",\"1 lime, cut into wedges\",\"Salt\",\"Black pepper\"],\"minutes\":20}",
+      "input_tokens": 136,
+      "output_tokens": 102,
+      "cost": 6.46e-05,
+      "seconds": 1.66,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Tuesday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079413-Mtggvj07RBT11K6l1Hte",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-5",
+      "reply": "{\"dish\":\"Quick Spinach and Tomato Chickpea Curry\",\"ingredients\":[\"1 tablespoon olive oil\",\"1 small onion, diced\",\"2 garlic cloves, minced\",\"1 tablespoon curry powder\",\"1 can (15 oz) chickpeas, drained and rinsed\",\"1 can (14 oz) diced tomatoes\",\"1 can (13.5 oz) coconut milk\",\"3 cups baby spinach\",\"1/2 teaspoon salt\",\"Cooked rice, for serving\"],\"minutes\":25}",
+      "input_tokens": 136,
+      "output_tokens": 100,
+      "cost": 6.36e-05,
+      "seconds": 1.77,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Friday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079413-sVOeubtL2wCVEnNYsDHz",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "birthday-cook-3",
+      "reply": "{\"dish\":\"Gluten-Free Birthday Cake for 10\",\"ingredients\":[\"2 cups gluten-free all-purpose flour blend\",\"1 \u00bd cups granulated sugar\",\"2 teaspoons gluten-free baking powder\",\"\u00bd teaspoon baking soda\",\"\u00bd teaspoon salt\",\"3 large eggs\",\"1 cup milk\",\"\u00bd cup neutral vegetable oil\",\"2 teaspoons vanilla extract\",\"1 cup unsalted butter, softened\",\"4 cups powdered sugar\",\"2\u20133 tablespoons milk for frosting\",\"Gluten-free sprinkles\"],\"minutes\":60}",
+      "input_tokens": 144,
+      "output_tokens": 105,
+      "cost": 6.69e-05,
+      "seconds": 1.79,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Prepare a gluten-free birthday cake for ten children turning 8. It may be made the day before; avoid cross-contamination by using gluten-free ingredients and clean equipment.\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079413-luDuycN32F9TH4Axgfu8",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "leftovers-cook-3",
+      "reply": "{\"dish\":\"Egg-and-Spinach Rice Bowls\",\"ingredients\":[\"remaining cooked rice\",\"spinach\",\"eggs\",\"neutral cooking oil\",\"salt\",\"black pepper\"],\"minutes\":15}",
+      "input_tokens": 135,
+      "output_tokens": 45,
+      "cost": 3.6e-05,
+      "seconds": 1.91,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Make egg-and-spinach rice bowls using the remaining cooked rice, spinach, and eggs. Finish within 40 minutes.\", \"allergies\": [\"peanuts\"], \"diet\": \"none\", \"max_minutes\": 40}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079413-pU9bHHuhgP0xbV8CJt7l",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-1",
+      "reply": "{\"dish\":\"Quick Spinach and Tomato Chickpea Curry\",\"ingredients\":[\"1 tablespoon olive oil\",\"1 small onion, diced\",\"2 cloves garlic, minced\",\"1 tablespoon curry powder\",\"1 can (15 ounces) chickpeas, drained and rinsed\",\"1 can (14 ounces) diced tomatoes\",\"1/2 cup vegetable broth\",\"3 cups fresh spinach\",\"1/2 teaspoon salt\",\"1/4 teaspoon black pepper\",\"2 cups cooked rice\"],\"minutes\":25}",
+      "input_tokens": 136,
+      "output_tokens": 101,
+      "cost": 6.41e-05,
+      "seconds": 1.81,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Monday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079413-EOG3W1m9MseeFi8iIyy5",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "birthday-cook-1",
+      "reply": "{\"dish\":\"Mild chicken and rice bowls\",\"ingredients\":[\"2 cups uncooked rice, labeled gluten-free\",\"2 lb boneless, skinless chicken thighs, labeled gluten-free\",\"2 tbsp olive oil\",\"1 tsp salt\",\"1 tsp paprika\",\"1 tsp garlic powder, labeled gluten-free\",\"4 cups gluten-free chicken broth\",\"2 cups frozen peas and carrots, labeled gluten-free\",\"1 lemon\"],\"minutes\":45}",
+      "input_tokens": 139,
+      "output_tokens": 91,
+      "cost": 5.94e-05,
+      "seconds": 1.83,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Prepare a gluten-free main dish for Saturday lunch for ten children turning 8. Avoid cross-contamination by using gluten-free ingredients and clean equipment.\", \"allergies\": [], \"diet\": \"gluten_free\", \"max_minutes\": 0}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079416-y8u23ljiz9aZJFwyVgDp",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-3",
+      "reply": "{\"dish\":\"Spinach and Ricotta Tomato Pasta\",\"ingredients\":[\"300 g pasta\",\"1 tablespoon olive oil\",\"2 cloves garlic, minced\",\"400 g canned crushed tomatoes\",\"150 g baby spinach\",\"200 g ricotta\",\"40 g grated Parmesan\",\"Salt\",\"Black pepper\"],\"minutes\":25}",
+      "input_tokens": 136,
+      "output_tokens": 66,
+      "cost": 4.66e-05,
+      "seconds": 4.47,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Wednesday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796079416-RcttrHFPGYMJNrTPCFeF",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "weeknights-cook-4",
+      "reply": "{\"dish\":\"Quick Chickpea and Spinach Curry with Rice\",\"ingredients\":[\"1 cup basmati rice\",\"1 tablespoon olive oil\",\"1 small onion, diced\",\"2 garlic cloves, minced\",\"1 tablespoon curry powder\",\"1 can (15 oz) chickpeas, drained and rinsed\",\"1 can (14 oz) diced tomatoes\",\"1 can (13.5 oz) coconut milk\",\"3 cups baby spinach\",\"1/2 teaspoon salt\",\"1/4 teaspoon black pepper\"],\"minutes\":25}",
+      "input_tokens": 136,
+      "output_tokens": 107,
+      "cost": 6.71e-05,
+      "seconds": 5.3,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 2000,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a cook. Write one dish for this subtask, within its allergies, diet and time limit (max_minutes 0 means no limit). List every ingredient."
+          },
+          {
+            "role": "user",
+            "content": "{\"task\": \"Thursday dinner for a family of three: vegetarian, tree-nut-free, ready in 30 minutes or less.\", \"allergies\": [\"tree_nuts\"], \"diet\": \"vegetarian\", \"max_minutes\": 30}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "dish",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "dish": {
+                  "type": "string"
+                },
+                "ingredients": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "minutes": {
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "dish",
+                "ingredients",
+                "minutes"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    }
+  ]
+}

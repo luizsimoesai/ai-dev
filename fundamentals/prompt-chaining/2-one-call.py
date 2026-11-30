@@ -1,5 +1,5 @@
 """
-1. One call: the report in, the summary out
+2. One call: the report in, the summary out
 ===========================================
 
 The whole report goes into one call that writes the summary for the board.
@@ -7,7 +7,7 @@ Nothing can be checked in between: the code only sees the final text. The
 checks in chain.py (written before the first run) are applied to it.
 From chain.py it takes the report, the checks, client() and Results.
 
-    uv run --with-requirements requirements.txt 1-one-call.py   # needs OPENROUTER_API_KEY in .env
+    uv run --with-requirements requirements.txt 2-one-call.py   # needs OPENROUTER_API_KEY
 
 Saves results/one-call.json after every call; running it again replays the saved calls.
 """

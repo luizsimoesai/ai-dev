@@ -1,18 +1,19 @@
 """
-2. The chain: extract, check in code, then write
+3. The chain: extract, check in code, then write
 ================================================
 
-Same instructions as 1-one-call.py; only the structure changes. The whole
-chain is in this file:
+Same instructions as 2-one-call.py; only the structure changes. The whole
+chain is in this file, as in 1-chain.py, the lesson, run on both models and
+with the checks:
 - call 1 extracts the main points as JSON (strict schema), each with a quote
   copied word for word from the report;
 - the gate (code, no LLM) keeps the points whose quote is in the report and
   drops the others. With fewer than MIN_POINTS left, the chain stops here;
 - call 2 writes the summary from the kept points only; it doesn't see the report.
-From chain.py it takes the report, the checks (the same as 1-one-call.py),
+From chain.py it takes the report, the checks (the same as 2-one-call.py),
 client() and Results.
 
-    uv run --with-requirements requirements.txt 2-chain.py   # needs OPENROUTER_API_KEY in .env
+    uv run --with-requirements requirements.txt 3-chain.py   # needs OPENROUTER_API_KEY
 
 Saves results/chain.json after every call; running it again replays the saved calls.
 """

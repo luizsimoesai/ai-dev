@@ -4,8 +4,9 @@ The report is fictional (report.md): a quarterly report of a library network.
 It has a trap on purpose: section 2 gives a preliminary figure (digital loans
 grew 18%), and Appendix A corrects it (14%).
 
-The lesson is in the scripts: 1-one-call.py and 2-chain.py each hold their
-instructions, their calls and, in the chain, the gate. Here are the data
+1-chain.py, the lesson, imports only REPORT. The experiments, 2-one-call.py
+and 3-chain.py, each hold their instructions, their calls and, in the chain,
+the gate. Here are the data
 (REPORT), the checks the summaries are graded with, and the infrastructure:
 client() reads the key, and Results saves each call with its request and
 replays it only if the request is the same (otherwise the script stops).

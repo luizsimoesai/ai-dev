@@ -1,14 +1,14 @@
 """
-3. The gate and the checks, on hand-written input (no LLM call)
+4. The gate and the checks, on hand-written input (no LLM call)
 ===============================================================
 
 Four hand-written points go through the gate: a quote copied word for word,
 a quote with a curly apostrophe, an en dash and a double space, a paraphrase
 and a made-up quote. Then the two checks run on three hand-written summaries.
 This shows what each piece lets through, whatever a real run happens to do.
-The gate is loaded from 2-chain.py itself; the checks come from chain.py.
+The gate is loaded from 3-chain.py itself; the checks come from chain.py.
 
-    uv run --with-requirements requirements.txt 3-gate.py   # no API key needed
+    uv run --with-requirements requirements.txt 4-gate.py   # no API key needed
 """
 
 import importlib.util
@@ -26,7 +26,7 @@ def load(script: str) -> ModuleType:
     return module
 
 
-gate = load("2-chain").gate  # the gate as it runs in the chain
+gate = load("3-chain").gate  # the gate as it runs in the chain
 
 POINTS = [
     {"point": "Visits grew", "quote": "The network recorded 48,200 visits in the third quarter"},

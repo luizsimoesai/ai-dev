@@ -10,7 +10,26 @@
       "input_tokens": 86,
       "output_tokens": 147,
       "cost": 8.21e-05,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful travel assistant. Answer in at most 3 sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Rome on 2026-12-12 for at most 150 dollars. I can fly one day earlier or later if needed."
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
     },
     {
       "id": "gen-1795458932-dvDHiWDMTPXdEMCKGfx1",
@@ -20,7 +39,26 @@
       "input_tokens": 61,
       "output_tokens": 63,
       "cost": 3.76e-05,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful travel assistant. Answer in at most 3 sentences."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Rome on 2026-12-12 for at most 150 dollars. I can fly one day earlier or later if needed."
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
     }
   ]
 }

@@ -10,7 +10,68 @@
       "input_tokens": 512,
       "output_tokens": 41,
       "cost": 7.17e-05,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel agent that finds flights. You work in steps. At each step, reply with one JSON action:\n- search_flights: search one-way flights. Fill origin and destination with IATA airport codes and date as YYYY-MM-DD. Leave text empty.\n- answer: your final answer to the user, in text, at most 3 sentences. Leave origin, destination and date empty.\nAfter each search you get an Observation with the results. Recommend only flights you saw in an observation."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Rome on 2026-12-12 for at most 150 dollars. I can fly one day earlier or later if needed."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "search_flights",
+                    "answer"
+                  ]
+                },
+                "origin": {
+                  "type": "string"
+                },
+                "destination": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "origin",
+                "destination",
+                "date",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795458984-pdWMiI7lj8qseiEkIupq",
@@ -20,7 +81,76 @@
       "input_tokens": 701,
       "output_tokens": 41,
       "cost": 9.06e-05,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel agent that finds flights. You work in steps. At each step, reply with one JSON action:\n- search_flights: search one-way flights. Fill origin and destination with IATA airport codes and date as YYYY-MM-DD. Leave text empty.\n- answer: your final answer to the user, in text, at most 3 sentences. Leave origin, destination and date empty.\nAfter each search you get an Observation with the results. Recommend only flights you saw in an observation."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Rome on 2026-12-12 for at most 150 dollars. I can fly one day earlier or later if needed."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"search_flights\",\"origin\":\"LIS\",\"destination\":\"FCO\",\"date\":\"2026-12-12\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"flight\": \"FX 301\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"09:15\", \"price_usd\": 184}, {\"flight\": \"FX 305\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"14:30\", \"price_usd\": 179}, {\"flight\": \"FX 309\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"20:05\", \"price_usd\": 245}]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "search_flights",
+                    "answer"
+                  ]
+                },
+                "origin": {
+                  "type": "string"
+                },
+                "destination": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "origin",
+                "destination",
+                "date",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795458985-TZznd7QYzojrkPCN0A17",
@@ -30,7 +160,84 @@
       "input_tokens": 844,
       "output_tokens": 41,
       "cost": 0.0001049,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel agent that finds flights. You work in steps. At each step, reply with one JSON action:\n- search_flights: search one-way flights. Fill origin and destination with IATA airport codes and date as YYYY-MM-DD. Leave text empty.\n- answer: your final answer to the user, in text, at most 3 sentences. Leave origin, destination and date empty.\nAfter each search you get an Observation with the results. Recommend only flights you saw in an observation."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Rome on 2026-12-12 for at most 150 dollars. I can fly one day earlier or later if needed."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"search_flights\",\"origin\":\"LIS\",\"destination\":\"FCO\",\"date\":\"2026-12-12\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"flight\": \"FX 301\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"09:15\", \"price_usd\": 184}, {\"flight\": \"FX 305\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"14:30\", \"price_usd\": 179}, {\"flight\": \"FX 309\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"20:05\", \"price_usd\": 245}]"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"search_flights\",\"origin\":\"LIS\",\"destination\":\"FCO\",\"date\":\"2026-12-11\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"flight\": \"FX 211\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"07:05\", \"price_usd\": 162}, {\"flight\": \"FX 219\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"18:40\", \"price_usd\": 171}]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "search_flights",
+                    "answer"
+                  ]
+                },
+                "origin": {
+                  "type": "string"
+                },
+                "destination": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "origin",
+                "destination",
+                "date",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795458987-9Fb3Kel8DJpE3FXChQeH",
@@ -40,7 +247,92 @@
       "input_tokens": 987,
       "output_tokens": 142,
       "cost": 0.0001697,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel agent that finds flights. You work in steps. At each step, reply with one JSON action:\n- search_flights: search one-way flights. Fill origin and destination with IATA airport codes and date as YYYY-MM-DD. Leave text empty.\n- answer: your final answer to the user, in text, at most 3 sentences. Leave origin, destination and date empty.\nAfter each search you get an Observation with the results. Recommend only flights you saw in an observation."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Rome on 2026-12-12 for at most 150 dollars. I can fly one day earlier or later if needed."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"search_flights\",\"origin\":\"LIS\",\"destination\":\"FCO\",\"date\":\"2026-12-12\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"flight\": \"FX 301\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"09:15\", \"price_usd\": 184}, {\"flight\": \"FX 305\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"14:30\", \"price_usd\": 179}, {\"flight\": \"FX 309\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"20:05\", \"price_usd\": 245}]"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"search_flights\",\"origin\":\"LIS\",\"destination\":\"FCO\",\"date\":\"2026-12-11\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"flight\": \"FX 211\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"07:05\", \"price_usd\": 162}, {\"flight\": \"FX 219\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"18:40\", \"price_usd\": 171}]"
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"search_flights\",\"origin\":\"LIS\",\"destination\":\"FCO\",\"date\":\"2026-12-13\",\"text\":\"\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: [{\"flight\": \"FX 401\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"06:50\", \"price_usd\": 128}, {\"flight\": \"FX 407\", \"from\": \"LIS\", \"to\": \"FCO\", \"departs\": \"12:10\", \"price_usd\": 196}]"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "search_flights",
+                    "answer"
+                  ]
+                },
+                "origin": {
+                  "type": "string"
+                },
+                "destination": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "origin",
+                "destination",
+                "date",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795458990-NT25Rf7nDYGcfj137ivO",
@@ -50,7 +342,68 @@
       "input_tokens": 204,
       "output_tokens": 158,
       "cost": 9.94e-05,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel agent that finds flights. You work in steps. At each step, reply with one JSON action:\n- search_flights: search one-way flights. Fill origin and destination with IATA airport codes and date as YYYY-MM-DD. Leave text empty.\n- answer: your final answer to the user, in text, at most 3 sentences. Leave origin, destination and date empty.\nAfter each search you get an Observation with the results. Recommend only flights you saw in an observation."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Rome on 2026-12-12 for at most 150 dollars. I can fly one day earlier or later if needed."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "search_flights",
+                    "answer"
+                  ]
+                },
+                "origin": {
+                  "type": "string"
+                },
+                "destination": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "origin",
+                "destination",
+                "date",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795459024-x7DG1hIQ1FIdI0XNW4xF",
@@ -61,7 +414,76 @@
       "input_tokens": 373,
       "output_tokens": 55,
       "cost": 6.48e-05,
-      "date": "2026-11-23"
+      "date": "2026-11-23",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a travel agent that finds flights. You work in steps. At each step, reply with one JSON action:\n- search_flights: search one-way flights. Fill origin and destination with IATA airport codes and date as YYYY-MM-DD. Leave text empty.\n- answer: your final answer to the user, in text, at most 3 sentences. Leave origin, destination and date empty.\nAfter each search you get an Observation with the results. Recommend only flights you saw in an observation."
+          },
+          {
+            "role": "user",
+            "content": "Find me a one-way flight from Lisbon to Rome on 2026-12-12 for at most 150 dollars. I can fly one day earlier or later if needed."
+          },
+          {
+            "role": "assistant",
+            "content": "{\"action\":\"search_flights\",\"origin\":\"LIS\",\"destination\":\"ROM\",\"date\":\"2026-12-12\",\"text\":\"\"}\tJSONObject\n-vesm\n{\"action\":\"search_flights\",\"origin\":\"LIS\",\"destination\":\"ROM\",\"date\":\"2026-12-11\",\"text\":\"\"}\tJSONObject\n{\"action\":\"search_flights\",\"origin\":\"LIS\",\"destination\":\"ROM\",\"date\":\"2026-12-13\",\"text\":\"\"}\tJSONObject\n\n\n{\"action\":\"answer\",\"origin\":\"\",\"destination\":\"\",\"date\":\"\",\"text\":\"I couldn\u2019t verify any flight results for Lisbon to Rome on December 11\u201313, 2026, so I can\u2019t confirm a fare at or below $150.\"}"
+          },
+          {
+            "role": "user",
+            "content": "Observation: {\"error\": \"the reply must be exactly one JSON action\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "action",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string",
+                  "enum": [
+                    "search_flights",
+                    "answer"
+                  ]
+                },
+                "origin": {
+                  "type": "string"
+                },
+                "destination": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "origin",
+                "destination",
+                "date",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

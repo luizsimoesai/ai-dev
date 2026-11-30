@@ -1,0 +1,1950 @@
+{
+  "date": "2026-11-30",
+  "reasoning": false,
+  "calls": [
+    {
+      "id": "gen-1796066142-ErBfBQIHJIio0W6HgT1K",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "q01",
+      "reply": "{\"route\":\"spending\",\"category\":\"restaurants\",\"month\":\"2026-10\"}",
+      "input_tokens": 528,
+      "output_tokens": 26,
+      "cost": 6.58e-05,
+      "seconds": 1.06,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on restaurants in October 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066143-N6KlEHVyOxlfUnQIm7e0",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "q02",
+      "reply": "{\"route\":\"spending\",\"category\":\"transport\",\"month\":\"2026-09\"}",
+      "input_tokens": 525,
+      "output_tokens": 24,
+      "cost": 6.45e-05,
+      "seconds": 0.99,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "What did I spend on transport in September 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066144-Fc0LnpIbzfnVhebYAtdg",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "q03",
+      "reply": "{\"route\":\"month_summary\",\"category\":\"\",\"month\":\"2026-09\"}",
+      "input_tokens": 521,
+      "output_tokens": 24,
+      "cost": 6.41e-05,
+      "seconds": 1.38,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "Summarize my September 2026."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066146-0tOMTDTerSNFIeY4ddWo",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "q04",
+      "reply": "{\"route\":\"out_of_scope\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 527,
+      "output_tokens": 21,
+      "cost": 6.32e-05,
+      "seconds": 1.26,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "Can you move 200 dollars to my savings account?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066147-Xamwa1M9OQG3VWvQt755",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "q05",
+      "reply": "{\"route\":\"out_of_scope\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 521,
+      "output_tokens": 21,
+      "cost": 6.26e-05,
+      "seconds": 0.97,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "Pay my electricity bill."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066148-gunqmTbrxbVHAZdKgr9P",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Google",
+      "step": "q06",
+      "reply": "{\"route\":\"out_of_scope\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 528,
+      "output_tokens": 21,
+      "cost": 6.33e-05,
+      "seconds": 1.54,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "What's the weather in Lisbon tomorrow?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066149-Ohp4tArrhNfcduaYDNkR",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "q07",
+      "reply": "{\"route\":\"unclear\",\"category\":\"groceries\",\"month\":\"\"}",
+      "input_tokens": 522,
+      "output_tokens": 21,
+      "cost": 6.27e-05,
+      "seconds": 1.31,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on groceries?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066151-N3be4UfoD1R9vZbE5vWg",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "q08",
+      "reply": "{\"route\":\"unclear\",\"category\":\"\",\"month\":\"2026-08\"}",
+      "input_tokens": 527,
+      "output_tokens": 23,
+      "cost": 6.42e-05,
+      "seconds": 0.93,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on coffee in August 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066152-GGX6tpwY4SbVESUbkW7S",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "q09",
+      "reply": "{\"route\":\"month_summary\",\"category\":\"\",\"month\":\"2026-08\"}",
+      "input_tokens": 525,
+      "output_tokens": 24,
+      "cost": 6.45e-05,
+      "seconds": 1.47,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend in total in August 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066153-QdnrvmZGkdA1Nnio24Ky",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "q10",
+      "reply": "{\"route\":\"unclear\",\"category\":\"restaurants\",\"month\":\"\"}",
+      "input_tokens": 528,
+      "output_tokens": 22,
+      "cost": 6.38e-05,
+      "seconds": 1.31,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on restaurants in December 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066154-6e35Q2hJVQo8LQn6554L",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Azure",
+      "step": "q11",
+      "reply": "{\"route\":\"unclear\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 521,
+      "output_tokens": 18,
+      "cost": 6.11e-05,
+      "seconds": 0.92,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "Which month did I spend the most?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066155-Qzr2MhkCh2Vte0HRe04u",
+      "model": "anthropic/claude-haiku-5.5",
+      "provider": "Anthropic",
+      "step": "q12",
+      "reply": "{\"route\":\"unclear\",\"category\":\"\",\"month\":\"2026-09\"}",
+      "input_tokens": 532,
+      "output_tokens": 23,
+      "cost": 6.47e-05,
+      "seconds": 1.13,
+      "date": "2026-11-30",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on groceries and restaurants in September 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066156-iXExNwmpTeY1LzYiCFNS",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q01",
+      "reply": "{\"route\":\"spending\",\"category\":\"restaurants\",\"month\":\"2026-10\"}",
+      "input_tokens": 208,
+      "output_tokens": 24,
+      "cost": 3.28e-05,
+      "seconds": 0.9,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on restaurants in October 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066157-iF7W4zFu9ylVOGPjfXxe",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q02",
+      "reply": "{\"route\":\"spending\",\"category\":\"transport\",\"month\":\"2026-09\"}",
+      "input_tokens": 207,
+      "output_tokens": 24,
+      "cost": 3.27e-05,
+      "seconds": 0.89,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "What did I spend on transport in September 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066158-tI6LkLS20h1QdwdXgtyA",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q03",
+      "reply": "{\"route\":\"month_summary\",\"category\":\"\",\"month\":\"2026-09\"}",
+      "input_tokens": 204,
+      "output_tokens": 22,
+      "cost": 3.14e-05,
+      "seconds": 0.82,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "Summarize my September 2026."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066159-o7UAnOVqX6etUUFQMAUH",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q04",
+      "reply": "{\"route\":\"out_of_scope\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 206,
+      "output_tokens": 20,
+      "cost": 3.06e-05,
+      "seconds": 0.85,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "Can you move 200 dollars to my savings account?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066160-yeUnMJSRZs3eyvfzFjhE",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q05",
+      "reply": "{\"route\":\"out_of_scope\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 200,
+      "output_tokens": 20,
+      "cost": 3e-05,
+      "seconds": 0.85,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "Pay my electricity bill."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066161-QTw59a2GjddVILpZYNtr",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q06",
+      "reply": "{\"route\":\"out_of_scope\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 202,
+      "output_tokens": 20,
+      "cost": 3.02e-05,
+      "seconds": 0.81,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "What's the weather in Lisbon tomorrow?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066162-DLyo7OfIZDSE2hqTeGXv",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q07",
+      "reply": "{\"route\":\"unclear\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 203,
+      "output_tokens": 19,
+      "cost": 2.98e-05,
+      "seconds": 0.72,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on groceries?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066162-PlEs2yVDaqQUJJBl9OzY",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q08",
+      "reply": "{\"route\":\"unclear\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 208,
+      "output_tokens": 19,
+      "cost": 3.03e-05,
+      "seconds": 1.79,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on coffee in August 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066164-lWDrS5IcoepYKCcs4hNM",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q09",
+      "reply": "{\"route\":\"month_summary\",\"category\":\"\",\"month\":\"2026-08\"}",
+      "input_tokens": 208,
+      "output_tokens": 22,
+      "cost": 3.18e-05,
+      "seconds": 0.93,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend in total in August 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066165-4Js2oLc9k6SowDzABXwd",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q10",
+      "reply": "{\"route\":\"unclear\",\"category\":\"restaurants\",\"month\":\"2026-12\"}",
+      "input_tokens": 208,
+      "output_tokens": 24,
+      "cost": 3.28e-05,
+      "seconds": 0.73,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on restaurants in December 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066166-IWTVMbNL7KusdlXGMaPY",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q11",
+      "reply": "{\"route\":\"month_summary\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 203,
+      "output_tokens": 19,
+      "cost": 2.98e-05,
+      "seconds": 0.77,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "Which month did I spend the most?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1796066167-fcLtacawUW2HGSBscGWA",
+      "model": "openai/gpt-6-luna",
+      "provider": "OpenAI",
+      "step": "q12",
+      "reply": "{\"route\":\"unclear\",\"category\":\"\",\"month\":\"\"}",
+      "input_tokens": 210,
+      "output_tokens": 19,
+      "cost": 3.05e-05,
+      "seconds": 0.92,
+      "date": "2026-11-30",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 200,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Classify the user's question about their bank statement, which covers 2026-08 to 2026-10. Routes: spending = the total spent in one category in one month; month_summary = a summary of one month; out_of_scope = an action (paying, moving money) or anything not about the statement; unclear = about the statement, but fits no other route or misses the category or the month. Fill category and month (YYYY-MM) only when the route needs them; otherwise use empty strings."
+          },
+          {
+            "role": "user",
+            "content": "How much did I spend on groceries and restaurants in September 2026?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "route",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "route": {
+                  "type": "string",
+                  "enum": [
+                    "spending",
+                    "month_summary",
+                    "out_of_scope",
+                    "unclear"
+                  ]
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "entertainment",
+                    "groceries",
+                    "health",
+                    "income",
+                    "rent",
+                    "restaurants",
+                    "shopping",
+                    "subscriptions",
+                    "transfers",
+                    "transport",
+                    "utilities",
+                    ""
+                  ]
+                },
+                "month": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "route",
+                "category",
+                "month"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    }
+  ]
+}

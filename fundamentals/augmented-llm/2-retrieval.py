@@ -1,5 +1,5 @@
 """
-1. Retrieval: the code finds the relevant files and puts them in the request
+2. Retrieval: the code finds the relevant files and puts them in the request
 ============================================================================
 
 One question about the fictional shortlinks project, asked twice per model:
@@ -10,9 +10,10 @@ One question about the fictional shortlinks project, asked twice per model:
 The answer comes back with a strict JSON Schema, and the code checks it
 against the project: maximum length 24, checked by is_valid_slug.
 
-    uv run --with-requirements requirements.txt 1-retrieval.py   # needs OPENROUTER_API_KEY in .env
+    uv run --with-requirements requirements.txt 2-retrieval.py   # needs OPENROUTER_API_KEY
 
-Saves results/retrieval.json after every call; running it again replays the saved calls.
+Saves results/retrieval.json after every call; running it again
+replays a saved call only if the request is the same, and stops otherwise.
 """
 
 import json
@@ -21,12 +22,17 @@ import re
 from assistant import MODELS, REASONING, Results, project_files
 
 QUESTION = "What is the maximum length of a custom slug, and which function checks it?"
-SYSTEM = ("You are a coding assistant for the shortlinks project. Answer from the files you are given. "
-          "If they don't say, set the fields you don't know to null.")
+SYSTEM = (
+    "You are a coding assistant for the shortlinks project. Answer from the files you are given. "
+    "If they don't say, set the fields you don't know to null."
+)
 SCHEMA = {
     "type": "object",
-    "properties": {"max_length": {"type": ["integer", "null"]}, "function": {"type": ["string", "null"]},
-                   "answer": {"type": "string"}},
+    "properties": {
+        "max_length": {"type": ["integer", "null"]},
+        "function": {"type": ["string", "null"]},
+        "answer": {"type": "string"},
+    },
     "required": ["max_length", "function", "answer"],
     "additionalProperties": False,
 }
@@ -55,14 +61,21 @@ def ask(model: str, with_retrieval: bool) -> tuple[dict, int]:
     return json.loads(call["reply"]), call["input_tokens"]
 
 
-print(f"Reasoning {'on' if REASONING else 'off'} ({results.data['date']})")
-print(f"Retrieved for the question: {', '.join(retrieve(QUESTION))}")
-for model in MODELS:
-    print(f"\n{model}")
-    for with_retrieval in (False, True):
-        reply, tokens = ask(model, with_retrieval)
-        right = reply["max_length"] == 24 and (reply["function"] or "").endswith("is_valid_slug")
-        label = "with retrieval   " if with_retrieval else "without retrieval"
-        print(f"  {label}  max_length={reply['max_length']}  function={reply['function']}  "
-              f"right: {'yes' if right else 'no'}  input: {tokens} tokens")
-    print(f"  total: {results.summary(model, '')}")
+def main() -> None:
+    print(f"Reasoning {'on' if REASONING else 'off'} ({results.data['date']})")
+    print(f"Retrieved for the question: {', '.join(retrieve(QUESTION))}")
+    for model in MODELS:
+        print(f"\n{model}")
+        for with_retrieval in (False, True):
+            reply, tokens = ask(model, with_retrieval)
+            right = reply["max_length"] == 24 and (reply["function"] or "").endswith("is_valid_slug")
+            label = "with retrieval   " if with_retrieval else "without retrieval"
+            print(
+                f"  {label}  max_length={reply['max_length']}  function={reply['function']}  "
+                f"right: {'yes' if right else 'no'}  input: {tokens} tokens"
+            )
+        print(f"  total: {results.summary(model, '')}")
+
+
+if __name__ == "__main__":
+    main()

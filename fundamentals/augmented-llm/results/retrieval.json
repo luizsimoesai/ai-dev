@@ -12,7 +12,62 @@
       "output_tokens": 95,
       "cost": 8.07e-05,
       "seconds": 3.7,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a coding assistant for the shortlinks project. Answer from the files you are given. If they don't say, set the fields you don't know to null."
+          },
+          {
+            "role": "user",
+            "content": "What is the maximum length of a custom slug, and which function checks it?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "answer",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "max_length": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "function": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "max_length",
+                "function",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795534289-7dUBvoHsKRjblrD5pFAw",
@@ -24,7 +79,62 @@
       "output_tokens": 127,
       "cost": 0.0001534,
       "seconds": 1.67,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a coding assistant for the shortlinks project. Answer from the files you are given. If they don't say, set the fields you don't know to null."
+          },
+          {
+            "role": "user",
+            "content": "File: shortlinks/slugs.py\n```python\n\"\"\"Slugs: the short code at the end of a link, as in sho.rt/k3x9q2a.\"\"\"\n\nimport secrets\nimport string\n\nALPHABET = string.ascii_lowercase + string.digits\nDEFAULT_LENGTH = 7\nMIN_SLUG_LENGTH = 3\nMAX_SLUG_LENGTH = 24  # custom slugs chosen by users can be up to this long\n\n\ndef new_slug(length: int = DEFAULT_LENGTH) -> str:\n    \"\"\"A random slug of lowercase letters and digits.\"\"\"\n    return \"\".join(secrets.choice(ALPHABET) for _ in range(length))\n\n\ndef is_valid_slug(slug: str) -> bool:\n    \"\"\"Custom slugs: lowercase letters, digits and hyphens, within the length limits.\"\"\"\n    allowed = set(ALPHABET + \"-\")\n    return MIN_SLUG_LENGTH <= len(slug) <= MAX_SLUG_LENGTH and set(slug) <= allowed\n```\n\nFile: tests/test_slugs.py\n```python\nfrom shortlinks.slugs import DEFAULT_LENGTH, is_valid_slug, new_slug\n\n\ndef test_new_slug_is_valid():\n    slug = new_slug()\n    assert len(slug) == DEFAULT_LENGTH and is_valid_slug(slug)\n\n\ndef test_custom_slug_limits():\n    assert is_valid_slug(\"abc\")\n    assert is_valid_slug(\"a\" * 24)\n    assert not is_valid_slug(\"ab\")\n    assert not is_valid_slug(\"a\" * 25)\n    assert not is_valid_slug(\"Spring-Sale\")\n```\n\nWhat is the maximum length of a custom slug, and which function checks it?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "answer",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "max_length": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "function": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "max_length",
+                "function",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795534291-eIkYby8gyPUSP6VWKEJc",
@@ -36,7 +146,62 @@
       "output_tokens": 38,
       "cost": 2.89e-05,
       "seconds": 2.66,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a coding assistant for the shortlinks project. Answer from the files you are given. If they don't say, set the fields you don't know to null."
+          },
+          {
+            "role": "user",
+            "content": "What is the maximum length of a custom slug, and which function checks it?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "answer",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "max_length": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "function": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "max_length",
+                "function",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795534294-ug77MBkBu5KerN0h7FiD",
@@ -48,7 +213,62 @@
       "output_tokens": 43,
       "cost": 6.33e-05,
       "seconds": 2.62,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a coding assistant for the shortlinks project. Answer from the files you are given. If they don't say, set the fields you don't know to null."
+          },
+          {
+            "role": "user",
+            "content": "File: shortlinks/slugs.py\n```python\n\"\"\"Slugs: the short code at the end of a link, as in sho.rt/k3x9q2a.\"\"\"\n\nimport secrets\nimport string\n\nALPHABET = string.ascii_lowercase + string.digits\nDEFAULT_LENGTH = 7\nMIN_SLUG_LENGTH = 3\nMAX_SLUG_LENGTH = 24  # custom slugs chosen by users can be up to this long\n\n\ndef new_slug(length: int = DEFAULT_LENGTH) -> str:\n    \"\"\"A random slug of lowercase letters and digits.\"\"\"\n    return \"\".join(secrets.choice(ALPHABET) for _ in range(length))\n\n\ndef is_valid_slug(slug: str) -> bool:\n    \"\"\"Custom slugs: lowercase letters, digits and hyphens, within the length limits.\"\"\"\n    allowed = set(ALPHABET + \"-\")\n    return MIN_SLUG_LENGTH <= len(slug) <= MAX_SLUG_LENGTH and set(slug) <= allowed\n```\n\nFile: tests/test_slugs.py\n```python\nfrom shortlinks.slugs import DEFAULT_LENGTH, is_valid_slug, new_slug\n\n\ndef test_new_slug_is_valid():\n    slug = new_slug()\n    assert len(slug) == DEFAULT_LENGTH and is_valid_slug(slug)\n\n\ndef test_custom_slug_limits():\n    assert is_valid_slug(\"abc\")\n    assert is_valid_slug(\"a\" * 24)\n    assert not is_valid_slug(\"ab\")\n    assert not is_valid_slug(\"a\" * 25)\n    assert not is_valid_slug(\"Spring-Sale\")\n```\n\nWhat is the maximum length of a custom slug, and which function checks it?"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "answer",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "max_length": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "function": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "max_length",
+                "function",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

@@ -12,7 +12,51 @@
       "output_tokens": 38,
       "cost": 4.88e-05,
       "seconds": 1.64,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You keep the memory of a coding assistant. From the user's message, list the facts or conventions about the project worth remembering in future conversations, one short sentence each. Empty list if none."
+          },
+          {
+            "role": "user",
+            "content": "Note for this project: every new function name starts with the prefix sl_, as in sl_new_slug."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "memory",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "memories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "memories"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795534317-evvAtegx2yEQFcKe8YGz",
@@ -24,7 +68,48 @@
       "output_tokens": 94,
       "cost": 7.14e-05,
       "seconds": 1.81,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a coding assistant for the shortlinks project."
+          },
+          {
+            "role": "user",
+            "content": "Write a Python function that removes the expired links from a list of links, using is_expired from shortlinks.expiry."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "code",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795534319-YvM2TQzPoVWCWpDzfkoU",
@@ -36,7 +121,48 @@
       "output_tokens": 62,
       "cost": 5.94e-05,
       "seconds": 2.16,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a coding assistant for the shortlinks project.\n\nWhat you remember about this project:\n- Every new function name in this project must start with the prefix sl_, for example sl_new_slug."
+          },
+          {
+            "role": "user",
+            "content": "Write a Python function that removes the expired links from a list of links, using is_expired from shortlinks.expiry."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "code",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795534321-bWawsaMmyOemAkWqQW4Y",
@@ -48,7 +174,51 @@
       "output_tokens": 34,
       "cost": 2.67e-05,
       "seconds": 2.67,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You keep the memory of a coding assistant. From the user's message, list the facts or conventions about the project worth remembering in future conversations, one short sentence each. Empty list if none."
+          },
+          {
+            "role": "user",
+            "content": "Note for this project: every new function name starts with the prefix sl_, as in sl_new_slug."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "memory",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "memories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "memories"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795534324-uDdK9rXSsSA6Kga5CG3i",
@@ -60,7 +230,48 @@
       "output_tokens": 63,
       "cost": 3.82e-05,
       "seconds": 1.56,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a coding assistant for the shortlinks project."
+          },
+          {
+            "role": "user",
+            "content": "Write a Python function that removes the expired links from a list of links, using is_expired from shortlinks.expiry."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "code",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     },
     {
       "id": "gen-1795534325-Gyp9hQivKrQ3qje3D4by",
@@ -72,7 +283,48 @@
       "output_tokens": 65,
       "cost": 4.21e-05,
       "seconds": 1.86,
-      "date": "2026-11-24"
+      "date": "2026-11-24",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 800,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a coding assistant for the shortlinks project.\n\nWhat you remember about this project:\n- Every new function name must start with the `sl_` prefix, for example `sl_new_slug`."
+          },
+          {
+            "role": "user",
+            "content": "Write a Python function that removes the expired links from a list of links, using is_expired from shortlinks.expiry."
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "code",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
     }
   ]
 }

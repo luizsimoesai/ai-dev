@@ -110,3 +110,6 @@ qdrant_data/
 docs/superpowers/
 # Exclude archived content (third-party course copies, kept locally only)
 _archive/
+
+# The memory store written by fundamentals/augmented-llm/1-augmented.py on every run
+fundamentals/augmented-llm/memory.txt

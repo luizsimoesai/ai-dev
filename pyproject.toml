@@ -25,7 +25,7 @@ select = ["E", "F", "W", "I", "UP", "B"]
 [tool.ruff.lint.isort]
 # Each note folder is run from inside it, so its modules are imported as top-level names.
 # Listed here, they sort as local imports (after the third-party ones), as on the site's pages.
-known-local-folder = ["assistant", "cases", "chain", "criteria", "flights", "handbook", "menus", "recipe", "snippets", "statement", "tickets", "toolkit", "trip", "trips"]
+known-local-folder = ["assistant", "cases", "chain", "criteria", "flights", "handbook", "menus", "project_tools", "recipe", "snippets", "statement", "tickets", "toolkit", "trip", "trips"]
 
 [dependency-groups]
 dev = [

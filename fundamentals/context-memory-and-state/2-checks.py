@@ -37,6 +37,12 @@ def main() -> None:
     full = request_for("history", history, [], {}, "now")
     assembled = request_for("assembled", history, ["m"], {}, "now")
     print(f"history at turn 5 keeps {len(full) - 2} earlier messages; assembled keeps {len(assembled) - 2}")
+    no_summary = request_for("summary", history, [], {}, "now")
+    with_summary = request_for("summary", history, [], {}, "now", summary="S")
+    print(f"summary with no summary yet is the same request as window: {no_summary == kept}")
+    kept_now = [m["content"] for m in with_summary[1:-1]]
+    tail = with_summary[0]["content"][-41:]
+    print(f"summary at turn 5 keeps: {kept_now}, and the system prompt ends with ...{tail!r}")
 
 
 if __name__ == "__main__":

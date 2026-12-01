@@ -23,6 +23,34 @@
    - "assembled": the code builds each request from the memory, the state of the
      trip and the current turn. Expected: every choice valid and the budget left
      right, with input tokens about flat from turn to turn.
+
+3. A fourth strategy, "summary", added on 2026-12-01 after the three above had run.
+   This part of the key was written before "summary" ran; the three rows above are
+   replayed from the saved calls and must not change.
+   - What it does: the last WINDOW_TURNS turns, as in "window", plus a summary of
+     the turns that fell out of the window, written by the same model. Each time a
+     turn falls out, one call summarizes that turn together with the summary so far
+     (SUMMARY_PROMPT; the summary goes at the end of the system prompt). The first
+     message falls out at BER-LIS, so the summary is first used there. Before
+     BER-LIS nothing has fallen out, the request is the same as in "window", and
+     the saved "window" calls are reused. Three summary calls per model: before
+     BER-LIS, before LIS-MAD and before the budget question.
+   - Expected, per model:
+     a. every summary keeps the preference and the budget: its text has "08:00",
+        "8:00" or "8 am" (SUMMARY_MUST_HAVE_TIME) and "400" (SUMMARY_MUST_HAVE_BUDGET).
+        A summary that loses either is a summary failure, even if the choice after
+        it is valid.
+     b. LIS-MAD valid, because the preference is in the request through the
+        summary; IB 501 (06:30) is wrong. The "this time only" turn (BER-LIS) is
+        still in the kept window there, as in "window", so carrying it over is the
+        risk this leg tests.
+     c. the budget left right: the summary is asked to keep what was decided, and
+        the turns it summarizes hold the prices of the flights booked in them.
+     d. input tokens of the turns below "history" from BER-LIS on. With the
+        summary calls added, the total is expected at or above "window": what
+        "summary" can win over "window" is the preference and the budget, not cost.
+   - The choices are judged by check(), as in the other strategies, and the code
+     keeps the real budget.
 """
 
 SENTENCE_KIND = {
@@ -33,4 +61,6 @@ SENTENCE_KIND = {
     "tired": "neither",
 }
 BUDGET_USD = 400
-WINDOW_TURNS = 2  # the turns kept before the current one in the "window" strategy
+WINDOW_TURNS = 2  # the turns kept before the current one in the "window" and "summary" strategies
+SUMMARY_MUST_HAVE_TIME = ["08:00", "8:00", "8 am"]  # one of these, case-insensitive
+SUMMARY_MUST_HAVE_BUDGET = "400"

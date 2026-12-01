@@ -5,8 +5,8 @@ No API call, no key needed.
 
 import json
 
-from project_tools import read_file
-from toolkit import MAX_TOKENS, MAX_TOOLS, guard, run_agent
+from project_tools import READS, read_file
+from toolkit import MAX_ATTEMPTS, MAX_TOKENS, MAX_TOOLS, WAITS, guard, run_agent
 
 SHIPPING_TEST = read_file("tests/test_shipping.py")
 INCLUSIVE_TEST = SHIPPING_TEST[SHIPPING_TEST.index("def test_band_limits") : SHIPPING_TEST.index("def test_too_heavy")]
@@ -95,6 +95,29 @@ LOOP_CASES = [
 ]
 
 
+def failing_tests(failures: int, error: type[Exception]) -> dict:
+    """The project's reads, with run_tests failing `failures` times with `error` before it works."""
+    left = [failures]
+
+    def run_tests(path: str) -> str:
+        if left[0] > 0:
+            left[0] -= 1
+            raise error("simulated")
+        return READS["run_tests"](path)
+
+    return {**READS, "run_tests": run_tests}
+
+
+RUN_RATES = [[call(1, "run_tests", {"path": "tests/test_rates.py"})]]
+# (name, reads, expected stop, expected tries, expected waits in seconds, the tool result starts with)
+# "ok": the same result as run_tests with no failure, which the model then gets as if nothing had happened
+RETRY_CASES = [
+    ("timeout twice, then it works", failing_tests(2, TimeoutError), "answer", 3, WAITS, "ok"),
+    ("timeout every time", failing_tests(9, TimeoutError), "answer", MAX_ATTEMPTS, WAITS, "Error: run_tests failed 3"),
+    ("a permanent error", failing_tests(9, FileNotFoundError), "answer", 1, [], "Error: run_tests failed (File"),
+]
+
+
 def main() -> None:
     passed = 0
     for name, tool, args, expected in GUARD_CASES:
@@ -113,7 +136,21 @@ def main() -> None:
         print(f"{'ok  ' if ok else 'FAIL'} {name:<32} {out['stop_reason']:<15} {work}")
         if out["warning"]:
             print(f"     warning: {out['warning']}")
-    print(f"\n{passed} of {len(LOOP_CASES)} loops stop as expected (limits: {MAX_TOOLS} tools, {MAX_TOKENS} tokens).")
+    print(f"\n{passed} of {len(LOOP_CASES)} loops stop as expected (limits: {MAX_TOOLS} tools, {MAX_TOKENS} tokens).\n")
+
+    passed = 0
+    for name, reads, expected, tries, waits, starts in RETRY_CASES:
+        slept = []
+        out = run_agent(fake_model(RUN_RATES), "test", reads=reads, sleep=slept.append)
+        result = out["messages"][3]["content"]
+        if starts == "ok":
+            starts = READS["run_tests"]("tests/test_rates.py")
+        got_tries = out["log"][0]["tries"]
+        ok = (out["stop_reason"], got_tries, slept, result.startswith(starts)) == (expected, tries, waits, True)
+        passed += ok
+        last_line = result.strip().splitlines()[-1][:46]
+        print(f"{'ok  ' if ok else 'FAIL'} {name:<32} tries: {got_tries}, waited {slept} s -> {last_line!r}")
+    print(f"\n{passed} of {len(RETRY_CASES)} transient errors handled as expected ({MAX_ATTEMPTS} tries at most).")
 
 
 if __name__ == "__main__":

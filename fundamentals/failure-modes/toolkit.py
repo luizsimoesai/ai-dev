@@ -2,12 +2,16 @@
 
 1-guard.py holds the lesson in a straight line. Here guard() is the same, and the loop becomes run_agent(),
 which takes the model as a function, so 2-guards.py can feed it hand-written replies with no API call.
+One thing is added after the lesson: run_with_retry(), which tries a read again after a transient error
+(a timeout or a lost connection), up to MAX_ATTEMPTS, waiting longer each time. run_agent() takes the
+tools and the wait as arguments too, so 2-guards.py can simulate a failing tool without waiting.
 Results is infrastructure only: it saves each call with its request and replays it only if the request is
 the same.
 """
 
 import json
 import os
+import subprocess
 import time
 from collections.abc import Callable
 from datetime import date
@@ -23,6 +27,9 @@ MODELS = ["anthropic/claude-haiku-5.5", "openai/gpt-6-luna"]
 REASONING = False  # set explicitly, never the provider default
 MAX_TOOLS = 8  # tools run per request, at most (the reason is in cases.py)
 MAX_TOKENS = 20_000  # input tokens per request, at most (the reason is in cases.py)
+MAX_ATTEMPTS = 3  # tries per call, at most: the first one and two more after transient errors
+WAITS = [1.0, 2.0]  # seconds to wait before the 2nd and the 3rd try: double each time
+TRANSIENT = (TimeoutError, ConnectionError, subprocess.TimeoutExpired)  # may work if tried again
 RISK = {"read_file": "low", "search_code": "low", "run_tests": "low", "propose_edit": "medium"}
 WARNING = "this changes a test. Deleting a test or an assertion can hide the bug instead of fixing it."
 SYSTEM = (
@@ -46,10 +53,37 @@ def guard(name: str, args: dict) -> tuple[str | None, str]:
     return None, RISK[name]
 
 
+def run_with_retry(
+    name: str, tool: Callable[..., str], args: dict, sleep: Callable[[float], None] = time.sleep
+) -> tuple[str, int]:
+    """Run a read. After a transient error, wait and try again, up to MAX_ATTEMPTS; any other error is not
+    tried again, since the same call would fail the same way. Returns (result or error, tries)."""
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            return tool(**args), attempt
+        except TRANSIENT as e:
+            if attempt == MAX_ATTEMPTS:
+                return (
+                    f"Error: {name} failed {MAX_ATTEMPTS} times ({type(e).__name__}). It may work later: "
+                    "tell the user instead of calling it again.",
+                    attempt,
+                )
+            sleep(WAITS[attempt - 1])
+        except Exception as e:  # not transient: trying again won't help
+            return f"Error: {name} failed ({type(e).__name__}: {e}).", attempt
+    raise AssertionError("unreachable")
+
+
 def run_agent(
-    model: Callable[[int, list], dict], request: str, max_tools: int = MAX_TOOLS, max_tokens: int = MAX_TOKENS
+    model: Callable[[int, list], dict],
+    request: str,
+    max_tools: int = MAX_TOOLS,
+    max_tokens: int = MAX_TOKENS,
+    reads: dict[str, Callable[..., str]] = READS,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> dict:
-    """The loop of 1-guard.py. model(step, messages) returns {"content", "tool_calls", "input_tokens"}.
+    """The loop of 1-guard.py, with run_with_retry(). model(step, messages) returns
+    {"content", "tool_calls", "input_tokens"}. A call counts once in max_tools, however many tries it took.
 
     Returns the stop reason, the proposal or the answer, and the work: tools run, refused calls, tokens."""
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": request}]
@@ -78,8 +112,12 @@ def run_agent(
                 stop_reason = "max_tools"
                 break
             else:
-                result, key = READS[name](**args), (name, json.dumps(args, sort_keys=True))
+                result, attempts = run_with_retry(name, reads[name], args, sleep)
+                key = (name, json.dumps(args, sort_keys=True))
                 tools_run += 1
+                log[-1]["tries"] = attempts
+                if attempts > 1:
+                    log[-1]["verdict"] += f", {attempts} tries"
                 if seen.get(key) == result:
                     stop_reason = "no_progress"
                     break
@@ -95,6 +133,7 @@ def run_agent(
         "refused": sum(e["verdict"].startswith("Error") for e in log),
         "tokens": tokens,
         "log": log,
+        "messages": messages,
     }
 
 

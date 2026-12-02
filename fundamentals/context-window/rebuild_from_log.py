@@ -2,10 +2,10 @@
 Rebuild results/long-context.json from a run log
 ================================================
 
-The 2026-11-21 run of 2-long-context.py stopped at call 39 of 40 (the API key
+The 2026-11-21 run of 3-long-context.py stopped at call 39 of 40 (the API key
 ran out of credit) while the script still saved its results only at the end.
 This script reads what it printed (results/long-context-run.log) and writes
-those calls to results/long-context.json, so 2-long-context.py can resume.
+those calls to results/long-context.json, so 3-long-context.py can resume.
 The log has the answer, the cost and the time of each call, but not the token
 counts, so those fields stay empty (null) for the rebuilt calls.
 

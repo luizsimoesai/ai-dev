@@ -1,12 +1,12 @@
 """
-0. Context limits, right now
+1. Context limits, right now
 ============================
 
 The context window of each API model (input plus answer, in tokens) and the
 longest answer it allows, read from OpenRouter's public model list. No API
 key needed.
 
-    uv run 0-limits.py
+    uv run 1-limits.py
 """
 
 import json

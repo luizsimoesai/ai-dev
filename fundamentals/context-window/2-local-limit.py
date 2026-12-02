@@ -1,5 +1,5 @@
 """
-1. The window of a small local model, and what fits in it
+2. The window of a small local model, and what fits in it
 =========================================================
 
 Qwen2.5-0.5B-Instruct runs on your computer (no API key; the first run
@@ -7,7 +7,7 @@ downloads about 1 GB). The script prints the model's context limit, then asks
 two questions about contracts of growing size: find one fact, and count the
 clauses with a penalty. Greedy decoding, so every run gives the same answers.
 
-    uv run 1-local-limit.py
+    uv run 2-local-limit.py
 """
 
 import json

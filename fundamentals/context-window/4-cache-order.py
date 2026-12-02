@@ -1,5 +1,5 @@
 """
-3. Add at the end: where new text goes decides the cache
+4. Add at the end: where new text goes decides the cache
 ========================================================
 
 The contract (170 clauses) sits in the system message. Three calls per model:
@@ -12,7 +12,7 @@ Anthropic models only cache when the request marks the block to keep
 Each model is pinned to its own vendor's endpoint so the cache can be reused.
 A random reference line at the top makes every run start with an empty cache.
 
-    uv run 3-cache-order.py
+    uv run 4-cache-order.py
 """
 
 import time

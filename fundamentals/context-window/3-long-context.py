@@ -1,5 +1,5 @@
 """
-2. Long contracts on two API models
+3. Long contracts on two API models
 ===================================
 
 The same two questions (find one fact, count the clauses with a penalty) on
@@ -13,7 +13,7 @@ calls already saved and goes on from there.
 Cost on 2026-11-21: US$ 1.24 for the whole run, most of it in the
 1,600- and 4,800-clause calls (prices per token go up above a prompt size).
 
-    uv run 2-long-context.py
+    uv run 3-long-context.py
 """
 
 import json

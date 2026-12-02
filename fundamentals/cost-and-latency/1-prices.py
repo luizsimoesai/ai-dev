@@ -1,5 +1,5 @@
 """
-0. Prices and providers, right now
+1. Prices and providers, right now
 ==================================
 
 Every model on OpenRouter can be served by several providers. Each one has its
@@ -8,7 +8,7 @@ charge more per token once the prompt passes a size; those tiers are printed
 under each provider. This script reads the public endpoint list (no API key
 needed) and prints all of it.
 
-    uv run 0-prices.py
+    uv run 1-prices.py
 """
 
 import json

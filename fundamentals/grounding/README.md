@@ -13,6 +13,7 @@ manual, the rule and one example of each behavior.
 
 | File | What it shows |
 |---|---|
+| `0-basics.py` | Start here. The lesson in one file: a shorter excerpt of the manual, two questions (one covered, one not), one call without the manual and two with it plus the rule, and the number check in code. `anthropic/claude-haiku-5.5` via OpenRouter, reasoning off. Imports nothing from this folder. |
 | `manual.py` | The manual, the eight questions, the three settings and the grading. |
 | `1-local.py` | Qwen2.5-0.5B-Instruct on your computer, greedy decoding, one run per setting. No API key; the first run downloads about 1 GB. Saves `results/local.json`. |
 | `2-api.py` | The same test once on `anthropic/claude-haiku-5.5` and `openai/gpt-6-luna` via OpenRouter, with reasoning set explicitly (`--reasoning on` or `off`). Saves `results/api-reasoning-<on/off>.json` after every call, resumes if stopped, records each call's id, and grades the saved answers with the current rules. |
@@ -21,12 +22,13 @@ manual, the rule and one example of each behavior.
 
 ```bash
 cd fundamentals/grounding/
+cp .env.example .env            # add your OpenRouter key (0-basics.py and 2-api.py)
+uv run --with-requirements requirements.txt 0-basics.py
 uv run --with-requirements requirements.txt 1-local.py
-cp .env.example .env            # add your OpenRouter key (2-api.py only)
 uv run --with-requirements requirements.txt 2-api.py --reasoning on
 ```
 
-`2-api.py --reasoning on` cost US$ 0.0042 on 2026-11-21 (48 calls).
+`0-basics.py` cost US$ 0.0001 on 2026-12-02 (3 calls). `2-api.py --reasoning on` cost US$ 0.0042 on 2026-11-21 (48 calls).
 
 ## Notes
 

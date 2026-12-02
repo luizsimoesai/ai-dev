@@ -1,19 +1,19 @@
 """
-2. Where the time and the money go: reasoning, answer, first token
+3. Where the time and the money go: reasoning, answer, first token
 ==================================================================
 
 Both models reason before they answer, by default. The reasoning tokens are
 billed as output tokens, and they come out before the first token of the
 answer, so they also add to the wait. This script streams one question and
 compares three settings:
-  - reasoning on, the answer shows the work (the default in 1-accuracy.py);
+  - reasoning on, the answer shows the work (the default in 2-accuracy.py);
   - reasoning on, number only;
   - reasoning off, number only.
 For each one it times the first token of the ANSWER (not of the reasoning) and
 the whole call, counts reasoning and answer tokens, reads the cost and grades
 the answer. Two models, two statement sizes, three runs each: 36 calls.
 
-    uv run 2-latency.py           # needs OPENROUTER_API_KEY in .env
+    uv run 3-latency.py           # needs OPENROUTER_API_KEY in .env
 """
 
 import json

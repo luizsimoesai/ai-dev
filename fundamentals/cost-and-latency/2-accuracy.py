@@ -1,5 +1,5 @@
 """
-1. Accuracy, variation and cost: the whole statement in every question
+2. Accuracy, variation and cost: the whole statement in every question
 ======================================================================
 
 Ten questions about a synthetic bank statement, three runs each, for two
@@ -7,8 +7,8 @@ models and two statement sizes (3 and 12 months): 120 calls, a few US cents.
 The whole CSV goes in every request. Each answer ends with 'FINAL ANSWER: <n>'
 and is graded against the value computed in Python.
 
-    uv run 1-accuracy.py                  # needs OPENROUTER_API_KEY in .env
-    uv run 1-accuracy.py --no-reasoning   # same test with reasoning turned off
+    uv run 2-accuracy.py                  # needs OPENROUTER_API_KEY in .env
+    uv run 2-accuracy.py --no-reasoning   # same test with reasoning turned off
 
 Both models reason before answering by default. --no-reasoning sends
 reasoning: {"enabled": false} and saves the results with a -no-reasoning suffix.

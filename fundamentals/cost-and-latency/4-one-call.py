@@ -1,5 +1,5 @@
 """
-3. The cost of one call: tokens x price, and what the bill says
+4. The cost of one call: tokens x price, and what the bill says
 ===============================================================
 
 One question about the 12-month statement, once per model. Prints the tokens
@@ -7,7 +7,7 @@ One question about the 12-month statement, once per model. Prints the tokens
 estimate from the list price. When they differ, the provider or the cache
 explains it.
 
-    uv run 3-one-call.py          # needs OPENROUTER_API_KEY in .env
+    uv run 4-one-call.py          # needs OPENROUTER_API_KEY in .env
 """
 
 from common import client
@@ -15,7 +15,7 @@ from common import client
 api = client()
 statement = open("statement-12m.csv").read()  # 776 synthetic transactions
 question = "How much did I spend on groceries in October 2026? End with 'FINAL ANSWER: <number>'."
-PRICES = {"anthropic/claude-haiku-5.5": (0.10, 0.50), "openai/gpt-6-luna": (0.10, 0.50)}  # US$ per million, 0-prices.py
+PRICES = {"anthropic/claude-haiku-5.5": (0.10, 0.50), "openai/gpt-6-luna": (0.10, 0.50)}  # US$ per million, 1-prices.py
 for model, (price_in, price_out) in PRICES.items():
     resp = api.chat.completions.create(model=model, messages=[{"role": "user", "content": f"{statement}\n\n{question}"}])
     u = resp.usage

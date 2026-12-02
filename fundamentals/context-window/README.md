@@ -34,7 +34,7 @@ uv run --with-requirements requirements.txt 3-cache-order.py
 
 `2-long-context.py` is the expensive one: US$ 1.24 on 2026-11-21, because both
 models charge more per token above a prompt size (see
-`fundamentals/cost-and-latency/0-prices.py`). Luna's repeated calls read the
+`fundamentals/cost-and-latency/1-prices.py`). Luna's repeated calls read the
 contract from the provider cache, so they cost less than the first one. `3-cache-order.py` costs less
 than one cent.
 

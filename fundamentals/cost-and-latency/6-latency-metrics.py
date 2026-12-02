@@ -1,8 +1,8 @@
 """
-5. TTFT and TPOT, from the saved latency results
+6. TTFT and TPOT, from the saved latency results
 ================================================
 
-No API calls: reads results/latency.json (written by 2-latency.py) and names
+No API calls: reads results/latency.json (written by 3-latency.py) and names
 the two parts of the wait.
 
   - TTFT (time to first token): from the request to the first token of the
@@ -14,7 +14,7 @@ Total latency is about TTFT + TPOT x output tokens. The script prints the
 medians of the runs for each setting, and that estimate next to the median
 measured total.
 
-    uv run 5-latency-metrics.py
+    uv run 6-latency-metrics.py
 """
 
 import json

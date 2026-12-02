@@ -1,13 +1,13 @@
 """
-4. Reading the saved results: the ambiguous question and the length of the answers
+5. Reading the saved results: the ambiguous question and the length of the answers
 ==================================================================================
 
-No API calls: reads results/accuracy-*.json from 1-accuracy.py.
+No API calls: reads results/accuracy-*.json from 2-accuracy.py.
 Question 8 asks for "all individual expenses larger than 100 dollars". Is a
 transfer to savings an expense? The question doesn't say. This script shows
 which total each answer gave and whether the answer said which rule it used.
 
-    uv run 4-read-results.py
+    uv run 5-read-results.py
 """
 
 import json

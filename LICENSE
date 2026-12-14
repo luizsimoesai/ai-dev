@@ -1,18 +1,6 @@
-This folder contains code and data derived from ai-cookbook by Dave Ebbelaar:
-https://github.com/daveebbelaar/ai-cookbook/tree/main/knowledge/agentic-rag
-
-- notes/ (all eight files) and utils/tools.py: copied without changes.
-- 1-build-tools.py, 2-import-tools.py, 3-basic-agent.py, 4-streaming-steps.py,
-  5-structured-output.py, 6-production.py and utils/streaming.py: adapted
-  (ported from Pydantic AI to LangChain, models routed through OpenRouter).
-
-ai-cookbook is distributed under the MIT License, reproduced below.
-
---------------------------------------------------------------------------------
-
 MIT License
 
-Copyright (c) 2025
+Copyright (c) 2026 Luiz Simões
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

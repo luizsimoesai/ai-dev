@@ -1,8 +1,0 @@
-mcp[cli]==1.6.0 
-mcp
-openai==1.75.0
-python-dotenv
-ipykernel
-httpx
-fastmcp
-nest_asyncio

@@ -5,7 +5,9 @@ Written before any run (data and checks only; no LLM call here).
 The experiment asks "Will it rain in <city> on <day>?" for four forecasts of the demo
 service, sending the model either the whole JSON ("full") or only the fields the
 question needs ("minimal": city, date, precipitation_probability and source, the
-same as in 0-basics.py). To be checked by code, the answer comes as JSON:
+observed fields of 0-basics.py). Unlike 0-basics.py, there is no derived value:
+the model gives the verdict itself, so the code can check what it draws from
+the JSON. To be checked by code, the answer comes as JSON:
 {"rain": "yes" | "no" | "unknown", "answer": "<one or two sentences>"}.
 
 What counts as an unsupported claim. Checked by code, on every answer:

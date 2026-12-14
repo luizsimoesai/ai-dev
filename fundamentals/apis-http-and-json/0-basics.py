@@ -1,4 +1,4 @@
-"""Ask a weather service over HTTP, read its JSON, and let the model answer only from that evidence."""
+"""Ask a weather service over HTTP, read its JSON, derive the yes/no in code, and let the model write the answer."""
 
 import json
 import os
@@ -29,17 +29,25 @@ with urllib.request.urlopen(request, timeout=5) as response:
     body = response.read().decode()
 print("Body:", body)
 
-# 4. Parse the JSON and keep only the fields the question needs: the evidence
+# 4. Parse the JSON and keep only the fields the question needs: the observed evidence
 forecast = json.loads(body)
 fields = ["city", "date", "precipitation_probability", "source"]
-evidence = {name: forecast[name] for name in fields if name in forecast}  # a missing field stays missing
-print("Evidence:", evidence)
+observed = {name: forecast[name] for name in fields if name in forecast}  # a missing field stays missing
 
-# 5. The model answers from the evidence only
+# 5. The code derives the yes/no with an explicit rule; null or missing gives no verdict
+RAIN_THRESHOLD = 50  # percent
+probability = observed.get("precipitation_probability")
+rain_likely = None if probability is None else probability >= RAIN_THRESHOLD
+derived = {"rain_likely": rain_likely, "rule": f"precipitation_probability >= {RAIN_THRESHOLD}"}
+evidence = {"observed": observed, "derived": derived}
+print("Evidence:", json.dumps(evidence))
+
+# 6. The model only writes the answer from the evidence
 system = (
-    "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain "
-    "in percent. If a value is null or missing, say the service did not provide it. Do not add anything the "
-    "evidence does not show. Mention the data source."
+    "Answer the weather question using only the JSON evidence. 'observed' comes from the weather service; "
+    "'derived' is the conclusion, computed by code: use it as is, do not recompute it. Write for the user: give "
+    "the conclusion and cite the observed value (e.g. '80% chance of rain'), without field names or the rule. "
+    "If a value is null or missing, say the service did not provide it. Mention the data source."
 )
 question = "Will it rain in Lisbon on 2026-12-15?"
 messages = [

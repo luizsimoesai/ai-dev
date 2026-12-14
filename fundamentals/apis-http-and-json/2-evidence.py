@@ -5,8 +5,9 @@
 The four forecasts of cases.py, asked of anthropic/claude-haiku-5.5 and
 openai/gpt-6-luna (reasoning off), once with the whole JSON of the service and
 once with only the fields the question needs: 2 models x 2 formats x 4 cases =
-16 calls. The system prompt is the one of 0-basics.py, plus one sentence asking
-for the answer as JSON, so that the code can check it (rules in cases.py, tested
+16 calls. Unlike 0-basics.py, the code derives nothing: the model gives the
+rain verdict itself, and the system prompt asks for the answer as JSON, so that
+the code can check what the model drew from the JSON (rules in cases.py, tested
 on handwritten answers before any call).
 
     uv run --with-requirements requirements.txt 2-evidence.py   # needs OPENROUTER_API_KEY in .env

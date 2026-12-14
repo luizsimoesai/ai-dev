@@ -11,14 +11,16 @@ workflow, not an agent: the model only writes the answer.
 `0-basics.py` is the lesson in a straight line, on one model
 (`anthropic/claude-haiku-5.5`, reasoning off): start the service, send a GET,
 print the status, the content type and the body, keep only the fields the
-question needs, and ask the model to answer from that evidence only. The scripts
+question needs (`observed`), derive the yes/no in code with an explicit rule
+(`rain_likely`, `precipitation_probability >= 50`, in `derived`), and ask the
+model only to write the answer from that evidence. The scripts
 after it are the experiments.
 
 | File | What it shows |
 |---|---|
-| `0-basics.py` | The lesson: the request, the response, the evidence and the answer. Imports only `start_service` from `weather_service.py`. |
+| `0-basics.py` | The lesson: the request, the response, the evidence (observed and derived) and the answer. Imports only `start_service` from `weather_service.py`. |
 | `1-json-shapes.py` | No LLM call, no key needed. A value, `null`, an empty list and a missing field, for the same question on three cities, and what the assistant may say in each case; then what the contract (`/openapi.json`) said about those fields. |
-| `2-evidence.py` | The whole JSON or only the evidence, on two models and four forecasts (16 calls), checked by code with the rules of `cases.py`. Saves `results/evidence.json`. |
+| `2-evidence.py` | The whole JSON or only the evidence, on two models and four forecasts (16 calls), checked by code with the rules of `cases.py`. Here the code derives nothing: the model gives the verdict, to see what it draws from the JSON. Saves `results/evidence.json`. |
 | `cases.py` | The cases, the rule for an unsupported claim (what code checks, what is reviewed by hand) and handwritten answers that test the checker before any call. Written before any run. Data and checks only. |
 | `weather_service.py` | Infrastructure: the demo API. `GET /cities/{city}/forecast?date=YYYY-MM-DD` and `GET /openapi.json`. |
 
@@ -58,10 +60,13 @@ written in words, claims with none of the patterns.
 
 ## Results (2026-12-14, reasoning off)
 
-`0-basics.py`, one run on Haiku (one call, about US$ 0.00004 by the key's usage):
-status 200, `application/json`, and the answer "Yes, rain is likely in Lisbon on
-2026-12-15. The evidence gives a precipitation probability of 80%. The source of
-this data is listed as "demo data.""
+`0-basics.py`, one run on Haiku (one call, US$ 0.000055 by the key's usage),
+with the observed and derived evidence and a system prompt that asks for the
+conclusion and the observed value, without field names or the rule: status 200,
+`application/json`, `"rain_likely": true`, and the answer "Yes, rain is likely in
+Lisbon on December 15, 2026. The weather service puts the chance of
+precipitation at 80%. Please note the source of this forecast is demo data."
+(Two earlier versions of the script cost about US$ 0.00004 and US$ 0.0000647.)
 
 `2-evidence.py`, 16 calls, US$ 0.001011:
 
@@ -77,4 +82,4 @@ answers bring more fields (the amount of rain, the update time, and, from Haiku,
 cloud cover and humidity in the two cases without a chance of rain, with "these
 alone do not confirm rain"); none of the answers about Tokyo mentions its wind
 advisory. With only the evidence, the answers stay on the chance of rain and the
-source. Both runs, in total: US$ 0.0010553 by the key's usage.
+source. The first two runs, in total: US$ 0.0010553 by the key's usage.

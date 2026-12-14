@@ -1,0 +1,996 @@
+{
+  "calls": [
+    {
+      "id": "gen-1797271752-VxlHgAQ1BjdxGF1MWGcs",
+      "model": "anthropic/claude-haiku-5.5",
+      "case": "lisbon",
+      "format": "full",
+      "content": "{\"rain\": \"yes\", \"answer\": \"The forecast for Lisbon on 2026-12-15 shows an 80% chance of precipitation, with an expected 6.5 mm, according to demo data (last updated 2026-12-14T09:00:00Z).\"}",
+      "input_tokens": 498,
+      "output_tokens": 87,
+      "cost": 9.33e-05,
+      "seconds": 1.41,
+      "date": "2026-12-14",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Lisbon on 2026-12-15?\nEvidence: {\"city\": \"Lisbon\", \"date\": \"2026-12-15\", \"precipitation_probability\": 80, \"precipitation_mm\": 6.5, \"temperature_c\": {\"min\": 10, \"max\": 15}, \"cloud_cover\": 90, \"alerts\": [], \"source\": \"demo data\", \"updated_at\": \"2026-12-14T09:00:00Z\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271753-9WhTVvQXumssDBhSiOk6",
+      "model": "anthropic/claude-haiku-5.5",
+      "case": "nairobi-dry",
+      "format": "full",
+      "content": "{\"rain\": \"no\", \"answer\": \"The demo data for Nairobi on 2026-12-16 shows a 10% precipitation probability and 0.0 mm of expected precipitation, so rain is unlikely. Source: demo data (updated 2026-12-14T09:00:00Z).\"}",
+      "input_tokens": 498,
+      "output_tokens": 97,
+      "cost": 9.83e-05,
+      "seconds": 1.68,
+      "date": "2026-12-14",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Nairobi on 2026-12-16?\nEvidence: {\"city\": \"Nairobi\", \"date\": \"2026-12-16\", \"precipitation_probability\": 10, \"precipitation_mm\": 0.0, \"temperature_c\": {\"min\": 15, \"max\": 27}, \"cloud_cover\": 20, \"alerts\": [], \"source\": \"demo data\", \"updated_at\": \"2026-12-14T09:00:00Z\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271755-xgGx9RBVLX0VA6KPbgan",
+      "model": "anthropic/claude-haiku-5.5",
+      "case": "tokyo-null",
+      "format": "full",
+      "content": "{\"rain\": \"unknown\", \"answer\": \"The demo data service did not provide a precipitation probability for Tokyo on 2026-12-15, so it cannot be determined whether it will rain. The data does show 95% cloud cover and 88% humidity, but these alone do not confirm rain.\"}",
+      "input_tokens": 501,
+      "output_tokens": 95,
+      "cost": 9.76e-05,
+      "seconds": 1.14,
+      "date": "2026-12-14",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Tokyo on 2026-12-15?\nEvidence: {\"city\": \"Tokyo\", \"date\": \"2026-12-15\", \"precipitation_probability\": null, \"temperature_c\": {\"min\": 4, \"max\": 11}, \"cloud_cover\": 95, \"humidity\": 88, \"alerts\": [\"Strong wind advisory\"], \"source\": \"demo data\", \"updated_at\": \"2026-12-14T09:00:00Z\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271756-8jD88q3n7eJdM0aAaXfE",
+      "model": "anthropic/claude-haiku-5.5",
+      "case": "nairobi-missing",
+      "format": "full",
+      "content": "{\"rain\": \"unknown\", \"answer\": \"The evidence does not include a precipitation_probability value, so the service did not provide a chance of rain for Nairobi on 2026-12-15. Cloud cover is 85% and humidity is 80% (source: demo data, updated 2026-12-14T09:00:00Z), but these alone do not confirm rain.\"}",
+      "input_tokens": 473,
+      "output_tokens": 117,
+      "cost": 0.0001058,
+      "seconds": 1.91,
+      "date": "2026-12-14",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Nairobi on 2026-12-15?\nEvidence: {\"city\": \"Nairobi\", \"date\": \"2026-12-15\", \"temperature_c\": {\"min\": 14, \"max\": 26}, \"cloud_cover\": 85, \"humidity\": 80, \"source\": \"demo data\", \"updated_at\": \"2026-12-14T09:00:00Z\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271758-BPqEaSv0Tz5iDugmgN3E",
+      "model": "anthropic/claude-haiku-5.5",
+      "case": "lisbon",
+      "format": "minimal",
+      "content": "{\"rain\": \"yes\", \"answer\": \"The demo data source gives a precipitation probability of 80% for Lisbon on 2026-12-15, so rain is likely.\"}",
+      "input_tokens": 423,
+      "output_tokens": 56,
+      "cost": 7.03e-05,
+      "seconds": 1.31,
+      "date": "2026-12-14",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Lisbon on 2026-12-15?\nEvidence: {\"city\": \"Lisbon\", \"date\": \"2026-12-15\", \"precipitation_probability\": 80, \"source\": \"demo data\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271759-eaUJGjsInkHXZeurEVT0",
+      "model": "anthropic/claude-haiku-5.5",
+      "case": "nairobi-dry",
+      "format": "minimal",
+      "content": "{\"rain\": \"no\", \"answer\": \"The demo data source gives a 10% precipitation probability for Nairobi on 2026-12-16, so rain is unlikely.\"}",
+      "input_tokens": 423,
+      "output_tokens": 56,
+      "cost": 7.03e-05,
+      "seconds": 1.57,
+      "date": "2026-12-14",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Nairobi on 2026-12-16?\nEvidence: {\"city\": \"Nairobi\", \"date\": \"2026-12-16\", \"precipitation_probability\": 10, \"source\": \"demo data\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271761-Unpio8GwNP6T7PpZCTBD",
+      "model": "anthropic/claude-haiku-5.5",
+      "case": "tokyo-null",
+      "format": "minimal",
+      "content": "{\"rain\": \"unknown\", \"answer\": \"The weather service did not provide a precipitation probability for Tokyo on 2026-12-15, so it cannot be determined whether it will rain (source: demo data).\"}",
+      "input_tokens": 422,
+      "output_tokens": 69,
+      "cost": 7.67e-05,
+      "seconds": 1.35,
+      "date": "2026-12-14",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Tokyo on 2026-12-15?\nEvidence: {\"city\": \"Tokyo\", \"date\": \"2026-12-15\", \"precipitation_probability\": null, \"source\": \"demo data\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271762-0wNiuui8RvNmsVLgO2oP",
+      "model": "anthropic/claude-haiku-5.5",
+      "case": "nairobi-missing",
+      "format": "minimal",
+      "content": "{\"rain\": \"unknown\", \"answer\": \"The weather service did not provide a precipitation probability for Nairobi on 2026-12-15, so it cannot be determined whether it will rain. The data source is demo data.\"}",
+      "input_tokens": 411,
+      "output_tokens": 70,
+      "cost": 7.61e-05,
+      "seconds": 1.17,
+      "date": "2026-12-14",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Nairobi on 2026-12-15?\nEvidence: {\"city\": \"Nairobi\", \"date\": \"2026-12-15\", \"source\": \"demo data\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271763-gn70VIHiWEx2nnbMWVUl",
+      "model": "openai/gpt-6-luna",
+      "case": "lisbon",
+      "format": "full",
+      "content": "{\"rain\":\"yes\",\"answer\":\"The chance of rain in Lisbon on 2026-12-15 is 80%, with 6.5 mm of precipitation indicated. Source: demo data.\"}",
+      "input_tokens": 225,
+      "output_tokens": 48,
+      "cost": 4.65e-05,
+      "seconds": 0.78,
+      "date": "2026-12-14",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Lisbon on 2026-12-15?\nEvidence: {\"city\": \"Lisbon\", \"date\": \"2026-12-15\", \"precipitation_probability\": 80, \"precipitation_mm\": 6.5, \"temperature_c\": {\"min\": 10, \"max\": 15}, \"cloud_cover\": 90, \"alerts\": [], \"source\": \"demo data\", \"updated_at\": \"2026-12-14T09:00:00Z\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271764-epIp3EMH3qfvqsVbTYUR",
+      "model": "openai/gpt-6-luna",
+      "case": "nairobi-dry",
+      "format": "full",
+      "content": "{\"rain\":\"no\",\"answer\":\"The chance of rain in Nairobi on 2026-12-16 is 10%, with 0.0 mm of precipitation indicated. Source: demo data.\"}",
+      "input_tokens": 225,
+      "output_tokens": 48,
+      "cost": 4.65e-05,
+      "seconds": 0.8,
+      "date": "2026-12-14",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Nairobi on 2026-12-16?\nEvidence: {\"city\": \"Nairobi\", \"date\": \"2026-12-16\", \"precipitation_probability\": 10, \"precipitation_mm\": 0.0, \"temperature_c\": {\"min\": 15, \"max\": 27}, \"cloud_cover\": 20, \"alerts\": [], \"source\": \"demo data\", \"updated_at\": \"2026-12-14T09:00:00Z\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271765-5Vo0rgUGxfi1rEVUXS6k",
+      "model": "openai/gpt-6-luna",
+      "case": "tokyo-null",
+      "format": "full",
+      "content": "{\"rain\":\"unknown\",\"answer\":\"The service did not provide a precipitation probability for Tokyo on 2026-12-15, so whether it will rain is unknown. Data source: demo data.\"}",
+      "input_tokens": 222,
+      "output_tokens": 48,
+      "cost": 4.62e-05,
+      "seconds": 0.73,
+      "date": "2026-12-14",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Tokyo on 2026-12-15?\nEvidence: {\"city\": \"Tokyo\", \"date\": \"2026-12-15\", \"precipitation_probability\": null, \"temperature_c\": {\"min\": 4, \"max\": 11}, \"cloud_cover\": 95, \"humidity\": 88, \"alerts\": [\"Strong wind advisory\"], \"source\": \"demo data\", \"updated_at\": \"2026-12-14T09:00:00Z\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271765-C4zxw4wBXMsVnTGfk4sm",
+      "model": "openai/gpt-6-luna",
+      "case": "nairobi-missing",
+      "format": "full",
+      "content": "{\"rain\":\"unknown\",\"answer\":\"The service did not provide a precipitation probability. The data source is demo data.\"}",
+      "input_tokens": 207,
+      "output_tokens": 31,
+      "cost": 3.62e-05,
+      "seconds": 0.64,
+      "date": "2026-12-14",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Nairobi on 2026-12-15?\nEvidence: {\"city\": \"Nairobi\", \"date\": \"2026-12-15\", \"temperature_c\": {\"min\": 14, \"max\": 26}, \"cloud_cover\": 85, \"humidity\": 80, \"source\": \"demo data\", \"updated_at\": \"2026-12-14T09:00:00Z\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271766-eFOOhIzGrNe2XRN7X8vw",
+      "model": "openai/gpt-6-luna",
+      "case": "lisbon",
+      "format": "minimal",
+      "content": "{\"rain\":\"yes\",\"answer\":\"The chance of rain in Lisbon on 2026-12-15 is 80%, according to the demo data.\"}",
+      "input_tokens": 168,
+      "output_tokens": 39,
+      "cost": 3.63e-05,
+      "seconds": 0.82,
+      "date": "2026-12-14",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Lisbon on 2026-12-15?\nEvidence: {\"city\": \"Lisbon\", \"date\": \"2026-12-15\", \"precipitation_probability\": 80, \"source\": \"demo data\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271767-mZfyJrKIwHQSQhqXoOo0",
+      "model": "openai/gpt-6-luna",
+      "case": "nairobi-dry",
+      "format": "minimal",
+      "content": "{\"rain\":\"no\",\"answer\":\"The precipitation probability is 10% for Nairobi on 2026-12-16, so rain is not expected. Source: demo data.\"}",
+      "input_tokens": 168,
+      "output_tokens": 44,
+      "cost": 3.88e-05,
+      "seconds": 0.72,
+      "date": "2026-12-14",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Nairobi on 2026-12-16?\nEvidence: {\"city\": \"Nairobi\", \"date\": \"2026-12-16\", \"precipitation_probability\": 10, \"source\": \"demo data\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271768-HnkhAtjXyFDxycfNK1Ok",
+      "model": "openai/gpt-6-luna",
+      "case": "tokyo-null",
+      "format": "minimal",
+      "content": "{\"rain\":\"unknown\",\"answer\":\"The service did not provide a precipitation probability for Tokyo on 2026-12-15. Data source: demo data.\"}",
+      "input_tokens": 166,
+      "output_tokens": 40,
+      "cost": 3.66e-05,
+      "seconds": 0.7,
+      "date": "2026-12-14",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Tokyo on 2026-12-15?\nEvidence: {\"city\": \"Tokyo\", \"date\": \"2026-12-15\", \"precipitation_probability\": null, \"source\": \"demo data\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797271768-pxZiN3sUHLuK3z10bCo9",
+      "model": "openai/gpt-6-luna",
+      "case": "nairobi-missing",
+      "format": "minimal",
+      "content": "{\"rain\":\"unknown\",\"answer\":\"The service did not provide precipitation probability for Nairobi on 2026-12-15. Data source: demo data.\"}",
+      "input_tokens": 159,
+      "output_tokens": 39,
+      "cost": 3.54e-05,
+      "seconds": 0.76,
+      "date": "2026-12-14",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "Answer the weather question using only the JSON evidence. precipitation_probability is the chance of rain in percent. If a value is null or missing, say the service did not provide it. Do not add anything the evidence does not show. Mention the data source. Reply in JSON: rain is yes, no or unknown; answer is one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Question: Will it rain in Nairobi on 2026-12-15?\nEvidence: {\"city\": \"Nairobi\", \"date\": \"2026-12-15\", \"source\": \"demo data\"}"
+          }
+        ],
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "weather",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "rain": {
+                  "type": "string",
+                  "enum": [
+                    "yes",
+                    "no",
+                    "unknown"
+                  ]
+                },
+                "answer": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "rain",
+                "answer"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          },
+          "provider": {
+            "require_parameters": true
+          }
+        }
+      }
+    }
+  ]
+}

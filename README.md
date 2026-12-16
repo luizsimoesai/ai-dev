@@ -1,6 +1,6 @@
 # ai-dev
 
-Small, working AI examples, organized by concept rather than by provider or framework, so the code stays easy to adapt. Most of it is the code behind the notes on [Luiz Simões.AI](https://luizsimoes-ai.mintlify.site/en/notes): each note links to its folder here, and each folder's `README.md` says what every script shows and what the published run returned.
+Small, working AI examples, organized by concept rather than by provider or framework, so the code stays easy to adapt. Most of it is the code behind the notes on [Luiz Simões.AI](https://www.luizsimoesai.com/en/notes): each note links to its folder here, and each folder's `README.md` says what every script shows and what the published run returned.
 
 ## What's inside
 

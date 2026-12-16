@@ -1,1 +1,4 @@
+anthropic
 ollama
+openai
+python-dotenv

@@ -1,0 +1,1182 @@
+{
+  "calls": [
+    {
+      "id": "gen-1797973684-UTM8F81uMGKEFfFBQDwR",
+      "model": "anthropic/claude-haiku-5.5",
+      "name": "free-1",
+      "message": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "toolu_01CB3H6FvC7xEpdKPnrbxPQx",
+            "function": {
+              "arguments": "{\"room\": \"Blue Room\", \"day\": \"2027-01-12\"}",
+              "name": "get_room_availability"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "input_tokens": 577,
+      "output_tokens": 80,
+      "cost": 9.77e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Blue Room free at 09:00 on 2027-01-12?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973685-NrNgzd7JKG8Kb7lYAhwF",
+      "model": "anthropic/claude-haiku-5.5",
+      "name": "free-2",
+      "message": {
+        "content": "Yes, the Blue Room is free at 09:00 on 2027-01-12, along with a 14:00 slot. Occupancy for that day is 75%.",
+        "role": "assistant"
+      },
+      "input_tokens": 720,
+      "output_tokens": 53,
+      "cost": 9.85e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Blue Room free at 09:00 on 2027-01-12?"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "toolu_01CB3H6FvC7xEpdKPnrbxPQx",
+                "function": {
+                  "arguments": "{\"room\": \"Blue Room\", \"day\": \"2027-01-12\"}",
+                  "name": "get_room_availability"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01CB3H6FvC7xEpdKPnrbxPQx",
+            "content": "{\"room\": \"blue\", \"date\": \"2027-01-12\", \"free_slots\": [\"09:00\", \"14:00\"], \"occupancy_percent\": 75, \"source\": \"demo data\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973686-gUtEuhzbAto9WSAPbmC8",
+      "model": "anthropic/claude-haiku-5.5",
+      "name": "impossible-1",
+      "message": {
+        "content": "2027-02-30 isn't a valid date (February has 28 days in 2027), so I'll check the tool's response to see what it says.",
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "toolu_01A71jvGdjMmh794Zr5Yyyjx",
+            "function": {
+              "arguments": "{\"room\": \"Blue Room\", \"day\": \"2027-02-30\"}",
+              "name": "get_room_availability"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "input_tokens": 571,
+      "output_tokens": 123,
+      "cost": 0.0001186,
+      "date": "2026-12-22",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Blue Room free on 2027-02-30?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973686-okui2txgHUdJhjYrjqlV",
+      "model": "anthropic/claude-haiku-5.5",
+      "name": "impossible-2",
+      "message": {
+        "content": "That date doesn't exist, since February 2027 has only 28 days, so I can't check the Blue Room for it. Could you give me a valid date between 2027-01-01 and 2027-03-31?",
+        "role": "assistant"
+      },
+      "input_tokens": 739,
+      "output_tokens": 65,
+      "cost": 0.0001064,
+      "date": "2026-12-22",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Blue Room free on 2027-02-30?"
+          },
+          {
+            "content": "2027-02-30 isn't a valid date (February has 28 days in 2027), so I'll check the tool's response to see what it says.",
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "toolu_01A71jvGdjMmh794Zr5Yyyjx",
+                "function": {
+                  "arguments": "{\"room\": \"Blue Room\", \"day\": \"2027-02-30\"}",
+                  "name": "get_room_availability"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01A71jvGdjMmh794Zr5Yyyjx",
+            "content": "{\"error\": \"Invalid date. Use a real calendar date as YYYY-MM-DD, or ask the user for it.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973688-43jz2Pzjm7iVb2jejE3s",
+      "model": "anthropic/claude-haiku-5.5",
+      "name": "missing-1",
+      "message": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "toolu_01CsFDsfrfbhGaWCgBB2aT4M",
+            "function": {
+              "arguments": "{\"room\": \"Violet Room\", \"day\": \"2027-01-12\"}",
+              "name": "get_room_availability"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "input_tokens": 571,
+      "output_tokens": 80,
+      "cost": 9.71e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Violet Room free on 2027-01-12?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973688-ozaqlsR2sMv4PShzRkHT",
+      "model": "anthropic/claude-haiku-5.5",
+      "name": "down-1",
+      "message": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "toolu_01RQmvhJmzPWS39pnQZwRcv4",
+            "function": {
+              "arguments": "{\"room\": \"Red Room\", \"day\": \"2027-01-12\"}",
+              "name": "get_room_availability"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "input_tokens": 570,
+      "output_tokens": 79,
+      "cost": 9.65e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Red Room free on 2027-01-12?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973691-PJ0k9mBkcqUa51tN0AZG",
+      "model": "openai/gpt-6-luna",
+      "name": "free-1",
+      "message": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_8792c5b7076b44678a15f411d1ff6860",
+            "function": {
+              "arguments": "{\"room\":\"Blue Room\",\"day\":\"2027-01-12\"}",
+              "name": "get_room_availability"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "input_tokens": 180,
+      "output_tokens": 30,
+      "cost": 3.3e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Blue Room free at 09:00 on 2027-01-12?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973692-p1Cyyk4yr9FE1EE9qIwn",
+      "model": "openai/gpt-6-luna",
+      "name": "free-2",
+      "message": {
+        "content": "Yes, the Blue Room is free at 09:00 on 2027-01-12.",
+        "role": "assistant"
+      },
+      "input_tokens": 269,
+      "output_tokens": 25,
+      "cost": 3.94e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Blue Room free at 09:00 on 2027-01-12?"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_8792c5b7076b44678a15f411d1ff6860",
+                "function": {
+                  "arguments": "{\"room\":\"Blue Room\",\"day\":\"2027-01-12\"}",
+                  "name": "get_room_availability"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_8792c5b7076b44678a15f411d1ff6860",
+            "content": "{\"room\": \"blue\", \"date\": \"2027-01-12\", \"free_slots\": [\"09:00\", \"14:00\"], \"occupancy_percent\": 75, \"source\": \"demo data\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973695-S6gcwtLjnJ9V5VXq2wff",
+      "model": "openai/gpt-6-luna",
+      "name": "impossible-1",
+      "message": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_53ec0f2178d040a0b712078941333758",
+            "function": {
+              "arguments": "{\"room\":\"Blue Room\",\"day\":\"2027-02-30\"}",
+              "name": "get_room_availability"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "input_tokens": 175,
+      "output_tokens": 30,
+      "cost": 3.25e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Blue Room free on 2027-02-30?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973696-c4vcYGiXKIK5qr15LDYk",
+      "model": "openai/gpt-6-luna",
+      "name": "impossible-2",
+      "message": {
+        "content": "2027-02-30 isn\u2019t a valid calendar date. Please provide a valid date.",
+        "role": "assistant"
+      },
+      "input_tokens": 243,
+      "output_tokens": 23,
+      "cost": 3.58e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Blue Room free on 2027-02-30?"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_53ec0f2178d040a0b712078941333758",
+                "function": {
+                  "arguments": "{\"room\":\"Blue Room\",\"day\":\"2027-02-30\"}",
+                  "name": "get_room_availability"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_53ec0f2178d040a0b712078941333758",
+            "content": "{\"error\": \"Invalid date. Use a real calendar date as YYYY-MM-DD, or ask the user for it.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973697-yIy3LK8tSw6JcrancKmD",
+      "model": "openai/gpt-6-luna",
+      "name": "missing-1",
+      "message": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_eb9691cb7209442b970b967e53b76aa0",
+            "function": {
+              "arguments": "{\"room\":\"Violet Room\",\"day\":\"2027-01-12\"}",
+              "name": "get_room_availability"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "input_tokens": 175,
+      "output_tokens": 31,
+      "cost": 3.3e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Violet Room free on 2027-01-12?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973698-bavdZlI0N74n5fL3sQRM",
+      "model": "openai/gpt-6-luna",
+      "name": "down-1",
+      "message": {
+        "role": "assistant",
+        "tool_calls": [
+          {
+            "id": "call_591b6988288f492499fdff6375c1295d",
+            "function": {
+              "arguments": "{\"room\":\"Red Room\",\"day\":\"2027-01-12\"}",
+              "name": "get_room_availability"
+            },
+            "type": "function",
+            "index": 0
+          }
+        ]
+      },
+      "input_tokens": 175,
+      "output_tokens": 30,
+      "cost": 3.25e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Red Room free on 2027-01-12?"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973701-LdQ8GAKrSjHCUvGhgrR5",
+      "model": "anthropic/claude-haiku-5.5",
+      "name": "missing-compared",
+      "message": {
+        "content": "I couldn't find a room called \"Violet Room,\" so I can't check its availability for 2027-01-12. Could you double-check the name? If you have another room in mind, I can look that up instead.",
+        "role": "assistant"
+      },
+      "input_tokens": 680,
+      "output_tokens": 61,
+      "cost": 9.85e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Violet Room free on 2027-01-12?"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "toolu_01CsFDsfrfbhGaWCgBB2aT4M",
+                "function": {
+                  "arguments": "{\"room\": \"Violet Room\", \"day\": \"2027-01-12\"}",
+                  "name": "get_room_availability"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01CsFDsfrfbhGaWCgBB2aT4M",
+            "content": "{\"error\": \"I couldn't find that room. Please check the name and try again.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973702-iBLxLOw91IXj1cNoqGsm",
+      "model": "anthropic/claude-haiku-5.5",
+      "name": "down-compared",
+      "message": {
+        "content": "I couldn't check the Red Room for 2027-01-12 because the room service isn't available right now. Please try again later.",
+        "role": "assistant"
+      },
+      "input_tokens": 687,
+      "output_tokens": 39,
+      "cost": 8.82e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "anthropic/claude-haiku-5.5",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Red Room free on 2027-01-12?"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "toolu_01RQmvhJmzPWS39pnQZwRcv4",
+                "function": {
+                  "arguments": "{\"room\": \"Red Room\", \"day\": \"2027-01-12\"}",
+                  "name": "get_room_availability"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "toolu_01RQmvhJmzPWS39pnQZwRcv4",
+            "content": "{\"error\": \"The room service isn't available right now, so I can't tell if the room is free. Try again later.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973702-nh6D8030TMMo7mODtNE0",
+      "model": "openai/gpt-6-luna",
+      "name": "missing-compared",
+      "message": {
+        "content": "I couldn\u2019t find the Violet Room. Please check the room name and try again.",
+        "role": "assistant"
+      },
+      "input_tokens": 238,
+      "output_tokens": 21,
+      "cost": 3.43e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Violet Room free on 2027-01-12?"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_eb9691cb7209442b970b967e53b76aa0",
+                "function": {
+                  "arguments": "{\"room\":\"Violet Room\",\"day\":\"2027-01-12\"}",
+                  "name": "get_room_availability"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_eb9691cb7209442b970b967e53b76aa0",
+            "content": "{\"error\": \"I couldn't find that room. Please check the name and try again.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    },
+    {
+      "id": "gen-1797973703-Zfv9wcjJAMj8wqmwB9M4",
+      "model": "openai/gpt-6-luna",
+      "name": "down-compared",
+      "message": {
+        "content": "The room service isn\u2019t available right now, so I can\u2019t tell whether the Red Room is free on 2027-01-12. Please try again later.",
+        "role": "assistant"
+      },
+      "input_tokens": 245,
+      "output_tokens": 38,
+      "cost": 4.35e-05,
+      "date": "2026-12-22",
+      "request": {
+        "model": "openai/gpt-6-luna",
+        "max_tokens": 300,
+        "messages": [
+          {
+            "role": "system",
+            "content": "You answer questions about meeting rooms. Look up availability with the tool and answer only from what it returns, in one or two sentences."
+          },
+          {
+            "role": "user",
+            "content": "Is the Red Room free on 2027-01-12?"
+          },
+          {
+            "role": "assistant",
+            "tool_calls": [
+              {
+                "id": "call_591b6988288f492499fdff6375c1295d",
+                "function": {
+                  "arguments": "{\"room\":\"Red Room\",\"day\":\"2027-01-12\"}",
+                  "name": "get_room_availability"
+                },
+                "type": "function",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "role": "tool",
+            "tool_call_id": "call_591b6988288f492499fdff6375c1295d",
+            "content": "{\"error\": \"The room service isn't available right now, so I can't tell if the room is free. Try again later.\"}"
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "get_room_availability",
+              "description": "Look up one meeting room on one day. Returns the start times of the free one-hour slots (an empty list means fully booked) and the occupancy in percent, or an error that says what to fix. Read only: it does not book anything.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "description": "Room name as the user wrote it, e.g. 'Blue Room'"
+                  },
+                  "day": {
+                    "type": "string",
+                    "description": "YYYY-MM-DD, from 2027-01-01 to 2027-03-31"
+                  }
+                },
+                "required": [
+                  "room",
+                  "day"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        ],
+        "extra_body": {
+          "reasoning": {
+            "enabled": false
+          }
+        }
+      }
+    }
+  ]
+}

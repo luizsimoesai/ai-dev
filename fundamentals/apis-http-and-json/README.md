@@ -5,6 +5,8 @@ standard library (`weather_service.py`), and an assistant that answers "Will it
 rain in Lisbon on 2026-12-15?" from what the service returns. Real city names,
 made-up numbers: every response carries `"source": "demo data"`.
 
+One script, `3-real-api.py`, takes the same path on a real API, Open-Meteo.
+
 The code chooses the route here (one fixed request per question), so this is a
 workflow, not an agent: the model only writes the answer.
 
@@ -21,20 +23,22 @@ after it are the experiments.
 | `0-basics.py` | The lesson: the request, the response, the evidence (observed and derived) and the answer. Imports only `start_service` from `weather_service.py`. |
 | `1-json-shapes.py` | No LLM call, no key needed. A value, `null`, an empty list and a missing field, for the same question on three cities, and what the assistant may say in each case; then what the contract (`/openapi.json`) said about those fields. |
 | `2-evidence.py` | The whole JSON or only the evidence, on two models and four forecasts (16 calls), checked by code with the rules of `cases.py`. Here the code derives nothing: the model gives the verdict, to see what it draws from the JSON. Saves `results/evidence.json`. |
+| `3-real-api.py` | No LLM call, no key needed. The same path on a real API: the chance of rain in Lisbon tomorrow, from Open-Meteo, as observed and derived evidence. Needs the internet; the output changes with every forecast. |
 | `cases.py` | The cases, the rule for an unsupported claim (what code checks, what is reviewed by hand) and handwritten answers that test the checker before any call. Written before any run. Data and checks only. |
 | `weather_service.py` | Infrastructure: the demo API. `GET /cities/{city}/forecast?date=YYYY-MM-DD` and `GET /openapi.json`. |
 
 ## Running it
 
 ```bash
-cp .env.example .env  # add your OpenRouter key (not needed for 1-json-shapes.py)
+cp .env.example .env  # add your OpenRouter key (not needed for 1-json-shapes.py and 3-real-api.py)
 uv run --with-requirements requirements.txt 0-basics.py
 uv run --with-requirements requirements.txt 1-json-shapes.py
 uv run --with-requirements requirements.txt 2-evidence.py
+uv run --with-requirements requirements.txt 3-real-api.py
 uv run --with-requirements requirements.txt cases.py   # only the checker tests
 ```
 
-The scripts start the service in a background thread, on a free port chosen by
+The scripts, except `3-real-api.py`, start the service in a background thread, on a free port chosen by
 the system, so a port in use never gets in the way. To watch the requests
 arrive, run the service in a second terminal instead:
 
@@ -48,6 +52,20 @@ and suggests `--port 8766`.
 
 `http.server` is not meant for production (the Python docs: it "only implements
 basic security checks"). The service only listens on `127.0.0.1`.
+
+## Open-Meteo: terms and credit
+
+[Weather data by Open-Meteo.com](https://open-meteo.com/), licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes made by
+`3-real-api.py`: it keeps one day and adds `rain_likely`. The free API needs no
+key, is for non-commercial use only and allows fewer than 10,000 calls a day,
+5,000 an hour and 600 a minute, with no guarantee of uptime
+([terms](https://open-meteo.com/en/terms),
+[licence](https://open-meteo.com/en/licence), checked on 2026-12-22). If you show
+the data, keep the link to Open-Meteo next to it.
+
+`precipitation_probability_max` is the highest hourly chance of rain of the day,
+not the chance of rain over the whole day.
 
 ## What counts as an unsupported claim
 
@@ -83,3 +101,6 @@ cloud cover and humidity in the two cases without a chance of rain, with "these
 alone do not confirm rain"); none of the answers about Tokyo mentions its wind
 advisory. With only the evidence, the answers stay on the chance of rain and the
 source. The first two runs, in total: US$ 0.0010553 by the key's usage.
+
+`3-real-api.py`, one run on 2026-12-22, no cost: status 200, a 0% chance of rain
+in Lisbon on 2026-12-23, `"rain_likely": false`.
